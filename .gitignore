@@ -12,3 +12,7 @@ data/warehouse/
 data/reports/
 data/backfill/
 .DS_Store
+
+
+# Local Codex and Graphify tooling
+graphify-out/
