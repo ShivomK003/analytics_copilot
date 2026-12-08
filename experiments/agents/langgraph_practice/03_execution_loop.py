@@ -13,6 +13,7 @@ class AgentState(TypedDict):
 
 builder = StateGraph(AgentState)
 
+
 # -------
 def retrieve_papers(state: AgentState) -> dict:
     state["attempts"] += 1
@@ -34,10 +35,7 @@ def evaluate_results(state: AgentState) -> dict:
     else:
         status = "running"
 
-    return {
-        "sufficient": sufficient,
-        "status": status
-    }
+    return {"sufficient": sufficient, "status": status}
 
 
 # --------
@@ -48,9 +46,6 @@ def routing_after_evaluation(state: AgentState) -> dict:
         return "retry"
 
 
-
-
-
 builder.add_node("retrieve_papers", retrieve_papers)
 builder.add_node("evaluate_results", evaluate_results)
 
@@ -59,10 +54,7 @@ builder.add_edge("retrieve_papers", "evaluate_results")
 builder.add_conditional_edges(
     "evaluate_results",
     routing_after_evaluation,
-    {
-        "finish": END,
-        "retry": "retrieve_papers"
-    }
+    {"finish": END, "retry": "retrieve_papers"},
 )
 
 ## ----- Run the experiment -----
@@ -72,7 +64,7 @@ initial_state = {
     "papers_found": 0,
     "attempts": 0,
     "sufficient": False,
-    "status": "running"
+    "status": "running",
 }
 
 graph = builder.compile()

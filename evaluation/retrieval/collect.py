@@ -1,15 +1,13 @@
-
 """Collect frozen retrieval results and blind judgment candidates."""
 
 import csv
 import json
 import random
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
-
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
@@ -58,9 +56,7 @@ def fetch(method, query):
         papers = None
 
     if papers is None:
-        raise ValueError(
-            f"Unexpected {method} response: {type(payload).__name__}"
-        )
+        raise ValueError(f"Unexpected {method} response: {type(payload).__name__}")
 
     return papers, elapsed
 
@@ -77,12 +73,10 @@ def collect():
             "starting a new collection."
         )
 
-    queries = json.loads(
-        (ROOT / "queries.json").read_text(encoding="utf-8")
-    )
+    queries = json.loads((ROOT / "queries.json").read_text(encoding="utf-8"))
 
     snapshot = {
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
         "top_k": TOP_K,
         "methods": list(METHODS),
         "queries": {},
@@ -118,9 +112,7 @@ def collect():
                 )
 
             if len(ids) != len(set(ids)):
-                raise ValueError(
-                    f"Duplicate paper IDs in {qid}/{method}"
-                )
+                raise ValueError(f"Duplicate paper IDs in {qid}/{method}")
 
             rankings[method] = {
                 "paper_ids": ids,
@@ -128,8 +120,7 @@ def collect():
             }
 
             print(
-                f"  {method:9s}: {len(ids):2d} papers "
-                f"({latency:.2f}s)",
+                f"  {method:9s}: {len(ids):2d} papers ({latency:.2f}s)",
                 flush=True,
             )
 
@@ -143,14 +134,16 @@ def collect():
         random.Random(f"2026-{qid}").shuffle(candidates)
 
         for paper in candidates:
-            judgment_rows.append({
-                "query_id": qid,
-                "query": query,
-                "paper_id": paper["paper_id"],
-                "title": paper["title"],
-                "abstract": paper["abstract"],
-                "relevance": "",
-            })
+            judgment_rows.append(
+                {
+                    "query_id": qid,
+                    "query": query,
+                    "paper_id": paper["paper_id"],
+                    "title": paper["title"],
+                    "abstract": paper["abstract"],
+                    "relevance": "",
+                }
+            )
 
         print(f"  Unique candidates: {len(candidates)}")
 
@@ -160,9 +153,7 @@ def collect():
         encoding="utf-8",
     )
 
-    with judgments_path.open(
-        "w", newline="", encoding="utf-8"
-    ) as file:
+    with judgments_path.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(
             file,
             fieldnames=[

@@ -1,0 +1,229 @@
+{
+  "model": {
+    "name": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "reasoning_effort": "low",
+    "temperature": 0.0,
+    "batch_size": 5,
+    "max_completion_tokens": 2048,
+    "request_delay_seconds": 3
+  },
+  "performance": {
+    "api_requests": 1,
+    "inference_seconds": 1.6375046249959269,
+    "wall_time_seconds": 1.6376999170024646,
+    "seconds_per_example": 0.32750092499918537,
+    "examples_per_second": 3.0534264903297217,
+    "request_latency": {
+      "mean_seconds": 1.6375046249959269,
+      "median_seconds": 1.6375046249959269,
+      "p95_seconds": 1.6375046249959269,
+      "max_seconds": 1.6375046249959269,
+      "min_seconds": 1.6375046249959269
+    },
+    "token_usage": {
+      "prompt_tokens": 815,
+      "completion_tokens": 529,
+      "total_tokens": 1344
+    },
+    "tokens_per_example": 268.8
+  },
+  "classification_metrics": {
+    "total_examples": 5,
+    "correct_predictions": 5,
+    "accuracy": 1.0,
+    "macro_f1": 0.3333333333333333,
+    "per_class": {
+      "entailment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5
+      },
+      "contradiction": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0
+      },
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "matrix": [
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "verification_metrics": {
+    "supported_claims": 5,
+    "unsupported_claims": 0,
+    "false_acceptances": 0,
+    "false_rejections": 0,
+    "false_acceptance_rate": null,
+    "false_rejection_rate": 0.0,
+    "verification_accuracy": 1.0
+  },
+  "category_metrics": {
+    "factual_accuracy": {
+      "total": 5,
+      "correct": 5,
+      "incorrect": 0,
+      "accuracy": 1.0
+    }
+  },
+  "misclassifications": [],
+  "predictions": [
+    {
+      "id": "nli_001",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed diffusion policy achieved a success rate of 59% across three simulated robotic assembly tasks."
+        }
+      ],
+      "claim": "The proposed diffusion policy achieved a 59% success rate in simulated assembly tasks.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "Evidence E1 states the diffusion policy achieved a 59% success rate across three simulated robotic assembly tasks, directly supporting the claim.",
+      "batch_number": 1
+    },
+    {
+      "id": "nli_002",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "We introduce a transformer architecture that combines visual observations with tactile sensor measurements for robotic grasping."
+        }
+      ],
+      "claim": "The architecture integrates visual and tactile information for robotic grasping.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "Evidence E2 describes a transformer architecture that combines visual observations with tactile sensor measurements for robotic grasping, which matches the claim.",
+      "batch_number": 1
+    },
+    {
+      "id": "nli_003",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Experiments on CIFAR-10 demonstrate that data augmentation improves classification accuracy from 87% to 91%."
+        }
+      ],
+      "claim": "Data augmentation improved CIFAR-10 classification accuracy by four percentage points.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "Evidence E3 reports classification accuracy improving from 87% to 91%, a rise of four percentage points, exactly as claimed.",
+      "batch_number": 1
+    },
+    {
+      "id": "nli_004",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed retrieval system combines BM25 and dense vector retrieval using reciprocal rank fusion."
+        }
+      ],
+      "claim": "The retrieval system uses reciprocal rank fusion to combine lexical and dense retrieval.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "Evidence E4 indicates the retrieval system combines BM25 (lexical) and dense vector retrieval using reciprocal rank fusion, aligning with the claim.",
+      "batch_number": 1
+    },
+    {
+      "id": "nli_005",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Our language model was fine-tuned using 50,000 instruction-response pairs without modifying the tokenizer."
+        }
+      ],
+      "claim": "The original tokenizer was retained during fine-tuning.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "Evidence E5 notes that fine‑tuning was done without modifying the tokenizer, confirming that the original tokenizer was retained.",
+      "batch_number": 1
+    }
+  ],
+  "batches": [
+    {
+      "batch_number": 1,
+      "claim_ids": [
+        "nli_001",
+        "nli_002",
+        "nli_003",
+        "nli_004",
+        "nli_005"
+      ],
+      "claim_count": 5,
+      "latency_seconds": 1.6375046249959269,
+      "prompt_tokens": 815,
+      "completion_tokens": 529,
+      "total_tokens": 1344,
+      "provider_timings": {
+        "queue_time": 0.374813335,
+        "prompt_time": 0.047338133,
+        "completion_time": 1.098289125,
+        "total_time": 1.145627258
+      }
+    }
+  ],
+  "dataset": {
+    "name": "synthetic_nli_v1.jsonl",
+    "total_examples": 5,
+    "limit": 5
+  }
+}

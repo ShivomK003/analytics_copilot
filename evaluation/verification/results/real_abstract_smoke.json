@@ -1,0 +1,171 @@
+{
+  "version": "real_abstract_v1",
+  "model": "openai/gpt-oss-120b",
+  "complete": true,
+  "questions": [
+    {
+      "question_id": "Q01",
+      "question": "What are the limitations of diffusion policies in robotic manipulation?",
+      "answer": {
+        "status": "partially_answered",
+        "claims": [
+          {
+            "text": "Diffusion policies often lack explicit physical reasoning, leading to averaged or suboptimal actions when manipulating objects with heterogeneous material properties.",
+            "citations": [
+              "S1"
+            ]
+          },
+          {
+            "text": "Standard diffusion policies may fail to generalize across tasks and environments because they tend to imitate superficial action correlations rather than underlying intent.",
+            "citations": [
+              "S4"
+            ]
+          },
+          {
+            "text": "Existing diffusion policies typically do not incorporate explicit foresight about future interaction states, relying on implicit emergence of such information, which can limit performance on long‑horizon manipulation.",
+            "citations": [
+              "S3"
+            ]
+          },
+          {
+            "text": "Fine‑tuning diffusion policies via reinforcement learning is computationally expensive and sample‑inefficient, reflecting a limitation in adapting pre‑trained diffusion models to novel manipulation scenarios.",
+            "citations": [
+              "S5"
+            ]
+          }
+        ],
+        "limitations": [
+          "The provided abstracts do not quantify how each limitation impacts specific manipulation metrics (e.g., success rates, error bounds).",
+          "No direct evidence is given about limitations related to real‑time inference speed, memory consumption, or safety guarantees of diffusion policies."
+        ]
+      },
+      "evidence": {
+        "S1": {
+          "paper_id": "2611.04493v1",
+          "title": "Physical Diffusion Policy via MPM-Guided 3D Gaussian Simulation",
+          "arxiv_url": "http://arxiv.org/abs/2611.04493v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.04493v1",
+          "selection_rank": 1,
+          "retrieval_rank": 8,
+          "chunk_index": 1,
+          "similarity": 0.696158367624381,
+          "abstract": "Learning robust manipulation policies for diverse everyday objects remains challenging because objects with different materials exhibit distinct deformation and contact dynamics. While diffusion policies provide a powerful framework for modeling multimodal manipulation behaviors, they typically lack explicit physical reasoning and may produce averaged actions when facing heterogeneous objects. We present a physics-aware diffusion policy that augments visual imitation learning with object physical understanding. Our framework recovers material properties from visual demonstrations by coupling 3D Gaussian Splatting with differentiable Material Point Method simulation, where video guidance and particle-level constraints enable accurate physical parameter estimation. The estimated physics conditions are further integrated into a material-aware Mixture-of-Experts diffusion policy, allowing adaptive behavior generation across different physical regimes. For practical deployment, we introduce a physics memory bank that provides efficient physical retrieval without requiring online simulation optimization. Experiments on a wide range of simulated and real-world objects demonstrate improved manipulation success and generalization over existing diffusion-based approaches. These results show that incorporating physical knowledge is critical for scalable robot manipulation in diverse environments."
+        },
+        "S2": {
+          "paper_id": "2611.02677v1",
+          "title": "Visuo-tactile Diffusion Policy for Robotic Manipulation with Auxiliary Tactile Dynamics Prediction",
+          "arxiv_url": "http://arxiv.org/abs/2611.02677v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.02677v1",
+          "selection_rank": 2,
+          "retrieval_rank": 12,
+          "chunk_index": 1,
+          "similarity": 0.629586338996887,
+          "abstract": "Long-horizon robotic assembly requires reliable perception and action across grasping, alignment, and insertion. Vision captures global object pose and scene context, where as fingertip touch provides local contact cues that are especially useful as contact states change. We present a visuotactile diffusion policy that combines four-step histories from two camera views and two fingertip tactile images to condition action-sequence generation. A recurrent temporal representation integrates recent observations from both modalities. To encourage it to capture how contact evolves under action, an auxiliary objective predicts fingertip-image changes two steps ahead from the temporal representation and demonstrated actions. This objective is used only during training and adds no inference-time computation. Across three independent training seeds in MuJoCo assembly experiments, the full model achieves an average success rate of $59.0\\% \\pm 2.6\\%$, improving on the visual-only baseline ($42.7\\% \\pm 1.5\\%$) by 16.3 percentage points."
+        },
+        "S3": {
+          "paper_id": "2609.20669v1",
+          "title": "Learning Foresight without Explicit Trajectories for 3D Diffusion Policies",
+          "arxiv_url": "http://arxiv.org/abs/2609.20669v1",
+          "pdf_url": "https://arxiv.org/pdf/2609.20669v1",
+          "selection_rank": 3,
+          "retrieval_rank": 9,
+          "chunk_index": 1,
+          "similarity": 0.647244057223556,
+          "abstract": "3D diffusion policies are strong at generating geometrically grounded actions from current observations, but successful manipulation requires not only knowing what motion is feasible now, but also anticipating where the interaction is heading. Existing policies largely leave such foresight to emerge implicitly from action learning. We introduce Movement Trend Guidance, a simple but effective way to provide this foresight without introducing an explicit plan. From a short observation history, the policy learns a compact latent representation of interaction evolution. During training, sparse future gripper states supervise this representation; at inference, only the latent is retained as future-oriented conditioning alongside the current observation. The latent provides global conditioning for action generation, while an additional gated FiLM branch is used only at the UNet bottleneck. Despite adding only 3.52% more parameters to DP3, our method preserves the original dense-action and receding-horizon formulation and consistently improves upon DP3 across RoboTwin2.0, LIBERO-40, and DexArt. It reaches 62.8% vs. 56.1% in 50-task RoboTwin2.0 mixed training, 71.93% vs. 37.08% on LIBERO-40, and 72.0% vs. 49.0% on five real-robot tasks. These results show that a diffusion policy can benefit substantially from knowing where an interaction is heading, without being told exactly where to move."
+        },
+        "S4": {
+          "paper_id": "2607.07076v1",
+          "title": "PriGo: Test-Time Primitive Guidance to Diffusion and Flow Policies for Adaptive Robotic Manipulation",
+          "arxiv_url": "http://arxiv.org/abs/2607.07076v1",
+          "pdf_url": "https://arxiv.org/pdf/2607.07076v1",
+          "selection_rank": 4,
+          "retrieval_rank": 10,
+          "chunk_index": 1,
+          "similarity": 0.645279109477997,
+          "abstract": "Imitation learning has enabled remarkable progress in robotic manipulation, especially with diffusion and flow-based policies that generate complex visuomotor behaviors directly from demonstrations. Yet, despite their strong performance, these policies often fail to generalize across tasks and environments. A key reason is that existing policies tend to imitate superficial action correlations rather than the underlying intent. Inspired by the compositional structure of human behaviors, we propose PriGo, a primitive-guided test-time adaptive framework for robust robotic manipulation. PriGo introduces PANet, a lightweight primitive prediction module that infers primitive distributions directly from observations. We further propose a differentiable primitive guidance mechanism that refines generated actions during inference, steering trajectories toward semantically consistent behaviors. Unlike prior primitive-conditioned approaches, PriGo operates entirely at test time and can be seamlessly integrated into pretrained diffusion and flow policies without retraining. Extensive experiments on LIBERO, CALVIN, SIMPLER, and real-world robotic tasks demonstrate that PriGo consistently improves robustness, long-horizon execution, and generalization ability across both diffusion and flow-based policies."
+        },
+        "S5": {
+          "paper_id": "2611.07275v1",
+          "title": "Efficient Diffusion Policy Fine Tuning with Latent Noise Representation Bridging",
+          "arxiv_url": "http://arxiv.org/abs/2611.07275v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.07275v1",
+          "selection_rank": 5,
+          "retrieval_rank": 15,
+          "chunk_index": 1,
+          "similarity": 0.597845411172237,
+          "abstract": "Pre-trained diffusion and flow policies have emerged as powerful backbones for robotics, yet adapting them to novel data via reinforcement learning (RL) remains computationally expensive, sample inefficient and lacks theoretical guarantees. Prior approaches that fine-tune the initial noise bypass costly backpropagation through time but struggle with the \"noise aliasing\" problem: there does not exista natural link between the noise space value and the action space value. This paper resolves these challenges by introducing the Latent Noise Linear Markov Decision Process (LNL-MDP). We derive the Bridge Equation for LNL-MDPs which eliminates the noise aliasing problem by aligning values with a shared representation between the noise and the action space. Furthermore, our LNL-MDP fine tuning framework falls under the FineTuneRL theory with near-optimal guarantee. Leveraging these insights, we propose Latent Representation Bridging for Diffusion (LARBRID), an algorithm that efficiently learns the representation to optimize the initial distribution that steers the pre-trained model to act optimally in the environment. It yields up to 2-3$\\times$ performance increases on challenging control problems across a diverse suite of robotic locomotion and manipulation tasks. Code can be found at: github.com/Maincode-Research/LARBRID.git."
+        }
+      },
+      "cases": [
+        {
+          "id": "Q01_C1",
+          "origin": "generated",
+          "claim": "Diffusion policies often lack explicit physical reasoning, leading to averaged or suboptimal actions when manipulating objects with heterogeneous material properties.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q01_C2",
+          "origin": "generated",
+          "claim": "Standard diffusion policies may fail to generalize across tasks and environments because they tend to imitate superficial action correlations rather than underlying intent.",
+          "citations": [
+            "S4"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q01_C3",
+          "origin": "generated",
+          "claim": "Existing diffusion policies typically do not incorporate explicit foresight about future interaction states, relying on implicit emergence of such information, which can limit performance on long‑horizon manipulation.",
+          "citations": [
+            "S3"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q01_C4",
+          "origin": "generated",
+          "claim": "Fine‑tuning diffusion policies via reinforcement learning is computationally expensive and sample‑inefficient, reflecting a limitation in adapting pre‑trained diffusion models to novel manipulation scenarios.",
+          "citations": [
+            "S5"
+          ],
+          "expected_label": null
+        }
+      ],
+      "timings": {
+        "evidence_assembly_seconds": 14.11540149999928,
+        "evidence_packing_seconds": 0.00210499999957392,
+        "synthesis_seconds": 1.2635735829971964,
+        "research_seconds": 15.48770358299953
+      },
+      "token_budget": {
+        "context_window": 131072,
+        "fixed_prompt_tokens": 486,
+        "evidence_budget": 128238,
+        "evidence_tokens_used": 1336,
+        "unused_evidence_budget": 126902,
+        "final_prompt_tokens": 1822,
+        "completion_budget": 2048,
+        "formatting_allowance": 300,
+        "estimated_total_tokens": 4170
+      },
+      "synthesis_api_calls": [
+        {
+          "latency_seconds": 1.2569090409961063,
+          "prompt_tokens": 2078,
+          "completion_tokens": 314,
+          "total_tokens": 2392,
+          "cached_tokens": null,
+          "provider_timings": {
+            "queue_time": 0.3742733,
+            "prompt_time": 0.095233746,
+            "completion_time": 0.65289921,
+            "total_time": 0.748132956
+          }
+        }
+      ]
+    }
+  ]
+}

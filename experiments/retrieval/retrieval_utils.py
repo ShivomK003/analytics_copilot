@@ -33,7 +33,7 @@ def keyword_search(conn, query, paper_ids, top_k=10):
                 paper_ids,
                 query,
                 top_k,
-            )
+            ),
         )
 
         rows = cursor.fetchall()
@@ -65,21 +65,22 @@ def flexible_keyword_search(conn, query, paper_ids, top_k=10):
             ORDER BY score DESC, paper_id
             LIMIT %s;
         """
-    
+
     with conn.cursor(cursor_factory=RealDictCursor) as cursor:
-            cursor.execute(
-                search_query,
-                (
-                    or_query,
-                    paper_ids,
-                    or_query,
-                    top_k,
-                )
-            )
-    
-            rows = cursor.fetchall()
-    
+        cursor.execute(
+            search_query,
+            (
+                or_query,
+                paper_ids,
+                or_query,
+                top_k,
+            ),
+        )
+
+        rows = cursor.fetchall()
+
     return rows
+
 
 def semantic_search(conn, query, paper_ids, model, model_name, top_k=10):
     search_sqlquery = """
@@ -98,20 +99,12 @@ def semantic_search(conn, query, paper_ids, model, model_name, top_k=10):
     vector_string = "[" + ",".join(map(str, query_embeddings)) + "]"
 
     with conn.cursor(cursor_factory=RealDictCursor) as cursor:
-        cursor.execute(
-            search_sqlquery,
-            (
-                vector_string, 
-                model_name,
-                paper_ids,
-                top_k
-            )
-        )
+        cursor.execute(search_sqlquery, (vector_string, model_name, paper_ids, top_k))
 
         rows = cursor.fetchall()
 
     return rows
- 
+
 
 def reciprocal_rank_fusion(keyword_results, semantic_results, k=60):
     rrf_scores = {}
@@ -124,36 +117,33 @@ def reciprocal_rank_fusion(keyword_results, semantic_results, k=60):
 
     ## SEMANTIC SEARCH CONTRIBUTION
     for rank, result in enumerate(semantic_results, start=1):
-        paper_id = result['paper_id']
+        paper_id = result["paper_id"]
 
         rrf_scores[paper_id] = rrf_scores.get(paper_id, 0) + 1 / (k + rank)
 
-    sorted_scores = sorted(
-        rrf_scores.items(),
-        key=lambda item: (-item[1], item[0])
-    )
+    sorted_scores = sorted(rrf_scores.items(), key=lambda item: (-item[1], item[0]))
 
     return [
-    {"paper_id": paper_id, "rrf_score": score}
-    for paper_id, score in sorted_scores
-]
+        {"paper_id": paper_id, "rrf_score": score} for paper_id, score in sorted_scores
+    ]
 
 
 def precision_at_k(results, judgments, k=5):
     precisionk_count = 0
     for result in results[:k]:
-        if judgments.get(result['paper_id'], 0) > 0:
-                precisionk_count += 1
+        if judgments.get(result["paper_id"], 0) > 0:
+            precisionk_count += 1
     if k > 0:
         precisionk = precisionk_count / float(k)
         return precisionk
     else:
         raise ValueError("k has to be positive number")
 
+
 def recall_at_k(results, judgments, k=5):
     recallk_count = 0
     for result in results[:k]:
-        if judgments.get(result['paper_id'], 0) > 0:
+        if judgments.get(result["paper_id"], 0) > 0:
             recallk_count += 1
 
     positive_judgment_count = 0
@@ -174,22 +164,19 @@ def ndcg_at_k(results, judgments, k=5):
 
         for rank, result in enumerate(results[:k], start=1):
             relevance = judgments.get(result["paper_id"], 0)
-            gain = 2 ** relevance - 1
+            gain = 2**relevance - 1
             discounted_gain = math.log2(rank + 1)
             dcg += gain / discounted_gain
 
         return dcg
 
     def idcg_at_k(judgments, k=5):
-        ideal_relevances = sorted(
-            judgments.values(),
-            reverse=True
-        )[:k]
+        ideal_relevances = sorted(judgments.values(), reverse=True)[:k]
 
         idcg = 0.0
 
         for rank, relevance in enumerate(ideal_relevances, start=1):
-            gain = 2 ** relevance - 1
+            gain = 2**relevance - 1
             discount = math.log2(rank + 1)
             idcg += gain / discount
 
@@ -202,7 +189,6 @@ def ndcg_at_k(results, judgments, k=5):
         return 0.0
 
     return dcg / idcg
-
 
 
 def rerank_papers(query, candidates, papers_by_id, reranker, top_k=10):

@@ -1,0 +1,604 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "batch_size": 5,
+  "request_delay_seconds": 30.0,
+  "complete": true,
+  "questions": [
+    {
+      "question_id": "Q01",
+      "question": "What are the limitations of diffusion policies in robotic manipulation?",
+      "claim_count": 4,
+      "research_seconds": 9.934088125002745,
+      "verification_seconds": 1.52508483400743,
+      "combined_seconds_excluding_pacing": 11.459172959010175,
+      "verification_overhead_percent": 15.352036491089699,
+      "token_usage": {
+        "prompt_tokens": 1697,
+        "completion_tokens": 434,
+        "total_tokens": 2131
+      },
+      "predictions": [
+        {
+          "id": "Q01_C1",
+          "origin": "generated",
+          "claim": "Diffusion policies often lack explicit physical reasoning, leading to averaged or suboptimal actions when manipulating objects with heterogeneous material properties.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E1 explicitly states that diffusion policies typically lack explicit physical reasoning and may produce averaged actions when dealing with heterogeneous objects, directly supporting the claim."
+        },
+        {
+          "id": "Q01_C2",
+          "origin": "generated",
+          "claim": "Standard diffusion policies may fail to generalize across tasks and environments because they tend to imitate superficial action correlations rather than underlying intent.",
+          "citations": [
+            "S4"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E2 explains that existing diffusion policies often fail to generalize because they imitate superficial action correlations rather than the underlying intent, which aligns exactly with the claim."
+        },
+        {
+          "id": "Q01_C3",
+          "origin": "generated",
+          "claim": "Existing diffusion policies typically do not incorporate explicit foresight about future interaction states, relying on implicit emergence of such information, which can limit performance on long-horizon manipulation.",
+          "citations": [
+            "S3"
+          ],
+          "expected_label": "neutral",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E3 notes that current diffusion policies leave foresight to emerge implicitly and do not incorporate explicit future interaction states, matching the claim's description of limited performance on long‑horizon tasks."
+        },
+        {
+          "id": "Q01_C4",
+          "origin": "generated",
+          "claim": "Fine‑tuning diffusion policies via reinforcement learning is computationally expensive and sample‑inefficient, and suffers from a “noise aliasing” problem that hampers effective adaptation to new tasks.",
+          "citations": [
+            "S5"
+          ],
+          "expected_label": "neutral",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E4 reports that fine‑tuning diffusion policies via reinforcement learning is computationally expensive, sample‑inefficient, and suffers from a noise aliasing problem, directly confirming the claim."
+        }
+      ],
+      "batches": [
+        {
+          "batch_number": 1,
+          "claim_ids": [
+            "Q01_C1",
+            "Q01_C2",
+            "Q01_C3",
+            "Q01_C4"
+          ],
+          "claim_count": 4,
+          "latency_seconds": 1.52508483400743,
+          "prompt_tokens": 1697,
+          "completion_tokens": 434,
+          "total_tokens": 2131,
+          "provider_timings": {
+            "queue_time": 0.323257325,
+            "prompt_time": 0.099948662,
+            "completion_time": 0.922432663,
+            "total_time": 1.022381325
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "question": "How do vision-language-action models improve robotic manipulation?",
+      "claim_count": 5,
+      "research_seconds": 6.214445457997499,
+      "verification_seconds": 1.8230026670062216,
+      "combined_seconds_excluding_pacing": 8.03744812500372,
+      "verification_overhead_percent": 29.33492102115341,
+      "token_usage": {
+        "prompt_tokens": 2259,
+        "completion_tokens": 714,
+        "total_tokens": 2973
+      },
+      "predictions": [
+        {
+          "id": "Q02_C1",
+          "origin": "generated",
+          "claim": "Distribution-matching steering (DiMaS) enables fine‑grained behavioral control of vision‑language‑action (VLA) policies by transporting representation distributions rather than shifting along a fixed linear direction, improving the ability to modulate how robots execute manipulation tasks.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E1 introduces DiMaS as a distribution‑matching steering strategy for flow‑matching VLAs, explains that it transports between representation distributions rather than shifting along a fixed linear direction, and reports that it effectively controls behavior across two state‑of‑the‑art VLAs, directly supporting the claim."
+        },
+        {
+          "id": "Q02_C2",
+          "origin": "generated",
+          "claim": "Spatially Grounded Latent Lookahead (SG‑LL) augments VLA models with a compact latent that predicts actionable near‑future representations grounded in spatial tokens, leading to higher manipulation success in both simulation (LIBERO‑Plus, CALVIN) and real‑world tasks.",
+          "citations": [
+            "S2"
+          ],
+          "expected_label": "neutral",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E2 describes SG‑LL, which learns a compact latent that predicts actionable near‑future representations grounded in spatial tokens, and reports improved performance on LIBERO‑Plus, CALVIN, and real‑world manipulation tasks, fully supporting the claim."
+        },
+        {
+          "id": "Q02_C3",
+          "origin": "generated",
+          "claim": "Semantically Aligned action Tokenizer (SALT) aligns action trajectory representations with language by adding an auxiliary language recovery objective, preserving verb‑grounding information and raising average success rates from 42.7 % (reconstruction‑only) to 71.9 % on the SimplerEnv benchmark.",
+          "citations": [
+            "S3"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E3 states that SALT adds an auxiliary language‑recovery objective, preserves verb‑grounding information, and achieves 71.9% average success on SimplerEnv compared with 42.7% for a reconstruction‑only tokenizer, exactly matching the claim."
+        },
+        {
+          "id": "Q02_C4",
+          "origin": "generated",
+          "claim": "Causal analysis of VLA models reveals that task‑relevant visual and textual information reaches the Action Expert primarily through a narrow band of mid‑to‑late cross‑attention layers (the action‑conditioning interface); restricting conditioning to a subset of these layers reduces inference FLOPs by up to 33 % while maintaining comparable task success, demonstrating efficiency gains without sacrificing performance.",
+          "citations": [
+            "S4"
+          ],
+          "expected_label": "neutral",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E4 shows that causal analysis identifies a narrow band of mid‑to‑late cross‑attention layers (the action‑conditioning interface) as the main pathway, and that limiting conditioning to 3 of 36 layers cuts FLOPs by up to 33% while keeping task success comparable (46.7% vs 46.9%), confirming the claim."
+        },
+        {
+          "id": "Q02_C5",
+          "origin": "generated",
+          "claim": "Integrating explicit spatial distance and geometric structure perception (W³H‑VLA) alongside semantic entity features improves manipulation performance across real‑world and simulated benchmarks, showing that encoding where entities are, how they are shaped, and when spatial information should dominate enhances VLA action prediction.",
+          "citations": [
+            "S5"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E5 introduces W³H‑VLA, which adds explicit spatial distance and geometric structure perception to semantic entity features, and reports superior performance across real‑world and simulated benchmarks, supporting the claim."
+        }
+      ],
+      "batches": [
+        {
+          "batch_number": 1,
+          "claim_ids": [
+            "Q02_C1",
+            "Q02_C2",
+            "Q02_C3",
+            "Q02_C4",
+            "Q02_C5"
+          ],
+          "claim_count": 5,
+          "latency_seconds": 1.8230026670062216,
+          "prompt_tokens": 2259,
+          "completion_tokens": 714,
+          "total_tokens": 2973,
+          "provider_timings": {
+            "queue_time": 0.162711654,
+            "prompt_time": 0.109500285,
+            "completion_time": 1.485088397,
+            "total_time": 1.594588682
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "question": "What techniques reduce LLM inference costs?",
+      "claim_count": 3,
+      "research_seconds": 6.67718129199784,
+      "verification_seconds": 1.2288779999944381,
+      "combined_seconds_excluding_pacing": 7.906059291992278,
+      "verification_overhead_percent": 18.40414309953164,
+      "token_usage": {
+        "prompt_tokens": 1095,
+        "completion_tokens": 369,
+        "total_tokens": 1464
+      },
+      "predictions": [
+        {
+          "id": "Q03_C1",
+          "origin": "generated",
+          "claim": "Using more aggressive Grouped Query Attention (GQA) KV grouping can reduce per‑token energy consumption by up to threefold compared with standard multi‑head attention.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E1 explicitly reports that more aggressive GQA KV grouping reduces per‑token energy by up to 3× compared with standard multi‑head attention, directly supporting the claim."
+        },
+        {
+          "id": "Q03_C2",
+          "origin": "generated",
+          "claim": "Prefix caching, which reuses previously computed KV‑cache entries for repeated input prefixes, can eliminate most of the prefill energy cost (approximately a 93% reduction).",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E1 states that prefix caching removes most of the prefill cost (‑93%), which aligns with the claim that it can eliminate most of the prefill energy cost (~93% reduction)."
+        },
+        {
+          "id": "Q03_C3",
+          "origin": "generated",
+          "claim": "Reducing the hidden dimension of the model lowers the quadratic growth of prefill energy, thereby decreasing inference cost for long inputs.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E1 explains that prefill energy grows quadratically with hidden dimension, implying that lowering the hidden dimension reduces this quadratic growth and thus lowers inference cost for long inputs, matching the claim."
+        }
+      ],
+      "batches": [
+        {
+          "batch_number": 1,
+          "claim_ids": [
+            "Q03_C1",
+            "Q03_C2",
+            "Q03_C3"
+          ],
+          "claim_count": 3,
+          "latency_seconds": 1.2288779999944381,
+          "prompt_tokens": 1095,
+          "completion_tokens": 369,
+          "total_tokens": 1464,
+          "provider_timings": {
+            "queue_time": 0.219867022,
+            "prompt_time": 0.181764177,
+            "completion_time": 0.772265426,
+            "total_time": 0.954029603
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "question": "How does retrieval-augmented generation improve factual accuracy?",
+      "claim_count": 3,
+      "research_seconds": 5.928165083998465,
+      "verification_seconds": 1.3785627920005936,
+      "combined_seconds_excluding_pacing": 7.306727875999059,
+      "verification_overhead_percent": 23.25446023292543,
+      "token_usage": {
+        "prompt_tokens": 1478,
+        "completion_tokens": 512,
+        "total_tokens": 1990
+      },
+      "predictions": [
+        {
+          "id": "Q04_C1",
+          "origin": "generated",
+          "claim": "Retrieval-augmented generation (RAG) improves factual accuracy by selecting higher‑quality evidence for the generator, and a single relevance‑assessment pass over retrieved documents captures most of this gain, especially when the context budget is tight.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": "neutral",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E1 reports that a single relevance‑assessment pass captures the gain from assessment, especially under tight context budgets, and that this gain stems from better document selection, which aligns with the claim that RAG improves factual accuracy via higher‑quality evidence and that one relevance pass captures most of the benefit."
+        },
+        {
+          "id": "Q04_C2",
+          "origin": "generated",
+          "claim": "Balancing trust between retrieved context and the model's parametric memory according to user intent further enhances factual recovery, yielding gains of up to 65.4 percentage points on factual‑conflict benchmarks compared with standard RAG that unconditionally trusts the retrieved passages.",
+          "citations": [
+            "S2"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E2 describes Intent‑Guided Decoding, which balances trust between retrieved context and parametric memory based on user intent and reports gains of up to 65.4 percentage points on factual‑conflict benchmarks over Direct RAG, directly supporting the claim."
+        },
+        {
+          "id": "Q04_C3",
+          "origin": "generated",
+          "claim": "Preserving explicit entity grounding from retrieval through generation prevents loss of critical information that would otherwise cause factual errors, and the Dual Entity Recovery RAG (DER‑RAG) approach achieves equal or superior accuracy on multi‑hop QA benchmarks without additional fine‑tuning.",
+          "citations": [
+            "S4"
+          ],
+          "expected_label": "neutral",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E3 shows that DER‑RAG preserves explicit entity grounding throughout retrieval and generation, preventing loss of information, and that it matches or exceeds strong baselines on multi‑hop QA benchmarks without any fine‑tuning, which fully supports the claim."
+        }
+      ],
+      "batches": [
+        {
+          "batch_number": 1,
+          "claim_ids": [
+            "Q04_C1",
+            "Q04_C2",
+            "Q04_C3"
+          ],
+          "claim_count": 3,
+          "latency_seconds": 1.3785627920005936,
+          "prompt_tokens": 1478,
+          "completion_tokens": 512,
+          "total_tokens": 1990,
+          "provider_timings": {
+            "queue_time": 0.161106207,
+            "prompt_time": 0.080960385,
+            "completion_time": 1.091596519,
+            "total_time": 1.172556904
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "question": "What are the limitations of multi-agent LLM systems?",
+      "claim_count": 5,
+      "research_seconds": 6.058739249994687,
+      "verification_seconds": 1.6911166250065435,
+      "combined_seconds_excluding_pacing": 7.749855875001231,
+      "verification_overhead_percent": 27.912021878281468,
+      "token_usage": {
+        "prompt_tokens": 2132,
+        "completion_tokens": 554,
+        "total_tokens": 2686
+      },
+      "predictions": [
+        {
+          "id": "Q05_C1",
+          "origin": "generated",
+          "claim": "Performance of multi-agent LLM systems degrades substantially as team size increases beyond two agents and as the action space grows, limiting the scalability of self‑play gains observed in dyadic games.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": "neutral",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E1 reports substantial performance degradation in team-based games with four or more agents and larger action spaces, directly supporting the claim that scalability of self‑play gains is limited as team size and action space grow."
+        },
+        {
+          "id": "Q05_C2",
+          "origin": "generated",
+          "claim": "Safety of multi-agent LLM systems is compromised when isolation boundaries (user‑agent, agent‑tool, agent‑execution, agent‑agent, system‑environment) are violated, allowing failures such as prompt injection, tool misuse, and memory poisoning to propagate across components.",
+          "citations": [
+            "S2"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E2 describes how violations of isolation boundaries enable failures such as prompt injection, tool misuse, and memory poisoning to propagate, confirming the claim that safety is compromised when those boundaries are broken."
+        },
+        {
+          "id": "Q05_C3",
+          "origin": "generated",
+          "claim": "Prompt optimization for multi-agent LLM systems faces an exponentially growing search space with team size and workflow complexity, making it difficult to reliably achieve performance gains across diverse configurations.",
+          "citations": [
+            "S3"
+          ],
+          "expected_label": "neutral",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E3 states that prompt optimization for multi‑agent systems faces an exponentially growing search space with team size and workflow complexity, making reliable performance gains uncertain, which aligns with the claim."
+        },
+        {
+          "id": "Q05_C4",
+          "origin": "generated",
+          "claim": "Shared memory or state between agents unintentionally creates a communication channel; without explicit coordination prompts, agents may still influence each other, requiring careful namespacing, separation, and logging of shared state.",
+          "citations": [
+            "S4"
+          ],
+          "expected_label": "entailment",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E4 shows that shared memory acts as an unintended communication channel and recommends namespacing, separation, and logging, directly supporting the claim."
+        },
+        {
+          "id": "Q05_C5",
+          "origin": "generated",
+          "claim": "Interaction among agents leads to rapid opinion homogenization, reducing the diversity that safety mechanisms (e.g., debate, juries, ensembles) rely on; network structure only modestly mitigates this effect and prompt‑level strategies only delay, but do not prevent, collapse.",
+          "citations": [
+            "S5"
+          ],
+          "expected_label": "neutral",
+          "predicted_label": "entailment",
+          "explanation": "Evidence E5 finds that interaction leads to reduced stance variance and opinion homogenization, with network structure only modestly affecting outcomes and prompt strategies merely delaying collapse, matching the claim."
+        }
+      ],
+      "batches": [
+        {
+          "batch_number": 1,
+          "claim_ids": [
+            "Q05_C1",
+            "Q05_C2",
+            "Q05_C3",
+            "Q05_C4",
+            "Q05_C5"
+          ],
+          "claim_count": 5,
+          "latency_seconds": 1.6911166250065435,
+          "prompt_tokens": 2132,
+          "completion_tokens": 554,
+          "total_tokens": 2686,
+          "provider_timings": {
+            "queue_time": 0.29250368,
+            "prompt_time": 0.114465616,
+            "completion_time": 1.16198592,
+            "total_time": 1.276451536
+          }
+        }
+      ]
+    }
+  ],
+  "wall_time_seconds": 127.67115420900518,
+  "summary": {
+    "questions": 5,
+    "total_claims": 20,
+    "reviewed_claims": 20,
+    "unreviewed_claims": 0,
+    "api_requests": 5,
+    "verification_seconds": 7.646644918015227,
+    "request_latency": {
+      "mean_seconds": 1.5293289836030453,
+      "median_seconds": 1.52508483400743,
+      "p95_seconds": 1.796625458606286,
+      "max_seconds": 1.8230026670062216,
+      "min_seconds": 1.2288779999944381
+    },
+    "token_usage": {
+      "prompt_tokens": 8661,
+      "completion_tokens": 2583,
+      "total_tokens": 11244
+    },
+    "verdict_counts": {
+      "contradiction": 0,
+      "entailment": 20,
+      "neutral": 0
+    },
+    "classification_metrics": {
+      "total_examples": 20,
+      "correct_predictions": 11,
+      "accuracy": 0.55,
+      "macro_f1": 0.23655913978494625,
+      "per_class": {
+        "entailment": {
+          "precision": 0.55,
+          "recall": 1.0,
+          "f1-score": 0.7096774193548387,
+          "support": 11
+        },
+        "contradiction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 9
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "matrix": [
+          [
+            11,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "verification_metrics": {
+      "supported_claims": 11,
+      "unsupported_claims": 9,
+      "false_acceptances": 9,
+      "false_rejections": 0,
+      "false_acceptance_rate": 1.0,
+      "false_rejection_rate": 0.0,
+      "verification_accuracy": 0.55
+    },
+    "misclassifications": [
+      {
+        "id": "Q01_C3",
+        "origin": "generated",
+        "claim": "Existing diffusion policies typically do not incorporate explicit foresight about future interaction states, relying on implicit emergence of such information, which can limit performance on long-horizon manipulation.",
+        "citations": [
+          "S3"
+        ],
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "explanation": "Evidence E3 notes that current diffusion policies leave foresight to emerge implicitly and do not incorporate explicit future interaction states, matching the claim's description of limited performance on long‑horizon tasks."
+      },
+      {
+        "id": "Q01_C4",
+        "origin": "generated",
+        "claim": "Fine‑tuning diffusion policies via reinforcement learning is computationally expensive and sample‑inefficient, and suffers from a “noise aliasing” problem that hampers effective adaptation to new tasks.",
+        "citations": [
+          "S5"
+        ],
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "explanation": "Evidence E4 reports that fine‑tuning diffusion policies via reinforcement learning is computationally expensive, sample‑inefficient, and suffers from a noise aliasing problem, directly confirming the claim."
+      },
+      {
+        "id": "Q02_C2",
+        "origin": "generated",
+        "claim": "Spatially Grounded Latent Lookahead (SG‑LL) augments VLA models with a compact latent that predicts actionable near‑future representations grounded in spatial tokens, leading to higher manipulation success in both simulation (LIBERO‑Plus, CALVIN) and real‑world tasks.",
+        "citations": [
+          "S2"
+        ],
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "explanation": "Evidence E2 describes SG‑LL, which learns a compact latent that predicts actionable near‑future representations grounded in spatial tokens, and reports improved performance on LIBERO‑Plus, CALVIN, and real‑world manipulation tasks, fully supporting the claim."
+      },
+      {
+        "id": "Q02_C4",
+        "origin": "generated",
+        "claim": "Causal analysis of VLA models reveals that task‑relevant visual and textual information reaches the Action Expert primarily through a narrow band of mid‑to‑late cross‑attention layers (the action‑conditioning interface); restricting conditioning to a subset of these layers reduces inference FLOPs by up to 33 % while maintaining comparable task success, demonstrating efficiency gains without sacrificing performance.",
+        "citations": [
+          "S4"
+        ],
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "explanation": "Evidence E4 shows that causal analysis identifies a narrow band of mid‑to‑late cross‑attention layers (the action‑conditioning interface) as the main pathway, and that limiting conditioning to 3 of 36 layers cuts FLOPs by up to 33% while keeping task success comparable (46.7% vs 46.9%), confirming the claim."
+      },
+      {
+        "id": "Q04_C1",
+        "origin": "generated",
+        "claim": "Retrieval-augmented generation (RAG) improves factual accuracy by selecting higher‑quality evidence for the generator, and a single relevance‑assessment pass over retrieved documents captures most of this gain, especially when the context budget is tight.",
+        "citations": [
+          "S1"
+        ],
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "explanation": "Evidence E1 reports that a single relevance‑assessment pass captures the gain from assessment, especially under tight context budgets, and that this gain stems from better document selection, which aligns with the claim that RAG improves factual accuracy via higher‑quality evidence and that one relevance pass captures most of the benefit."
+      },
+      {
+        "id": "Q04_C3",
+        "origin": "generated",
+        "claim": "Preserving explicit entity grounding from retrieval through generation prevents loss of critical information that would otherwise cause factual errors, and the Dual Entity Recovery RAG (DER‑RAG) approach achieves equal or superior accuracy on multi‑hop QA benchmarks without additional fine‑tuning.",
+        "citations": [
+          "S4"
+        ],
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "explanation": "Evidence E3 shows that DER‑RAG preserves explicit entity grounding throughout retrieval and generation, preventing loss of information, and that it matches or exceeds strong baselines on multi‑hop QA benchmarks without any fine‑tuning, which fully supports the claim."
+      },
+      {
+        "id": "Q05_C1",
+        "origin": "generated",
+        "claim": "Performance of multi-agent LLM systems degrades substantially as team size increases beyond two agents and as the action space grows, limiting the scalability of self‑play gains observed in dyadic games.",
+        "citations": [
+          "S1"
+        ],
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "explanation": "Evidence E1 reports substantial performance degradation in team-based games with four or more agents and larger action spaces, directly supporting the claim that scalability of self‑play gains is limited as team size and action space grow."
+      },
+      {
+        "id": "Q05_C3",
+        "origin": "generated",
+        "claim": "Prompt optimization for multi-agent LLM systems faces an exponentially growing search space with team size and workflow complexity, making it difficult to reliably achieve performance gains across diverse configurations.",
+        "citations": [
+          "S3"
+        ],
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "explanation": "Evidence E3 states that prompt optimization for multi‑agent systems faces an exponentially growing search space with team size and workflow complexity, making reliable performance gains uncertain, which aligns with the claim."
+      },
+      {
+        "id": "Q05_C5",
+        "origin": "generated",
+        "claim": "Interaction among agents leads to rapid opinion homogenization, reducing the diversity that safety mechanisms (e.g., debate, juries, ensembles) rely on; network structure only modestly mitigates this effect and prompt‑level strategies only delay, but do not prevent, collapse.",
+        "citations": [
+          "S5"
+        ],
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "explanation": "Evidence E5 finds that interaction leads to reduced stance variance and opinion homogenization, with network structure only modestly affecting outcomes and prompt strategies merely delaying collapse, matching the claim."
+      }
+    ]
+  }
+}

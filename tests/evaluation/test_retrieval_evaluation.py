@@ -1,4 +1,3 @@
-
 """Unit tests for retrieval evaluation metrics."""
 
 import pytest
@@ -12,17 +11,13 @@ from evaluation.retrieval.evaluate import (
 def test_precision_at_five():
     grades = {"A": 2, "B": 1, "C": 0}
 
-    assert precision_at_k(
-        ["A", "B", "C"], grades
-    ) == pytest.approx(0.4)
+    assert precision_at_k(["A", "B", "C"], grades) == pytest.approx(0.4)
 
 
 def test_perfect_ndcg():
     grades = {"A": 2, "B": 1, "C": 0}
 
-    assert ndcg_at_k(
-        ["A", "B", "C"], grades
-    ) == pytest.approx(1.0)
+    assert ndcg_at_k(["A", "B", "C"], grades) == pytest.approx(1.0)
 
 
 def test_worse_ranking_has_lower_ndcg():

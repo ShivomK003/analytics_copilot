@@ -1,0 +1,1546 @@
+{
+  "model": {
+    "name": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "reasoning_effort": "low",
+    "temperature": 0.0,
+    "max_completion_tokens": 512,
+    "request_delay_seconds": 3
+  },
+  "performance": {
+    "inference_seconds": 156.04798249798478,
+    "wall_time_seconds": 333.3101612499959,
+    "seconds_per_example": 2.6007997082997463,
+    "examples_per_second": 0.3844971209465963,
+    "token_usage": {
+      "prompt_tokens": 25503,
+      "completion_tokens": 6432,
+      "total_tokens": 31935
+    }
+  },
+  "classification_metrics": {
+    "total_examples": 60,
+    "correct_predictions": 60,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "entailment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 14
+      },
+      "contradiction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 23
+      },
+      "neutral": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 23
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "matrix": [
+        [
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          23
+        ]
+      ]
+    }
+  },
+  "verification_metrics": {
+    "supported_claims": 14,
+    "unsupported_claims": 46,
+    "false_acceptances": 0,
+    "false_rejections": 0,
+    "false_acceptance_rate": 0.0,
+    "false_rejection_rate": 0.0,
+    "verification_accuracy": 1.0
+  },
+  "category_metrics": {
+    "factual_accuracy": {
+      "total": 10,
+      "correct": 10,
+      "incorrect": 0,
+      "accuracy": 1.0
+    },
+    "numerical_accuracy": {
+      "total": 10,
+      "correct": 10,
+      "incorrect": 0,
+      "accuracy": 1.0
+    },
+    "negation_contradiction": {
+      "total": 10,
+      "correct": 10,
+      "incorrect": 0,
+      "accuracy": 1.0
+    },
+    "unsupported_information": {
+      "total": 10,
+      "correct": 10,
+      "incorrect": 0,
+      "accuracy": 1.0
+    },
+    "scientific_overgeneralization": {
+      "total": 10,
+      "correct": 10,
+      "incorrect": 0,
+      "accuracy": 1.0
+    },
+    "multi_source_reasoning": {
+      "total": 10,
+      "correct": 10,
+      "incorrect": 0,
+      "accuracy": 1.0
+    }
+  },
+  "misclassifications": [],
+  "predictions": [
+    {
+      "id": "nli_001",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed diffusion policy achieved a success rate of 59% across three simulated robotic assembly tasks."
+        }
+      ],
+      "claim": "The proposed diffusion policy achieved a 59% success rate in simulated assembly tasks.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states that the diffusion policy achieved a 59% success rate across three simulated robotic assembly tasks, which directly supports the claim that it achieved a 59% success rate in simulated assembly tasks.",
+      "latency_seconds": 0.5139100839951425,
+      "prompt_tokens": 429,
+      "completion_tokens": 118,
+      "total_tokens": 547
+    },
+    {
+      "id": "nli_002",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "We introduce a transformer architecture that combines visual observations with tactile sensor measurements for robotic grasping."
+        }
+      ],
+      "claim": "The architecture integrates visual and tactile information for robotic grasping.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that the transformer architecture combines visual observations with tactile sensor measurements for robotic grasping, directly supporting the claim.",
+      "latency_seconds": 0.3665866249939427,
+      "prompt_tokens": 424,
+      "completion_tokens": 69,
+      "total_tokens": 493
+    },
+    {
+      "id": "nli_003",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Experiments on CIFAR-10 demonstrate that data augmentation improves classification accuracy from 87% to 91%."
+        }
+      ],
+      "claim": "Data augmentation improved CIFAR-10 classification accuracy by four percentage points.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence reports that data augmentation increased CIFAR-10 classification accuracy from 87% to 91%, which is a four percentage‑point improvement, directly supporting the claim.",
+      "latency_seconds": 0.782037582997873,
+      "prompt_tokens": 431,
+      "completion_tokens": 119,
+      "total_tokens": 550
+    },
+    {
+      "id": "nli_004",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed retrieval system combines BM25 and dense vector retrieval using reciprocal rank fusion."
+        }
+      ],
+      "claim": "The retrieval system uses reciprocal rank fusion to combine lexical and dense retrieval.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that the retrieval system combines BM25 (lexical) and dense vector retrieval using reciprocal rank fusion, which directly supports the claim.",
+      "latency_seconds": 18.92809779199888,
+      "prompt_tokens": 424,
+      "completion_tokens": 107,
+      "total_tokens": 531
+    },
+    {
+      "id": "nli_005",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Our language model was fine-tuned using 50,000 instruction-response pairs without modifying the tokenizer."
+        }
+      ],
+      "claim": "The original tokenizer was retained during fine-tuning.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that fine-tuning was done without modifying the tokenizer, which directly confirms that the original tokenizer was retained.",
+      "latency_seconds": 0.44882883300306275,
+      "prompt_tokens": 424,
+      "completion_tokens": 90,
+      "total_tokens": 514
+    },
+    {
+      "id": "nli_006",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed graph neural network uses message passing to aggregate information from neighbouring nodes."
+        }
+      ],
+      "claim": "Neighbouring node information is aggregated through message passing.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that the graph neural network uses message passing to aggregate information from neighbouring nodes, which directly supports the claim.",
+      "latency_seconds": 0.5875687090010615,
+      "prompt_tokens": 419,
+      "completion_tokens": 69,
+      "total_tokens": 488
+    },
+    {
+      "id": "nli_007",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Quantizing the model from 32-bit to 8-bit precision reduced memory consumption by 68%."
+        }
+      ],
+      "claim": "Eight-bit quantization reduced model memory consumption by 68%.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that quantizing the model from 32-bit to 8-bit precision reduced memory consumption by 68%, which directly supports the claim that eight-bit quantization reduced model memory consumption by 68%.",
+      "latency_seconds": 0.628638875001343,
+      "prompt_tokens": 428,
+      "completion_tokens": 123,
+      "total_tokens": 551
+    },
+    {
+      "id": "nli_008",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model was evaluated on English and Spanish documents using the same classification architecture."
+        }
+      ],
+      "claim": "The evaluation included documents in two languages.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that the model was evaluated on English and Spanish documents, confirming that the evaluation involved documents in two languages.",
+      "latency_seconds": 0.6098625410013483,
+      "prompt_tokens": 417,
+      "completion_tokens": 92,
+      "total_tokens": 509
+    },
+    {
+      "id": "nli_009",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Removing the attention module reduced F1 score from 0.84 to 0.76 in our ablation study."
+        }
+      ],
+      "claim": "The ablation study found that removing attention decreased F1 score.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that removing the attention module reduced the F1 score from 0.84 to 0.76, which confirms the claim that the ablation study found a decrease in F1 score when attention was removed.",
+      "latency_seconds": 0.5762794160036719,
+      "prompt_tokens": 431,
+      "completion_tokens": 122,
+      "total_tokens": 553
+    },
+    {
+      "id": "nli_010",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed method generates action sequences without requiring explicit trajectory annotations during training."
+        }
+      ],
+      "claim": "Explicit trajectory annotations are not required to train the proposed method.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states that the method generates action sequences without requiring explicit trajectory annotations during training, which directly confirms the claim that explicit trajectory annotations are not required.",
+      "latency_seconds": 0.5043724580027629,
+      "prompt_tokens": 420,
+      "completion_tokens": 104,
+      "total_tokens": 524
+    },
+    {
+      "id": "nli_011",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed diffusion policy achieved a success rate of 59%."
+        }
+      ],
+      "claim": "The proposed diffusion policy achieved a success rate of 95%.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence reports a success rate of 59%, which directly conflicts with the claim of a 95% success rate.",
+      "latency_seconds": 0.5296374590034247,
+      "prompt_tokens": 420,
+      "completion_tokens": 73,
+      "total_tokens": 493
+    },
+    {
+      "id": "nli_012",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The baseline achieved 70% accuracy and the proposed method achieved 80% accuracy."
+        }
+      ],
+      "claim": "The proposed method improved accuracy by 20 percentage points.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence shows the baseline accuracy is 70% and the proposed method achieves 80%, which is an improvement of 10 percentage points, not the claimed 20 percentage points.",
+      "latency_seconds": 0.52304454199475,
+      "prompt_tokens": 422,
+      "completion_tokens": 105,
+      "total_tokens": 527
+    },
+    {
+      "id": "nli_013",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Median inference latency decreased from 200 milliseconds to 100 milliseconds."
+        }
+      ],
+      "claim": "Median inference latency decreased by 25%.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence reports a reduction from 200 ms to 100 ms, which is a 50% decrease, not the 25% decrease claimed.",
+      "latency_seconds": 0.48931441600143444,
+      "prompt_tokens": 416,
+      "completion_tokens": 135,
+      "total_tokens": 551
+    },
+    {
+      "id": "nli_014",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The training dataset contains exactly 12,000 labelled images."
+        }
+      ],
+      "claim": "The training dataset contains 120,000 labelled images.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states the training dataset contains exactly 12,000 labelled images, which directly conflicts with the claim that it contains 120,000 labelled images.",
+      "latency_seconds": 0.38658895900152856,
+      "prompt_tokens": 417,
+      "completion_tokens": 82,
+      "total_tokens": 499
+    },
+    {
+      "id": "nli_015",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed model contains 350 million trainable parameters."
+        }
+      ],
+      "claim": "The proposed model contains 3.5 billion trainable parameters.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states the model has 350 million trainable parameters, while the claim asserts it has 3.5 billion parameters, which directly conflicts with the reported figure.",
+      "latency_seconds": 0.6596967079967726,
+      "prompt_tokens": 418,
+      "completion_tokens": 93,
+      "total_tokens": 511
+    },
+    {
+      "id": "nli_016",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The method achieved a mean absolute error of 2.4 on the test dataset."
+        }
+      ],
+      "claim": "The method achieved a mean absolute error of 0.24 on the test dataset.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence reports a mean absolute error of 2.4, which directly conflicts with the claim of a mean absolute error of 0.24.",
+      "latency_seconds": 0.37885958299739286,
+      "prompt_tokens": 428,
+      "completion_tokens": 88,
+      "total_tokens": 516
+    },
+    {
+      "id": "nli_017",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Precision was 0.91 and recall was 0.72 on the held-out test set."
+        }
+      ],
+      "claim": "Recall was 0.91 on the held-out test set.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence reports a recall of 0.72 on the held-out test set, which directly conflicts with the claim that recall was 0.91.",
+      "latency_seconds": 0.42781266599922674,
+      "prompt_tokens": 427,
+      "completion_tokens": 105,
+      "total_tokens": 532
+    },
+    {
+      "id": "nli_018",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Training required 48 GPU-hours using the reported experimental configuration."
+        }
+      ],
+      "claim": "Training required 24 GPU-hours using the reported configuration.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states that training required 48 GPU-hours, which directly conflicts with the claim that training required 24 GPU-hours.",
+      "latency_seconds": 0.3594221669991384,
+      "prompt_tokens": 417,
+      "completion_tokens": 78,
+      "total_tokens": 495
+    },
+    {
+      "id": "nli_019",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Accuracy increased from 50% to 60% following fine-tuning."
+        }
+      ],
+      "claim": "Fine-tuning produced a 10% relative increase in accuracy.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence shows accuracy rising from 50% to 60%, which is a 20% relative increase, not the 10% relative increase claimed.",
+      "latency_seconds": 0.487182541997754,
+      "prompt_tokens": 422,
+      "completion_tokens": 137,
+      "total_tokens": 559
+    },
+    {
+      "id": "nli_020",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model achieved 72% accuracy on Dataset A and 86% accuracy on Dataset B."
+        }
+      ],
+      "claim": "The model achieved 86% accuracy on Dataset A.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence reports 72% accuracy on Dataset A, which directly conflicts with the claim that the model achieved 86% accuracy on Dataset A.",
+      "latency_seconds": 0.5285752909985604,
+      "prompt_tokens": 424,
+      "completion_tokens": 109,
+      "total_tokens": 533
+    },
+    {
+      "id": "nli_021",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed architecture does not require reinforcement learning during training."
+        }
+      ],
+      "claim": "The proposed architecture requires reinforcement learning during training.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that the proposed architecture does not require reinforcement learning during training, which directly opposes the claim that it requires reinforcement learning.",
+      "latency_seconds": 0.47549070900277,
+      "prompt_tokens": 414,
+      "completion_tokens": 89,
+      "total_tokens": 503
+    },
+    {
+      "id": "nli_022",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed model performed worse than the baseline on every evaluated dataset."
+        }
+      ],
+      "claim": "The proposed model outperformed the baseline on every evaluated dataset.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states the proposed model performed worse than the baseline on every evaluated dataset, directly opposing the claim that it outperformed the baseline on every evaluated dataset.",
+      "latency_seconds": 0.7842032500047935,
+      "prompt_tokens": 419,
+      "completion_tokens": 91,
+      "total_tokens": 510
+    },
+    {
+      "id": "nli_023",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "All experiments were conducted exclusively in simulation. No physical robots were used."
+        }
+      ],
+      "claim": "The experiments included physical robot evaluations.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that all experiments were conducted exclusively in simulation and no physical robots were used, directly contradicting the claim that the experiments included physical robot evaluations.",
+      "latency_seconds": 0.46165929199923994,
+      "prompt_tokens": 415,
+      "completion_tokens": 89,
+      "total_tokens": 504
+    },
+    {
+      "id": "nli_024",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Adding the regularization term increased validation loss under the reported configuration."
+        }
+      ],
+      "claim": "Adding the regularization term decreased validation loss under the reported configuration.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states that adding the regularization term increased validation loss, which directly opposes the claim that it decreased validation loss under the same configuration.",
+      "latency_seconds": 1.1186382910018438,
+      "prompt_tokens": 420,
+      "completion_tokens": 94,
+      "total_tokens": 514
+    },
+    {
+      "id": "nli_025",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The observed performance difference was not statistically significant at the 0.05 significance level."
+        }
+      ],
+      "claim": "The performance difference was statistically significant at the 0.05 significance level.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that the observed performance difference was not statistically significant at the 0.05 level, directly opposing the claim that it was statistically significant at that level.",
+      "latency_seconds": 0.6846766249946086,
+      "prompt_tokens": 426,
+      "completion_tokens": 90,
+      "total_tokens": 516
+    },
+    {
+      "id": "nli_026",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The encoder weights remained frozen throughout the entire training procedure."
+        }
+      ],
+      "claim": "The encoder weights were updated during training.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that the encoder weights remained frozen throughout the entire training procedure, which directly conflicts with the claim that the encoder weights were updated during training.",
+      "latency_seconds": 19.03171391700016,
+      "prompt_tokens": 413,
+      "completion_tokens": 91,
+      "total_tokens": 504
+    },
+    {
+      "id": "nli_027",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The system requires an internet connection for every inference request and cannot operate offline."
+        }
+      ],
+      "claim": "The system can perform inference without an internet connection.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states that the system requires an internet connection for every inference request and cannot operate offline, directly opposing the claim that it can perform inference without an internet connection.",
+      "latency_seconds": 0.8538495410030009,
+      "prompt_tokens": 419,
+      "completion_tokens": 98,
+      "total_tokens": 517
+    },
+    {
+      "id": "nli_028",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Removing the retrieval component consistently reduced answer accuracy in our experiments."
+        }
+      ],
+      "claim": "Removing the retrieval component consistently improved answer accuracy in the experiments.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states that removing the retrieval component consistently reduced answer accuracy, whereas the claim asserts it consistently improved accuracy, directly opposing the evidence.",
+      "latency_seconds": 0.7501675410021562,
+      "prompt_tokens": 418,
+      "completion_tokens": 96,
+      "total_tokens": 514
+    },
+    {
+      "id": "nli_029",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The training procedure uses labelled examples exclusively and does not use unlabelled data."
+        }
+      ],
+      "claim": "The training procedure incorporates unlabelled examples.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that the training procedure uses only labelled examples and does not use unlabelled data, directly opposing the claim that it incorporates unlabelled examples.",
+      "latency_seconds": 0.40815962499618763,
+      "prompt_tokens": 419,
+      "completion_tokens": 96,
+      "total_tokens": 515
+    },
+    {
+      "id": "nli_030",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Increasing batch size from 32 to 64 did not change test accuracy."
+        }
+      ],
+      "claim": "Increasing batch size from 32 to 64 improved test accuracy.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states that increasing batch size from 32 to 64 did not change test accuracy, directly opposing the claim that it improved test accuracy.",
+      "latency_seconds": 0.6331541660038056,
+      "prompt_tokens": 422,
+      "completion_tokens": 98,
+      "total_tokens": 520
+    },
+    {
+      "id": "nli_031",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed diffusion policy achieved a success rate of 59% on robotic assembly tasks."
+        }
+      ],
+      "claim": "The diffusion policy reduced inference latency by 30%.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The provided evidence only reports a 59% success rate for the diffusion policy on robotic assembly tasks and contains no information about inference latency or any percentage reduction, so the claim about a 30% latency reduction is neither supported nor contradicted.",
+      "latency_seconds": 0.6260009160032496,
+      "prompt_tokens": 422,
+      "completion_tokens": 97,
+      "total_tokens": 519
+    },
+    {
+      "id": "nli_032",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model was trained on a large collection of multilingual documents."
+        }
+      ],
+      "claim": "The model was trained using eight NVIDIA A100 GPUs.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The provided evidence only states that the model was trained on a large collection of multilingual documents and does not mention the hardware used, so it neither supports nor contradicts the claim about training with eight NVIDIA A100 GPUs.",
+      "latency_seconds": 0.5660452500014799,
+      "prompt_tokens": 417,
+      "completion_tokens": 109,
+      "total_tokens": 526
+    },
+    {
+      "id": "nli_033",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Our retrieval system achieved an nDCG@10 score of 0.84 on a scientific document benchmark."
+        }
+      ],
+      "claim": "The retrieval system consumes less than 2 GB of memory.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The provided evidence only reports the system's nDCG@10 performance and contains no information about its memory usage, so the claim cannot be supported or contradicted.",
+      "latency_seconds": 0.6804650829944876,
+      "prompt_tokens": 428,
+      "completion_tokens": 87,
+      "total_tokens": 515
+    },
+    {
+      "id": "nli_034",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "We introduce a graph neural network for molecular property prediction."
+        }
+      ],
+      "claim": "The graph neural network was implemented using PyTorch Geometric.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The provided evidence only states that a graph neural network for molecular property prediction was introduced; it does not specify the software framework used. Therefore, the claim that the network was implemented with PyTorch Geometric is neither supported nor contradicted.",
+      "latency_seconds": 0.801660292003362,
+      "prompt_tokens": 417,
+      "completion_tokens": 111,
+      "total_tokens": 528
+    },
+    {
+      "id": "nli_035",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model was evaluated on a dataset containing 10,000 medical images."
+        }
+      ],
+      "claim": "The medical images were collected from hospitals in Australia.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence only states that the dataset contains 10,000 medical images, without providing any information about their origin. Since it neither confirms nor denies that the images were collected from Australian hospitals, the claim cannot be verified nor contradicted.",
+      "latency_seconds": 2.320961625002383,
+      "prompt_tokens": 419,
+      "completion_tokens": 119,
+      "total_tokens": 538
+    },
+    {
+      "id": "nli_036",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed method improved translation quality on English-to-French benchmarks."
+        }
+      ],
+      "claim": "The method reduced training costs by 40%.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The provided evidence only mentions improved translation quality and does not contain any information about training costs or a 40% reduction, so the claim cannot be supported or contradicted.",
+      "latency_seconds": 0.5751841250021243,
+      "prompt_tokens": 417,
+      "completion_tokens": 90,
+      "total_tokens": 507
+    },
+    {
+      "id": "nli_037",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Our approach uses contrastive learning to improve document embeddings."
+        }
+      ],
+      "claim": "The authors released the training code under an MIT licence.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The provided evidence only describes the method (contrastive learning for document embeddings) and does not contain any information about whether the authors released the training code or the license under which it was released. Therefore, the claim cannot be verified nor contradicted.",
+      "latency_seconds": 1.646530874997552,
+      "prompt_tokens": 416,
+      "completion_tokens": 102,
+      "total_tokens": 518
+    },
+    {
+      "id": "nli_038",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed classifier achieved an F1 score of 0.89 on the evaluation dataset."
+        }
+      ],
+      "claim": "The classifier is robust against adversarial attacks.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The provided evidence only reports an F1 score of 0.89 on an evaluation dataset and does not address the classifier's robustness to adversarial attacks, so the claim cannot be confirmed or refuted.",
+      "latency_seconds": 0.7403449589983211,
+      "prompt_tokens": 421,
+      "completion_tokens": 92,
+      "total_tokens": 513
+    },
+    {
+      "id": "nli_039",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed model combines convolutional layers with self-attention mechanisms."
+        }
+      ],
+      "claim": "The model uses the AdamW optimizer.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The provided evidence describes the model architecture but does not mention which optimizer is used, so it neither supports nor contradicts the claim that the model uses the AdamW optimizer.",
+      "latency_seconds": 0.3994821669984958,
+      "prompt_tokens": 415,
+      "completion_tokens": 93,
+      "total_tokens": 508
+    },
+    {
+      "id": "nli_040",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed technique improves the accuracy of satellite image segmentation."
+        }
+      ],
+      "claim": "The technique reduces carbon emissions during model training.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The provided evidence discusses only the accuracy of satellite image segmentation and does not address carbon emissions during model training, so it neither supports nor contradicts the claim.",
+      "latency_seconds": 0.6543142499940586,
+      "prompt_tokens": 414,
+      "completion_tokens": 81,
+      "total_tokens": 495
+    },
+    {
+      "id": "nli_041",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed diffusion policy improved success rates on three simulated robotic assembly tasks."
+        }
+      ],
+      "claim": "The proposed diffusion policy improves success rates on all robotic manipulation tasks.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence shows improvement on three simulated robotic assembly tasks, but does not provide information about all robotic manipulation tasks. Therefore, the claim is not fully supported nor contradicted.",
+      "latency_seconds": 0.43631833299878053,
+      "prompt_tokens": 421,
+      "completion_tokens": 109,
+      "total_tokens": 530
+    },
+    {
+      "id": "nli_042",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model achieved high classification accuracy on English-language news articles."
+        }
+      ],
+      "claim": "The model achieves high classification accuracy across all languages.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence only reports high classification accuracy for English-language news articles and provides no information about performance on other languages, so it neither supports nor contradicts the claim of high accuracy across all languages.",
+      "latency_seconds": 0.5884000840014778,
+      "prompt_tokens": 416,
+      "completion_tokens": 110,
+      "total_tokens": 526
+    },
+    {
+      "id": "nli_043",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed optimization method reduced training time for a 100-million-parameter transformer."
+        }
+      ],
+      "claim": "The optimization method reduces training time for transformers of every size.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence shows a reduction in training time for a 100-million-parameter transformer, but it does not provide information about transformers of other sizes, so the claim that the method reduces training time for transformers of every size is not supported nor contradicted.",
+      "latency_seconds": 0.45957508399442304,
+      "prompt_tokens": 422,
+      "completion_tokens": 126,
+      "total_tokens": 548
+    },
+    {
+      "id": "nli_044",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The retrieval system outperformed BM25 on a biomedical question-answering benchmark."
+        }
+      ],
+      "claim": "The retrieval system outperforms BM25 across every information retrieval domain.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence shows the retrieval system outperformed BM25 on a specific biomedical question-answering benchmark, but it provides no information about performance in other information retrieval domains. Therefore, the claim that it outperforms BM25 across every domain is not supported nor contradicted.",
+      "latency_seconds": 0.6484166249938426,
+      "prompt_tokens": 423,
+      "completion_tokens": 132,
+      "total_tokens": 555
+    },
+    {
+      "id": "nli_045",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The quantized model retained its original accuracy on the CIFAR-10 benchmark."
+        }
+      ],
+      "claim": "Quantization preserves model accuracy on all classification benchmarks.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence shows that quantization retained accuracy on the CIFAR-10 benchmark, but it does not provide information about other classification benchmarks. Therefore, the claim that quantization preserves accuracy on all classification benchmarks is not supported nor contradicted by the given evidence.",
+      "latency_seconds": 61.121791333003785,
+      "prompt_tokens": 420,
+      "completion_tokens": 138,
+      "total_tokens": 558
+    },
+    {
+      "id": "nli_046",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed method improved grasping performance for rigid household objects."
+        }
+      ],
+      "claim": "The proposed method improves grasping performance for deformable objects.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence only reports improved grasping performance for rigid household objects, which does not address performance on deformable objects. Therefore, the claim is neither supported nor contradicted by the provided evidence.",
+      "latency_seconds": 19.0834805830018,
+      "prompt_tokens": 418,
+      "completion_tokens": 89,
+      "total_tokens": 507
+    },
+    {
+      "id": "nli_047",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The study observed a correlation between dataset size and model accuracy."
+        }
+      ],
+      "claim": "Increasing dataset size directly causes higher model accuracy.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence reports only a correlation between dataset size and model accuracy, which does not establish a causal relationship. Therefore, it neither supports nor contradicts the claim that increasing dataset size directly causes higher accuracy.",
+      "latency_seconds": 0.6793252080024104,
+      "prompt_tokens": 415,
+      "completion_tokens": 109,
+      "total_tokens": 524
+    },
+    {
+      "id": "nli_048",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model maintained performance under the Gaussian noise conditions examined in our experiments."
+        }
+      ],
+      "claim": "The model is robust against every possible type of input corruption.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence only demonstrates robustness under Gaussian noise, which is a limited subset of possible input corruptions. It does not provide information about other types of corruption, nor does it contradict the claim. Therefore, the claim is neither supported nor refuted by the given evidence.",
+      "latency_seconds": 0.6532573329968727,
+      "prompt_tokens": 420,
+      "completion_tokens": 135,
+      "total_tokens": 555
+    },
+    {
+      "id": "nli_049",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed architecture improved inference speed on a desktop GPU."
+        }
+      ],
+      "claim": "The proposed architecture improves inference speed on mobile CPUs.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence only reports improved inference speed on a desktop GPU, which does not address performance on mobile CPUs. Therefore, the claim is neither supported nor contradicted by the provided evidence.",
+      "latency_seconds": 0.6060113330022432,
+      "prompt_tokens": 415,
+      "completion_tokens": 86,
+      "total_tokens": 501
+    },
+    {
+      "id": "nli_050",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed algorithm converged successfully on five convex optimization problems."
+        }
+      ],
+      "claim": "The algorithm is guaranteed to converge on arbitrary non-convex optimization problems.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence only shows successful convergence on five convex optimization problems and provides no information about convergence guarantees for arbitrary non-convex problems, so the claim is neither supported nor contradicted.",
+      "latency_seconds": 0.4915135420014849,
+      "prompt_tokens": 421,
+      "completion_tokens": 105,
+      "total_tokens": 526
+    },
+    {
+      "id": "nli_051",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Method A achieved 90% accuracy on Dataset X under evaluation protocol P."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Method B achieved 85% accuracy on Dataset X under evaluation protocol P."
+        }
+      ],
+      "claim": "Under protocol P, Method A outperformed Method B by five percentage points on Dataset X.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence shows Method A achieved 90% accuracy and Method B achieved 85% accuracy on Dataset X under protocol P, which is a difference of exactly five percentage points, directly supporting the claim.",
+      "latency_seconds": 0.7774114169951645,
+      "prompt_tokens": 455,
+      "completion_tokens": 111,
+      "total_tokens": 566
+    },
+    {
+      "id": "nli_052",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Model A requires 8 GB of memory during inference."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Model B requires 4 GB of memory during inference under the same configuration."
+        }
+      ],
+      "claim": "Under the reported configuration, Model B requires half as much inference memory as Model A.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states Model A uses 8 GB of memory and Model B uses 4 GB under the same configuration. Since 4 GB is exactly half of 8 GB, the claim that Model B requires half as much inference memory as Model A is fully supported.",
+      "latency_seconds": 0.6239995420037303,
+      "prompt_tokens": 450,
+      "completion_tokens": 121,
+      "total_tokens": 571
+    },
+    {
+      "id": "nli_053",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Dataset A contains exactly 10,000 unique images."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Dataset B contains exactly 15,000 unique images and has no overlap with Dataset A."
+        }
+      ],
+      "claim": "Combining Dataset A and Dataset B produces 25,000 unique images.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "Evidence states Dataset A has 10,000 unique images and Dataset B has 15,000 unique images with no overlap, so their combination yields exactly 10,000 + 15,000 = 25,000 unique images, matching the claim.",
+      "latency_seconds": 0.7402619589993265,
+      "prompt_tokens": 451,
+      "completion_tokens": 165,
+      "total_tokens": 616
+    },
+    {
+      "id": "nli_054",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed architecture uses a frozen visual encoder."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "The same architecture uses a trainable language decoder."
+        }
+      ],
+      "claim": "The architecture combines a frozen visual encoder with a trainable language decoder.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "Evidence S1 confirms the architecture includes a frozen visual encoder, and evidence S2 confirms it includes a trainable language decoder. Together they fully support the claim that the architecture combines a frozen visual encoder with a trainable language decoder.",
+      "latency_seconds": 1.8225407499994617,
+      "prompt_tokens": 440,
+      "completion_tokens": 117,
+      "total_tokens": 557
+    },
+    {
+      "id": "nli_055",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Method A achieved 75% accuracy on Dataset X under protocol P."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Method B achieved 85% accuracy on Dataset X under protocol P."
+        }
+      ],
+      "claim": "Method A achieved higher accuracy than Method B on Dataset X under protocol P.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence shows Method A achieved 75% accuracy while Method B achieved 85% accuracy on the same dataset and protocol, indicating Method A did not have higher accuracy than Method B.",
+      "latency_seconds": 0.6191837910009781,
+      "prompt_tokens": 450,
+      "completion_tokens": 118,
+      "total_tokens": 568
+    },
+    {
+      "id": "nli_056",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Model A requires 200 milliseconds per inference request under configuration C."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Model B requires 100 milliseconds per inference request under configuration C."
+        }
+      ],
+      "claim": "Model A has lower inference latency than Model B under configuration C.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states Model A requires 200 ms per inference request while Model B requires 100 ms under the same configuration C, indicating Model A has higher latency, not lower, contradicting the claim.",
+      "latency_seconds": 0.6303302919986891,
+      "prompt_tokens": 446,
+      "completion_tokens": 106,
+      "total_tokens": 552
+    },
+    {
+      "id": "nli_057",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Dataset A contains exactly 5,000 unique documents."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Dataset B contains exactly 5,000 unique documents with no overlap with Dataset A."
+        }
+      ],
+      "claim": "The union of Dataset A and Dataset B contains 5,000 unique documents.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "Evidence shows Dataset A has 5,000 unique documents and Dataset B has another 5,000 unique documents with no overlap, implying the union contains 10,000 unique documents. This directly conflicts with the claim that the union contains only 5,000 unique documents.",
+      "latency_seconds": 0.5771767080004793,
+      "prompt_tokens": 451,
+      "completion_tokens": 148,
+      "total_tokens": 599
+    },
+    {
+      "id": "nli_058",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Method A achieved 90% accuracy on Dataset X."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Method B achieved 85% accuracy on Dataset Y."
+        }
+      ],
+      "claim": "Method A is more accurate than Method B when both are evaluated on Dataset X.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence provides accuracy for Method A on Dataset X (90%) and for Method B on a different dataset (Dataset Y, 85%). There is no information about Method B's performance on Dataset X, so the claim that Method A is more accurate than Method B on Dataset X cannot be verified nor contradicted.",
+      "latency_seconds": 0.8872455829987302,
+      "prompt_tokens": 445,
+      "completion_tokens": 168,
+      "total_tokens": 613
+    },
+    {
+      "id": "nli_059",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Model A was trained on English-language documents."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Model B was trained on Spanish-language documents."
+        }
+      ],
+      "claim": "Combining Model A and Model B produces a multilingual model with higher classification accuracy than either individual model.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence only describes the training languages of Model A and Model B and provides no information about the performance of a combined multilingual model or comparative classification accuracy, so the claim cannot be verified nor refuted.",
+      "latency_seconds": 0.8886448749981355,
+      "prompt_tokens": 445,
+      "completion_tokens": 97,
+      "total_tokens": 542
+    },
+    {
+      "id": "nli_060",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed method improved classification accuracy on a biomedical dataset."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "A separate study found that quantization reduced inference memory consumption for a different architecture."
+        }
+      ],
+      "claim": "Applying quantization to the proposed biomedical classifier preserves its accuracy while reducing memory consumption.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The provided evidence shows that the proposed biomedical classifier improves accuracy (S1) and that quantization reduces memory consumption for a different architecture (S2). However, there is no evidence linking quantization to the proposed classifier's accuracy or memory usage, nor any evidence contradicting the claim. Therefore, the claim is neither supported nor contradicted by the supplied evidence.",
+      "latency_seconds": 0.7840783749998081,
+      "prompt_tokens": 450,
+      "completion_tokens": 211,
+      "total_tokens": 661
+    }
+  ],
+  "dataset": {
+    "name": "synthetic_nli_v1.jsonl",
+    "total_examples": 60,
+    "limit": null
+  }
+}

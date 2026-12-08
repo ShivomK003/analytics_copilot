@@ -1,6 +1,6 @@
 import json
 
-from sentence_transformers import SentenceTransformer, util
+from sentence_transformers import SentenceTransformer
 
 with open("experiments/retrieval/real_samples.json", "r", encoding="utf-8") as file:
     sample_data = json.load(file)
@@ -16,9 +16,6 @@ for paper in sample_data:
         Title: {paper["title"]}
         Abstract: {paper["abstract"]}
     """
-    print(f"Paper {paper["paper_id"]}:")
+    print(f"Paper {paper['paper_id']}:")
     inputs = tokenizer(input_text)
-    print(len(inputs['input_ids']))
-    
-
-
+    print(len(inputs["input_ids"]))

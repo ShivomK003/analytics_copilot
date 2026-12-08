@@ -22,20 +22,19 @@ def classify_task(state: AgentState) -> dict:
 
 def process_analytics(state: AgentState) -> dict:
     question = state["question"]
-    return {
-        "response": f"Analytics response for: {question}"
-    }
+    return {"response": f"Analytics response for: {question}"}
+
 
 def process_research(state: AgentState) -> dict:
     question = state["question"]
-    return {
-        "response": f"Research response for: {question}"
-    }
+    return {"response": f"Research response for: {question}"}
+
 
 def process_unknown(state: AgentState) -> dict:
     return {
         "response": "Could you clarify whether you want research papers or analytics about the corpus?"
     }
+
 
 builder = StateGraph(AgentState)
 
@@ -52,8 +51,8 @@ builder.add_conditional_edges(
     {
         "analytics": "process_analytics",
         "research": "process_research",
-        "unknown": "process_unknown"
-    }
+        "unknown": "process_unknown",
+    },
 )
 
 builder.add_edge("process_analytics", END)
@@ -70,12 +69,8 @@ questions = [
     "Tell me something interesting",
 ]
 
-for question in questions: 
-    initial_state = {
-        "question": question,
-        "task_type": "unknown",
-        "response": ""
-    }
+for question in questions:
+    initial_state = {"question": question, "task_type": "unknown", "response": ""}
 
     print("\n--- STATE UPDATES ---")
     for update in graph.stream(initial_state, stream_mode="updates"):

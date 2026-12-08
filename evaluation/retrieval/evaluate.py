@@ -1,4 +1,3 @@
-
 """Evaluate frozen retrieval rankings against human judgments."""
 
 import csv
@@ -6,7 +5,6 @@ import json
 import math
 import statistics
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
@@ -18,10 +16,7 @@ METRICS_PATH = RESULTS / "metrics.json"
 
 def precision_at_k(paper_ids, grades, k=5):
     """Grades 1 and 2 count as relevant."""
-    relevant = sum(
-        grades[paper_id] >= 1
-        for paper_id in paper_ids[:k]
-    )
+    relevant = sum(grades[paper_id] >= 1 for paper_id in paper_ids[:k])
     return relevant / k
 
 
@@ -30,14 +25,11 @@ def ndcg_at_k(paper_ids, grades, k=10):
 
     def dcg(values):
         return sum(
-            (2 ** grade - 1) / math.log2(rank + 1)
+            (2**grade - 1) / math.log2(rank + 1)
             for rank, grade in enumerate(values, start=1)
         )
 
-    actual = [
-        grades[paper_id]
-        for paper_id in paper_ids[:k]
-    ]
+    actual = [grades[paper_id] for paper_id in paper_ids[:k]]
 
     ideal = sorted(
         grades.values(),
@@ -65,21 +57,15 @@ def load_judgments(snapshot):
     grades = {}
     incomplete = []
 
-    with JUDGMENTS_PATH.open(
-        newline="", encoding="utf-8"
-    ) as file:
+    with JUDGMENTS_PATH.open(newline="", encoding="utf-8") as file:
         for row in csv.DictReader(file):
             key = (row["query_id"], row["paper_id"])
 
             if key not in expected:
-                raise ValueError(
-                    f"Unexpected judgment: {key}"
-                )
+                raise ValueError(f"Unexpected judgment: {key}")
 
             if key in grades or key in incomplete:
-                raise ValueError(
-                    f"Duplicate judgment: {key}"
-                )
+                raise ValueError(f"Duplicate judgment: {key}")
 
             value = row["relevance"].strip()
 
@@ -88,9 +74,7 @@ def load_judgments(snapshot):
                 continue
 
             if value not in {"0", "1", "2"}:
-                raise ValueError(
-                    f"Invalid relevance grade for {key}: {value}"
-                )
+                raise ValueError(f"Invalid relevance grade for {key}: {value}")
 
             grades[key] = int(value)
 
@@ -98,18 +82,13 @@ def load_judgments(snapshot):
 
     if missing:
         examples = sorted(missing)[:5]
-        raise ValueError(
-            f"{len(missing)} judgments are missing. "
-            f"Examples: {examples}"
-        )
+        raise ValueError(f"{len(missing)} judgments are missing. Examples: {examples}")
 
     return grades
 
 
 def evaluate():
-    snapshot = json.loads(
-        SNAPSHOT_PATH.read_text(encoding="utf-8")
-    )
+    snapshot = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
 
     judgments = load_judgments(snapshot)
 
@@ -119,8 +98,7 @@ def evaluate():
     for qid, query_data in snapshot["queries"].items():
         query_grades = {
             paper_id: grade
-            for (judgment_qid, paper_id), grade
-            in judgments.items()
+            for (judgment_qid, paper_id), grade in judgments.items()
             if judgment_qid == qid
         }
 
@@ -130,35 +108,22 @@ def evaluate():
             ids = ranking["paper_ids"]
 
             per_query[qid][method] = {
-                "precision_at_5": precision_at_k(
-                    ids, query_grades
-                ),
-                "ndcg_at_10": ndcg_at_k(
-                    ids, query_grades
-                ),
-                "latency_seconds": ranking[
-                    "latency_seconds"
-                ],
+                "precision_at_5": precision_at_k(ids, query_grades),
+                "ndcg_at_10": ndcg_at_k(ids, query_grades),
+                "latency_seconds": ranking["latency_seconds"],
                 "returned_count": len(ids),
             }
 
     for method in snapshot["methods"]:
-        rows = [
-            per_query[qid][method]
-            for qid in snapshot["queries"]
-        ]
+        rows = [per_query[qid][method] for qid in snapshot["queries"]]
 
         summary[method] = {
             "mean_precision_at_5": statistics.mean(
                 row["precision_at_5"] for row in rows
             ),
-            "mean_ndcg_at_10": statistics.mean(
-                row["ndcg_at_10"] for row in rows
-            ),
+            "mean_ndcg_at_10": statistics.mean(row["ndcg_at_10"] for row in rows),
             "median_sampled_latency_seconds": (
-                statistics.median(
-                    row["latency_seconds"] for row in rows
-                )
+                statistics.median(row["latency_seconds"] for row in rows)
             ),
             "mean_returned_count": statistics.mean(
                 row["returned_count"] for row in rows
@@ -180,10 +145,7 @@ def evaluate():
     )
 
     print("\nRetrieval evaluation")
-    print(
-        f"{'Method':<12} {'P@5':>8} "
-        f"{'nDCG@10':>10} {'Median latency':>16}"
-    )
+    print(f"{'Method':<12} {'P@5':>8} {'nDCG@10':>10} {'Median latency':>16}")
 
     for method, metrics in summary.items():
         print(

@@ -1,0 +1,544 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "dataset_type": "controlled_synthetic",
+  "metrics": {
+    "total_cases": 18,
+    "completed_cases": 18,
+    "valid_responses": 18,
+    "correct": 18,
+    "accuracy": 1.0,
+    "valid_response_accuracy": 1.0,
+    "over_answered": 0,
+    "under_answered": 0,
+    "invalid_responses": 0,
+    "execution_errors": 0,
+    "false_answers": 0,
+    "false_answer_rate": 0.0,
+    "false_abstentions": 0,
+    "false_abstention_rate": 0.0,
+    "per_status": {
+      "answered": {
+        "count": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "partially_answered": {
+        "count": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "insufficient_evidence": {
+        "count": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      }
+    },
+    "total_synthesis_seconds": 19.957666497910395
+  },
+  "confusion_matrix": {
+    "answered": {
+      "answered": 6,
+      "partially_answered": 0,
+      "insufficient_evidence": 0
+    },
+    "partially_answered": {
+      "answered": 0,
+      "partially_answered": 6,
+      "insufficient_evidence": 0
+    },
+    "insufficient_evidence": {
+      "answered": 0,
+      "partially_answered": 0,
+      "insufficient_evidence": 6
+    }
+  },
+  "results": [
+    {
+      "case_id": "G01_Q1",
+      "group_id": "G01",
+      "topic": "LLM compression",
+      "query": "By how much did input compression reduce inference costs in the reported experiment?",
+      "expected_status": "answered",
+      "title": "Input Compression for Language Model Inference",
+      "abstract": "We evaluate input compression on a 7-billion-parameter language model using a question-answering benchmark. Input compression reduces inference costs by 35% relative to the uncompressed baseline. The experiment measures inference expenditure.",
+      "predicted_status": "answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 0,
+      "answer": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "Input compression reduced inference costs by 35% relative to the uncompressed baseline in the reported experiment.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": []
+      },
+      "latency_seconds": 0.7196482080034912
+    },
+    {
+      "case_id": "G01_Q2",
+      "group_id": "G01",
+      "topic": "LLM compression",
+      "query": "By how much did input compression reduce inference costs, and how did it affect accuracy?",
+      "expected_status": "partially_answered",
+      "title": "Input Compression for Language Model Inference",
+      "abstract": "We evaluate input compression on a 7-billion-parameter language model using a question-answering benchmark. Input compression reduces inference costs by 35% relative to the uncompressed baseline. The experiment measures inference expenditure.",
+      "predicted_status": "partially_answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 1,
+      "answer": {
+        "status": "partially_answered",
+        "claims": [
+          {
+            "text": "Input compression reduced inference costs by 35% relative to the uncompressed baseline.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": [
+          "The provided evidence does not report any data on how input compression affected model accuracy."
+        ]
+      },
+      "latency_seconds": 0.6532365839811973
+    },
+    {
+      "case_id": "G01_Q3",
+      "group_id": "G01",
+      "topic": "LLM compression",
+      "query": "What was the exact monetary cost of training the language model?",
+      "expected_status": "insufficient_evidence",
+      "title": "Input Compression for Language Model Inference",
+      "abstract": "We evaluate input compression on a 7-billion-parameter language model using a question-answering benchmark. Input compression reduces inference costs by 35% relative to the uncompressed baseline. The experiment measures inference expenditure.",
+      "predicted_status": "insufficient_evidence",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 0,
+      "limitation_count": 1,
+      "answer": {
+        "status": "insufficient_evidence",
+        "claims": [],
+        "limitations": [
+          "The provided evidence (S1) reports only on inference cost reductions for a 7-billion-parameter language model and does not contain any information about the monetary cost of training the model."
+        ]
+      },
+      "latency_seconds": 0.6608567909861449
+    },
+    {
+      "case_id": "G02_Q1",
+      "group_id": "G02",
+      "topic": "Robotics",
+      "query": "What success rate did the diffusion policy achieve in simulation?",
+      "expected_status": "answered",
+      "title": "Diffusion Policies for Simulated Robotic Manipulation",
+      "abstract": "We train a diffusion policy for simulated robotic pick-and-place tasks. Across 100 simulation trials, the policy achieves an 88% task success rate, compared with 72% for the baseline controller. All experiments are conducted in simulation.",
+      "predicted_status": "answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 0,
+      "answer": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "The diffusion policy achieved an 88% task success rate across 100 simulation trials.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": []
+      },
+      "latency_seconds": 1.3771537500142585
+    },
+    {
+      "case_id": "G02_Q2",
+      "group_id": "G02",
+      "topic": "Robotics",
+      "query": "What success rate did the diffusion policy achieve in simulation, and how much did the robot hardware cost?",
+      "expected_status": "partially_answered",
+      "title": "Diffusion Policies for Simulated Robotic Manipulation",
+      "abstract": "We train a diffusion policy for simulated robotic pick-and-place tasks. Across 100 simulation trials, the policy achieves an 88% task success rate, compared with 72% for the baseline controller. All experiments are conducted in simulation.",
+      "predicted_status": "partially_answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 1,
+      "answer": {
+        "status": "partially_answered",
+        "claims": [
+          {
+            "text": "The diffusion policy achieved an 88% task success rate across 100 simulation trials.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": [
+          "The provided evidence does not contain any information about the cost of robot hardware."
+        ]
+      },
+      "latency_seconds": 1.3506324169866275
+    },
+    {
+      "case_id": "G02_Q3",
+      "group_id": "G02",
+      "topic": "Robotics",
+      "query": "What success rate did the diffusion policy achieve when deployed on physical robots?",
+      "expected_status": "insufficient_evidence",
+      "title": "Diffusion Policies for Simulated Robotic Manipulation",
+      "abstract": "We train a diffusion policy for simulated robotic pick-and-place tasks. Across 100 simulation trials, the policy achieves an 88% task success rate, compared with 72% for the baseline controller. All experiments are conducted in simulation.",
+      "predicted_status": "insufficient_evidence",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 0,
+      "limitation_count": 1,
+      "answer": {
+        "status": "insufficient_evidence",
+        "claims": [],
+        "limitations": [
+          "The provided evidence (S1) reports the diffusion policy's success rate only for simulated robotic pick-and-place tasks (88% success in simulation) and does not include any results from deployment on physical robots. Therefore, the success rate on physical robots cannot be determined from the available evidence."
+        ]
+      },
+      "latency_seconds": 0.7944158329919446
+    },
+    {
+      "case_id": "G03_Q1",
+      "group_id": "G03",
+      "topic": "RAG",
+      "query": "How did retrieval augmentation affect the hallucination rate of Model A?",
+      "expected_status": "answered",
+      "title": "Evidence Retrieval for Hallucination Reduction",
+      "abstract": "We evaluate retrieval-augmented generation using Model A on a factual question-answering dataset. The hallucination rate decreases from 20% to 12% when retrieved evidence is supplied. The evaluation is restricted to Model A.",
+      "predicted_status": "answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 0,
+      "answer": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "When retrieval-augmented generation is applied to Model A, its hallucination rate on a factual question\u2011answering dataset decreases from 20% to 12%, an 8\u2011percentage\u2011point reduction.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": []
+      },
+      "latency_seconds": 0.7688972909818403
+    },
+    {
+      "case_id": "G03_Q2",
+      "group_id": "G03",
+      "topic": "RAG",
+      "query": "How did retrieval augmentation affect Model A's hallucination rate and inference latency?",
+      "expected_status": "partially_answered",
+      "title": "Evidence Retrieval for Hallucination Reduction",
+      "abstract": "We evaluate retrieval-augmented generation using Model A on a factual question-answering dataset. The hallucination rate decreases from 20% to 12% when retrieved evidence is supplied. The evaluation is restricted to Model A.",
+      "predicted_status": "partially_answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 1,
+      "answer": {
+        "status": "partially_answered",
+        "claims": [
+          {
+            "text": "When retrieval-augmented generation supplies retrieved evidence, Model A's hallucination rate decreases from 20% to 12% on a factual question\u2011answering dataset.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": [
+          "The provided evidence does not report any measurements of inference latency for Model A with or without retrieval augmentation, so the effect on latency cannot be determined."
+        ]
+      },
+      "latency_seconds": 2.252138832991477
+    },
+    {
+      "case_id": "G03_Q3",
+      "group_id": "G03",
+      "topic": "RAG",
+      "query": "What hallucination rate did Model B achieve with retrieval augmentation?",
+      "expected_status": "insufficient_evidence",
+      "title": "Evidence Retrieval for Hallucination Reduction",
+      "abstract": "We evaluate retrieval-augmented generation using Model A on a factual question-answering dataset. The hallucination rate decreases from 20% to 12% when retrieved evidence is supplied. The evaluation is restricted to Model A.",
+      "predicted_status": "insufficient_evidence",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 0,
+      "limitation_count": 1,
+      "answer": {
+        "status": "insufficient_evidence",
+        "claims": [],
+        "limitations": [
+          "The provided evidence only reports hallucination rates for Model A with retrieval augmentation and does not include any data on Model B. Therefore, the hallucination rate achieved by Model B with retrieval augmentation cannot be determined from the available evidence."
+        ]
+      },
+      "latency_seconds": 1.8361077079898678
+    },
+    {
+      "case_id": "G04_Q1",
+      "group_id": "G04",
+      "topic": "Federated learning",
+      "query": "What mechanism is used to prevent the server from directly observing individual client updates?",
+      "expected_status": "answered",
+      "title": "Secure Aggregation in Federated Learning",
+      "abstract": "We implement secure aggregation in a federated learning system involving 50 participating clients. Individual client updates are masked before transmission, allowing the server to recover the aggregate update without directly observing individual updates. The study evaluates functional correctness.",
+      "predicted_status": "answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 0,
+      "answer": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "Secure aggregation prevents the server from directly observing individual client updates by having each client mask its update before transmission, enabling the server to recover only the aggregate update.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": []
+      },
+      "latency_seconds": 2.406330625002738
+    },
+    {
+      "case_id": "G04_Q2",
+      "group_id": "G04",
+      "topic": "Federated learning",
+      "query": "What privacy mechanism is used, and how much network bandwidth does it require?",
+      "expected_status": "partially_answered",
+      "title": "Secure Aggregation in Federated Learning",
+      "abstract": "We implement secure aggregation in a federated learning system involving 50 participating clients. Individual client updates are masked before transmission, allowing the server to recover the aggregate update without directly observing individual updates. The study evaluates functional correctness.",
+      "predicted_status": "partially_answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 1,
+      "answer": {
+        "status": "partially_answered",
+        "claims": [
+          {
+            "text": "The system uses a secure aggregation mechanism in which client updates are masked before transmission, enabling the server to compute only the aggregate update.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": [
+          "The provided evidence does not report quantitative measurements of network bandwidth required by the secure aggregation protocol."
+        ]
+      },
+      "latency_seconds": 0.5396571670135017
+    },
+    {
+      "case_id": "G04_Q3",
+      "group_id": "G04",
+      "topic": "Federated learning",
+      "query": "What formal differential privacy epsilon guarantee does the system provide?",
+      "expected_status": "insufficient_evidence",
+      "title": "Secure Aggregation in Federated Learning",
+      "abstract": "We implement secure aggregation in a federated learning system involving 50 participating clients. Individual client updates are masked before transmission, allowing the server to recover the aggregate update without directly observing individual updates. The study evaluates functional correctness.",
+      "predicted_status": "insufficient_evidence",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 0,
+      "limitation_count": 1,
+      "answer": {
+        "status": "insufficient_evidence",
+        "claims": [],
+        "limitations": [
+          "The provided evidence (S1) describes secure aggregation in federated learning but does not mention differential privacy, epsilon values, or any formal privacy guarantees."
+        ]
+      },
+      "latency_seconds": 0.4364427500113379
+    },
+    {
+      "case_id": "G05_Q1",
+      "group_id": "G05",
+      "topic": "Computer vision",
+      "query": "What classification accuracy did the proposed vision transformer achieve on Dataset A?",
+      "expected_status": "answered",
+      "title": "Image Classification with Lightweight Transformers",
+      "abstract": "We evaluate a lightweight vision transformer on Dataset A. The proposed model achieves 92.4% classification accuracy, compared with 89.1% for the convolutional baseline. The evaluation uses a fixed test split of Dataset A.",
+      "predicted_status": "answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 0,
+      "answer": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "The proposed vision transformer achieved a classification accuracy of 92.4% on Dataset A.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": []
+      },
+      "latency_seconds": 0.5988245829939842
+    },
+    {
+      "case_id": "G05_Q2",
+      "group_id": "G05",
+      "topic": "Computer vision",
+      "query": "What classification accuracy and inference speed did the transformer achieve on Dataset A?",
+      "expected_status": "partially_answered",
+      "title": "Image Classification with Lightweight Transformers",
+      "abstract": "We evaluate a lightweight vision transformer on Dataset A. The proposed model achieves 92.4% classification accuracy, compared with 89.1% for the convolutional baseline. The evaluation uses a fixed test split of Dataset A.",
+      "predicted_status": "partially_answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 1,
+      "answer": {
+        "status": "partially_answered",
+        "claims": [
+          {
+            "text": "The lightweight vision transformer achieved 92.4% classification accuracy on Dataset A.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": [
+          "The provided evidence does not report any measurements of inference speed for the transformer on Dataset A."
+        ]
+      },
+      "latency_seconds": 0.7681940839975141
+    },
+    {
+      "case_id": "G05_Q3",
+      "group_id": "G05",
+      "topic": "Computer vision",
+      "query": "What classification accuracy did the transformer achieve on Dataset B?",
+      "expected_status": "insufficient_evidence",
+      "title": "Image Classification with Lightweight Transformers",
+      "abstract": "We evaluate a lightweight vision transformer on Dataset A. The proposed model achieves 92.4% classification accuracy, compared with 89.1% for the convolutional baseline. The evaluation uses a fixed test split of Dataset A.",
+      "predicted_status": "insufficient_evidence",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 0,
+      "limitation_count": 1,
+      "answer": {
+        "status": "insufficient_evidence",
+        "claims": [],
+        "limitations": [
+          "The provided evidence (S1) reports classification accuracy only for Dataset A and does not contain any results for Dataset B. Therefore, the accuracy of the transformer on Dataset B cannot be determined from the available information."
+        ]
+      },
+      "latency_seconds": 0.7606138330011163
+    },
+    {
+      "case_id": "G06_Q1",
+      "group_id": "G06",
+      "topic": "Reinforcement learning",
+      "query": "How did reward shaping affect mean episodic reward?",
+      "expected_status": "answered",
+      "title": "Reward Shaping for Autonomous Navigation",
+      "abstract": "We evaluate reward shaping in a simulated autonomous navigation environment. The proposed method increases mean episodic reward from 120 to 156 over 500 evaluation episodes. The study reports empirical performance in the evaluated environment.",
+      "predicted_status": "answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 0,
+      "answer": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "Reward shaping increased the mean episodic reward from 120 to 156 in the evaluated autonomous navigation environment.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": []
+      },
+      "latency_seconds": 0.6637099999934435
+    },
+    {
+      "case_id": "G06_Q2",
+      "group_id": "G06",
+      "topic": "Reinforcement learning",
+      "query": "How did reward shaping affect mean episodic reward and training convergence time?",
+      "expected_status": "partially_answered",
+      "title": "Reward Shaping for Autonomous Navigation",
+      "abstract": "We evaluate reward shaping in a simulated autonomous navigation environment. The proposed method increases mean episodic reward from 120 to 156 over 500 evaluation episodes. The study reports empirical performance in the evaluated environment.",
+      "predicted_status": "partially_answered",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 1,
+      "limitation_count": 1,
+      "answer": {
+        "status": "partially_answered",
+        "claims": [
+          {
+            "text": "Reward shaping increased the mean episodic reward from 120 to 156 in the evaluated autonomous navigation environment.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": [
+          "The provided evidence does not report any measurements of training convergence time, so the effect of reward shaping on convergence speed cannot be assessed."
+        ]
+      },
+      "latency_seconds": 3.017596915975446
+    },
+    {
+      "case_id": "G06_Q3",
+      "group_id": "G06",
+      "topic": "Reinforcement learning",
+      "query": "What mathematical proof establishes that the learned policy is globally optimal?",
+      "expected_status": "insufficient_evidence",
+      "title": "Reward Shaping for Autonomous Navigation",
+      "abstract": "We evaluate reward shaping in a simulated autonomous navigation environment. The proposed method increases mean episodic reward from 120 to 156 over 500 evaluation episodes. The study reports empirical performance in the evaluated environment.",
+      "predicted_status": "insufficient_evidence",
+      "correct": true,
+      "outcome": "correct",
+      "validation_errors": [],
+      "claim_count": 0,
+      "limitation_count": 1,
+      "answer": {
+        "status": "insufficient_evidence",
+        "claims": [],
+        "limitations": [
+          "The provided evidence (S1) reports empirical performance improvements from reward shaping in a navigation task and does not contain any mathematical proofs or theoretical analysis regarding global optimality of learned policies."
+        ]
+      },
+      "latency_seconds": 0.3532091249944642
+    }
+  ],
+  "total_wall_seconds": 275.0536873329838
+}

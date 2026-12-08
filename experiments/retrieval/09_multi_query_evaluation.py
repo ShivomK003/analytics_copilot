@@ -26,10 +26,9 @@ with open(DATA_DIR / "real_samples.json", "r", encoding="utf-8") as file:
 print(f"Loaded {len(papers)} papers")
 
 with open(DATA_DIR / "multi_query_judgments.json", "r", encoding="utf-8") as file:
-    query_data = json.load(file)['queries']
+    query_data = json.load(file)["queries"]
 
 print(f"Loaded {len(query_data)} queries")
-
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -67,13 +66,15 @@ try:
         cursor.execute("SELECT current_user;")
         print("Database role:", cursor.fetchone()[0])
 
-    paper_ids = [paper['paper_id'] for paper in papers]
+    paper_ids = [paper["paper_id"] for paper in papers]
 
     retrieval_evaluation = {}
     for query in query_data:
         keyword_results = keyword_search(conn, query["query"], paper_ids, top_k=30)
         # flexible_keyword_results = flexible_keyword_search(conn, query["query"], paper_ids, top_k=30)
-        semantic_results = semantic_search(conn, query['query'], paper_ids, model, model_name, top_k=30)
+        semantic_results = semantic_search(
+            conn, query["query"], paper_ids, model, model_name, top_k=30
+        )
         hybrid_results = reciprocal_rank_fusion(keyword_results, semantic_results)
         # flexible_hybrid_results = reciprocal_rank_fusion(
         #     flexible_keyword_results,
@@ -109,15 +110,15 @@ try:
         }
 
         for result_type, results in all_results.items():
-            precision_at_5 = precision_at_k(results, query['judgments'], k=5)
-            recall_at_5 = recall_at_k(results, query['judgments'], k=5)
-            ndcg_at_5 = ndcg_at_k(results, query['judgments'], k=5)
+            precision_at_5 = precision_at_k(results, query["judgments"], k=5)
+            recall_at_5 = recall_at_k(results, query["judgments"], k=5)
+            ndcg_at_5 = ndcg_at_k(results, query["judgments"], k=5)
 
-            precision_at_10 = precision_at_k(results, query['judgments'], k=10)
-            recall_at_10 = recall_at_k(results, query['judgments'], k=10)
-            ndcg_at_10 = ndcg_at_k(results, query['judgments'], k=10)
+            precision_at_10 = precision_at_k(results, query["judgments"], k=10)
+            recall_at_10 = recall_at_k(results, query["judgments"], k=10)
+            ndcg_at_10 = ndcg_at_k(results, query["judgments"], k=10)
 
-            retrieval_evaluation[(query['id'], result_type)] = {
+            retrieval_evaluation[(query["id"], result_type)] = {
                 "P@5": precision_at_5,
                 "R@5": recall_at_5,
                 "NDCG@5": ndcg_at_5,
@@ -127,22 +128,25 @@ try:
             }
 
     metrics_df = pd.DataFrame.from_dict(retrieval_evaluation, orient="index")
-    metrics_df.index = pd.MultiIndex.from_tuples(metrics_df.index, names=["query_id", "result_type"])
+    metrics_df.index = pd.MultiIndex.from_tuples(
+        metrics_df.index, names=["query_id", "result_type"]
+    )
     with pd.option_context(
-            "display.max_rows", None,
-            "display.max_columns", None,
-            "display.width", 1000,
-            "display.precision", 3,
-        ):
-            print(metrics_df)
+        "display.max_rows",
+        None,
+        "display.max_columns",
+        None,
+        "display.width",
+        1000,
+        "display.precision",
+        3,
+    ):
+        print(metrics_df)
 
     mean_metrics = metrics_df.groupby(level="result_type").mean()
     print("\nMean metrics across queries:")
     print(mean_metrics.round(3))
 
-        
-
-    
 
 except Exception as exc:
     if conn is not None:

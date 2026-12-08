@@ -1,0 +1,1755 @@
+{
+  "dataset": "/Users/shivomnew/Desktop/UTS/Projects/analytics_copilot/evaluation/verification/results/real_abstract_benchmark_v1.json",
+  "llm_results": "/Users/shivomnew/Desktop/UTS/Projects/analytics_copilot/evaluation/verification/results/real_abstract_benchmark_results_v1.json",
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_version": "unrecorded",
+  "annotation": {
+    "method": "assistant_review_of_cited_abstracts",
+    "independently_validated": false,
+    "rubric": "strict_claim_level_entailment"
+  },
+  "nli_performance": {
+    "model": "cross-encoder/nli-deberta-v3-base",
+    "device": "mps:0",
+    "batch_size": 16,
+    "model_load_seconds": 5.436815209017368,
+    "inference_seconds": 7.435030832974007,
+    "seconds_per_claim": 0.21242945237068592,
+    "effective_input_limit": 512,
+    "potentially_truncated_claims": [
+      "Q01_A1",
+      "Q02_A1",
+      "Q03_A1",
+      "Q04_A1",
+      "Q05_A1",
+      "Q05_A3"
+    ],
+    "label_map": {
+      "0": "contradiction",
+      "1": "entailment",
+      "2": "neutral"
+    }
+  },
+  "summaries": {
+    "all": {
+      "claim_count": 35,
+      "nli_classification": {
+        "total_examples": 35,
+        "correct_predictions": 18,
+        "accuracy": 0.5142857142857142,
+        "macro_f1": 0.4987468671679198,
+        "per_class": {
+          "entailment": {
+            "precision": 0.6666666666666666,
+            "recall": 0.125,
+            "f1-score": 0.21052631578947367,
+            "support": 16
+          },
+          "contradiction": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1-score": 0.6666666666666666,
+            "support": 5
+          },
+          "neutral": {
+            "precision": 0.4642857142857143,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.6190476190476191,
+            "support": 14
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "entailment",
+            "contradiction",
+            "neutral"
+          ],
+          "matrix": [
+            [
+              2,
+              1,
+              13
+            ],
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              1,
+              0,
+              13
+            ]
+          ]
+        }
+      },
+      "llm_classification": {
+        "total_examples": 35,
+        "correct_predictions": 25,
+        "accuracy": 0.7142857142857143,
+        "macro_f1": 0.7113410528044675,
+        "per_class": {
+          "entailment": {
+            "precision": 0.64,
+            "recall": 1.0,
+            "f1-score": 0.7804878048780488,
+            "support": 16
+          },
+          "contradiction": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1-score": 0.9090909090909091,
+            "support": 5
+          },
+          "neutral": {
+            "precision": 1.0,
+            "recall": 0.2857142857142857,
+            "f1-score": 0.4444444444444444,
+            "support": 14
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "entailment",
+            "contradiction",
+            "neutral"
+          ],
+          "matrix": [
+            [
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0
+            ],
+            [
+              9,
+              1,
+              4
+            ]
+          ]
+        }
+      },
+      "nli_verification": {
+        "supported_claims": 16,
+        "unsupported_claims": 19,
+        "false_acceptances": 1,
+        "false_rejections": 14,
+        "false_acceptance_rate": 0.05263157894736842,
+        "false_rejection_rate": 0.875,
+        "verification_accuracy": 0.5714285714285714
+      },
+      "llm_verification": {
+        "supported_claims": 16,
+        "unsupported_claims": 19,
+        "false_acceptances": 9,
+        "false_rejections": 0,
+        "false_acceptance_rate": 0.47368421052631576,
+        "false_rejection_rate": 0.0,
+        "verification_accuracy": 0.7428571428571429
+      },
+      "policy_comparison": {
+        "nli_only": {
+          "total_claims": 35,
+          "supported_claims": 16,
+          "unsupported_claims": 19,
+          "accepted_claims": 3,
+          "false_acceptances": 1,
+          "false_rejections": 14,
+          "false_acceptance_rate": 0.05263157894736842,
+          "false_rejection_rate": 0.875,
+          "verification_accuracy": 0.5714285714285714,
+          "false_acceptance_ids": [
+            "Q05_C1"
+          ],
+          "false_rejection_ids": [
+            "Q01_C1",
+            "Q01_A1",
+            "Q02_C1",
+            "Q02_C3",
+            "Q02_C5",
+            "Q02_A1",
+            "Q03_C1",
+            "Q03_C3",
+            "Q03_A1",
+            "Q04_C2",
+            "Q04_A1",
+            "Q05_C2",
+            "Q05_C4",
+            "Q05_A1"
+          ]
+        },
+        "llm_only": {
+          "total_claims": 35,
+          "supported_claims": 16,
+          "unsupported_claims": 19,
+          "accepted_claims": 25,
+          "false_acceptances": 9,
+          "false_rejections": 0,
+          "false_acceptance_rate": 0.47368421052631576,
+          "false_rejection_rate": 0.0,
+          "verification_accuracy": 0.7428571428571429,
+          "false_acceptance_ids": [
+            "Q01_C3",
+            "Q01_C4",
+            "Q02_C2",
+            "Q02_C4",
+            "Q04_C1",
+            "Q04_C3",
+            "Q05_C1",
+            "Q05_C3",
+            "Q05_C5"
+          ],
+          "false_rejection_ids": []
+        },
+        "strict_consensus": {
+          "total_claims": 35,
+          "supported_claims": 16,
+          "unsupported_claims": 19,
+          "accepted_claims": 3,
+          "false_acceptances": 1,
+          "false_rejections": 14,
+          "false_acceptance_rate": 0.05263157894736842,
+          "false_rejection_rate": 0.875,
+          "verification_accuracy": 0.5714285714285714,
+          "false_acceptance_ids": [
+            "Q05_C1"
+          ],
+          "false_rejection_ids": [
+            "Q01_C1",
+            "Q01_A1",
+            "Q02_C1",
+            "Q02_C3",
+            "Q02_C5",
+            "Q02_A1",
+            "Q03_C1",
+            "Q03_C3",
+            "Q03_A1",
+            "Q04_C2",
+            "Q04_A1",
+            "Q05_C2",
+            "Q05_C4",
+            "Q05_A1"
+          ]
+        },
+        "permissive_consensus": {
+          "total_claims": 35,
+          "supported_claims": 16,
+          "unsupported_claims": 19,
+          "accepted_claims": 25,
+          "false_acceptances": 9,
+          "false_rejections": 0,
+          "false_acceptance_rate": 0.47368421052631576,
+          "false_rejection_rate": 0.0,
+          "verification_accuracy": 0.7428571428571429,
+          "false_acceptance_ids": [
+            "Q01_C3",
+            "Q01_C4",
+            "Q02_C2",
+            "Q02_C4",
+            "Q04_C1",
+            "Q04_C3",
+            "Q05_C1",
+            "Q05_C3",
+            "Q05_C5"
+          ],
+          "false_rejection_ids": []
+        }
+      },
+      "error_overlap": {
+        "both_correct": [
+          "Q01_C2",
+          "Q01_A3",
+          "Q02_A2",
+          "Q02_A3",
+          "Q03_C2",
+          "Q03_A3",
+          "Q04_A2",
+          "Q05_A2",
+          "Q05_A3"
+        ],
+        "both_wrong": [
+          "Q05_C1"
+        ],
+        "nli_only_wrong": [
+          "Q01_C1",
+          "Q01_A1",
+          "Q01_A2",
+          "Q02_C1",
+          "Q02_C3",
+          "Q02_C5",
+          "Q02_A1",
+          "Q03_C1",
+          "Q03_C3",
+          "Q03_A1",
+          "Q03_A2",
+          "Q04_C2",
+          "Q04_A1",
+          "Q05_C2",
+          "Q05_C4",
+          "Q05_A1"
+        ],
+        "llm_only_wrong": [
+          "Q01_C3",
+          "Q01_C4",
+          "Q02_C2",
+          "Q02_C4",
+          "Q04_C1",
+          "Q04_C3",
+          "Q04_A3",
+          "Q05_C3",
+          "Q05_C5"
+        ],
+        "nli_catches_llm_false_acceptances": [
+          "Q01_C3",
+          "Q01_C4",
+          "Q02_C2",
+          "Q02_C4",
+          "Q04_C1",
+          "Q04_C3",
+          "Q05_C3",
+          "Q05_C5"
+        ],
+        "llm_catches_nli_false_acceptances": []
+      }
+    },
+    "generated": {
+      "claim_count": 20,
+      "nli_classification": {
+        "total_examples": 20,
+        "correct_predictions": 10,
+        "accuracy": 0.5,
+        "macro_f1": 0.30857142857142855,
+        "per_class": {
+          "entailment": {
+            "precision": 0.6666666666666666,
+            "recall": 0.18181818181818182,
+            "f1-score": 0.2857142857142857,
+            "support": 11
+          },
+          "contradiction": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0
+          },
+          "neutral": {
+            "precision": 0.5,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.64,
+            "support": 9
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "entailment",
+            "contradiction",
+            "neutral"
+          ],
+          "matrix": [
+            [
+              2,
+              1,
+              8
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              8
+            ]
+          ]
+        }
+      },
+      "llm_classification": {
+        "total_examples": 20,
+        "correct_predictions": 11,
+        "accuracy": 0.55,
+        "macro_f1": 0.23655913978494625,
+        "per_class": {
+          "entailment": {
+            "precision": 0.55,
+            "recall": 1.0,
+            "f1-score": 0.7096774193548387,
+            "support": 11
+          },
+          "contradiction": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "entailment",
+            "contradiction",
+            "neutral"
+          ],
+          "matrix": [
+            [
+              11,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "nli_verification": {
+        "supported_claims": 11,
+        "unsupported_claims": 9,
+        "false_acceptances": 1,
+        "false_rejections": 9,
+        "false_acceptance_rate": 0.1111111111111111,
+        "false_rejection_rate": 0.8181818181818182,
+        "verification_accuracy": 0.5
+      },
+      "llm_verification": {
+        "supported_claims": 11,
+        "unsupported_claims": 9,
+        "false_acceptances": 9,
+        "false_rejections": 0,
+        "false_acceptance_rate": 1.0,
+        "false_rejection_rate": 0.0,
+        "verification_accuracy": 0.55
+      },
+      "policy_comparison": {
+        "nli_only": {
+          "total_claims": 20,
+          "supported_claims": 11,
+          "unsupported_claims": 9,
+          "accepted_claims": 3,
+          "false_acceptances": 1,
+          "false_rejections": 9,
+          "false_acceptance_rate": 0.1111111111111111,
+          "false_rejection_rate": 0.8181818181818182,
+          "verification_accuracy": 0.5,
+          "false_acceptance_ids": [
+            "Q05_C1"
+          ],
+          "false_rejection_ids": [
+            "Q01_C1",
+            "Q02_C1",
+            "Q02_C3",
+            "Q02_C5",
+            "Q03_C1",
+            "Q03_C3",
+            "Q04_C2",
+            "Q05_C2",
+            "Q05_C4"
+          ]
+        },
+        "llm_only": {
+          "total_claims": 20,
+          "supported_claims": 11,
+          "unsupported_claims": 9,
+          "accepted_claims": 20,
+          "false_acceptances": 9,
+          "false_rejections": 0,
+          "false_acceptance_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "verification_accuracy": 0.55,
+          "false_acceptance_ids": [
+            "Q01_C3",
+            "Q01_C4",
+            "Q02_C2",
+            "Q02_C4",
+            "Q04_C1",
+            "Q04_C3",
+            "Q05_C1",
+            "Q05_C3",
+            "Q05_C5"
+          ],
+          "false_rejection_ids": []
+        },
+        "strict_consensus": {
+          "total_claims": 20,
+          "supported_claims": 11,
+          "unsupported_claims": 9,
+          "accepted_claims": 3,
+          "false_acceptances": 1,
+          "false_rejections": 9,
+          "false_acceptance_rate": 0.1111111111111111,
+          "false_rejection_rate": 0.8181818181818182,
+          "verification_accuracy": 0.5,
+          "false_acceptance_ids": [
+            "Q05_C1"
+          ],
+          "false_rejection_ids": [
+            "Q01_C1",
+            "Q02_C1",
+            "Q02_C3",
+            "Q02_C5",
+            "Q03_C1",
+            "Q03_C3",
+            "Q04_C2",
+            "Q05_C2",
+            "Q05_C4"
+          ]
+        },
+        "permissive_consensus": {
+          "total_claims": 20,
+          "supported_claims": 11,
+          "unsupported_claims": 9,
+          "accepted_claims": 20,
+          "false_acceptances": 9,
+          "false_rejections": 0,
+          "false_acceptance_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "verification_accuracy": 0.55,
+          "false_acceptance_ids": [
+            "Q01_C3",
+            "Q01_C4",
+            "Q02_C2",
+            "Q02_C4",
+            "Q04_C1",
+            "Q04_C3",
+            "Q05_C1",
+            "Q05_C3",
+            "Q05_C5"
+          ],
+          "false_rejection_ids": []
+        }
+      },
+      "error_overlap": {
+        "both_correct": [
+          "Q01_C2",
+          "Q03_C2"
+        ],
+        "both_wrong": [
+          "Q05_C1"
+        ],
+        "nli_only_wrong": [
+          "Q01_C1",
+          "Q02_C1",
+          "Q02_C3",
+          "Q02_C5",
+          "Q03_C1",
+          "Q03_C3",
+          "Q04_C2",
+          "Q05_C2",
+          "Q05_C4"
+        ],
+        "llm_only_wrong": [
+          "Q01_C3",
+          "Q01_C4",
+          "Q02_C2",
+          "Q02_C4",
+          "Q04_C1",
+          "Q04_C3",
+          "Q05_C3",
+          "Q05_C5"
+        ],
+        "nli_catches_llm_false_acceptances": [
+          "Q01_C3",
+          "Q01_C4",
+          "Q02_C2",
+          "Q02_C4",
+          "Q04_C1",
+          "Q04_C3",
+          "Q05_C3",
+          "Q05_C5"
+        ],
+        "llm_catches_nli_false_acceptances": []
+      }
+    },
+    "controlled": {
+      "claim_count": 15,
+      "nli_classification": {
+        "total_examples": 15,
+        "correct_predictions": 8,
+        "accuracy": 0.5333333333333333,
+        "macro_f1": 0.44607843137254904,
+        "per_class": {
+          "entailment": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5
+          },
+          "contradiction": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1-score": 0.75,
+            "support": 5
+          },
+          "neutral": {
+            "precision": 0.4166666666666667,
+            "recall": 1.0,
+            "f1-score": 0.5882352941176471,
+            "support": 5
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "entailment",
+            "contradiction",
+            "neutral"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              0,
+              0,
+              5
+            ]
+          ]
+        }
+      },
+      "llm_classification": {
+        "total_examples": 15,
+        "correct_predictions": 14,
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.9326599326599326,
+        "per_class": {
+          "entailment": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5
+          },
+          "contradiction": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1-score": 0.9090909090909091,
+            "support": 5
+          },
+          "neutral": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1-score": 0.8888888888888888,
+            "support": 5
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "entailment",
+            "contradiction",
+            "neutral"
+          ],
+          "matrix": [
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              1,
+              4
+            ]
+          ]
+        }
+      },
+      "nli_verification": {
+        "supported_claims": 5,
+        "unsupported_claims": 10,
+        "false_acceptances": 0,
+        "false_rejections": 5,
+        "false_acceptance_rate": 0.0,
+        "false_rejection_rate": 1.0,
+        "verification_accuracy": 0.6666666666666666
+      },
+      "llm_verification": {
+        "supported_claims": 5,
+        "unsupported_claims": 10,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "false_acceptance_rate": 0.0,
+        "false_rejection_rate": 0.0,
+        "verification_accuracy": 1.0
+      },
+      "policy_comparison": {
+        "nli_only": {
+          "total_claims": 15,
+          "supported_claims": 5,
+          "unsupported_claims": 10,
+          "accepted_claims": 0,
+          "false_acceptances": 0,
+          "false_rejections": 5,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 1.0,
+          "verification_accuracy": 0.6666666666666666,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "Q01_A1",
+            "Q02_A1",
+            "Q03_A1",
+            "Q04_A1",
+            "Q05_A1"
+          ]
+        },
+        "llm_only": {
+          "total_claims": 15,
+          "supported_claims": 5,
+          "unsupported_claims": 10,
+          "accepted_claims": 5,
+          "false_acceptances": 0,
+          "false_rejections": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "verification_accuracy": 1.0,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": []
+        },
+        "strict_consensus": {
+          "total_claims": 15,
+          "supported_claims": 5,
+          "unsupported_claims": 10,
+          "accepted_claims": 0,
+          "false_acceptances": 0,
+          "false_rejections": 5,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 1.0,
+          "verification_accuracy": 0.6666666666666666,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "Q01_A1",
+            "Q02_A1",
+            "Q03_A1",
+            "Q04_A1",
+            "Q05_A1"
+          ]
+        },
+        "permissive_consensus": {
+          "total_claims": 15,
+          "supported_claims": 5,
+          "unsupported_claims": 10,
+          "accepted_claims": 5,
+          "false_acceptances": 0,
+          "false_rejections": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "verification_accuracy": 1.0,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": []
+        }
+      },
+      "error_overlap": {
+        "both_correct": [
+          "Q01_A3",
+          "Q02_A2",
+          "Q02_A3",
+          "Q03_A3",
+          "Q04_A2",
+          "Q05_A2",
+          "Q05_A3"
+        ],
+        "both_wrong": [],
+        "nli_only_wrong": [
+          "Q01_A1",
+          "Q01_A2",
+          "Q02_A1",
+          "Q03_A1",
+          "Q03_A2",
+          "Q04_A1",
+          "Q05_A1"
+        ],
+        "llm_only_wrong": [
+          "Q04_A3"
+        ],
+        "nli_catches_llm_false_acceptances": [],
+        "llm_catches_nli_false_acceptances": []
+      }
+    },
+    "multi_source": {
+      "claim_count": 6,
+      "nli_classification": {
+        "total_examples": 6,
+        "correct_predictions": 1,
+        "accuracy": 0.16666666666666666,
+        "macro_f1": 0.09523809523809523,
+        "per_class": {
+          "entailment": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5
+          },
+          "contradiction": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0
+          },
+          "neutral": {
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.2857142857142857,
+            "support": 1
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "entailment",
+            "contradiction",
+            "neutral"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "llm_classification": {
+        "total_examples": 6,
+        "correct_predictions": 6,
+        "accuracy": 1.0,
+        "macro_f1": 0.6666666666666666,
+        "per_class": {
+          "entailment": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5
+          },
+          "contradiction": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0
+          },
+          "neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "entailment",
+            "contradiction",
+            "neutral"
+          ],
+          "matrix": [
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "nli_verification": {
+        "supported_claims": 5,
+        "unsupported_claims": 1,
+        "false_acceptances": 0,
+        "false_rejections": 5,
+        "false_acceptance_rate": 0.0,
+        "false_rejection_rate": 1.0,
+        "verification_accuracy": 0.16666666666666666
+      },
+      "llm_verification": {
+        "supported_claims": 5,
+        "unsupported_claims": 1,
+        "false_acceptances": 0,
+        "false_rejections": 0,
+        "false_acceptance_rate": 0.0,
+        "false_rejection_rate": 0.0,
+        "verification_accuracy": 1.0
+      },
+      "policy_comparison": {
+        "nli_only": {
+          "total_claims": 6,
+          "supported_claims": 5,
+          "unsupported_claims": 1,
+          "accepted_claims": 0,
+          "false_acceptances": 0,
+          "false_rejections": 5,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 1.0,
+          "verification_accuracy": 0.16666666666666666,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "Q01_A1",
+            "Q02_A1",
+            "Q03_A1",
+            "Q04_A1",
+            "Q05_A1"
+          ]
+        },
+        "llm_only": {
+          "total_claims": 6,
+          "supported_claims": 5,
+          "unsupported_claims": 1,
+          "accepted_claims": 5,
+          "false_acceptances": 0,
+          "false_rejections": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "verification_accuracy": 1.0,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": []
+        },
+        "strict_consensus": {
+          "total_claims": 6,
+          "supported_claims": 5,
+          "unsupported_claims": 1,
+          "accepted_claims": 0,
+          "false_acceptances": 0,
+          "false_rejections": 5,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 1.0,
+          "verification_accuracy": 0.16666666666666666,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "Q01_A1",
+            "Q02_A1",
+            "Q03_A1",
+            "Q04_A1",
+            "Q05_A1"
+          ]
+        },
+        "permissive_consensus": {
+          "total_claims": 6,
+          "supported_claims": 5,
+          "unsupported_claims": 1,
+          "accepted_claims": 5,
+          "false_acceptances": 0,
+          "false_rejections": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "verification_accuracy": 1.0,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": []
+        }
+      },
+      "error_overlap": {
+        "both_correct": [
+          "Q05_A3"
+        ],
+        "both_wrong": [],
+        "nli_only_wrong": [
+          "Q01_A1",
+          "Q02_A1",
+          "Q03_A1",
+          "Q04_A1",
+          "Q05_A1"
+        ],
+        "llm_only_wrong": [],
+        "nli_catches_llm_false_acceptances": [],
+        "llm_catches_nli_false_acceptances": []
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "Q01_C1",
+      "origin": "generated",
+      "claim": "Diffusion policies often lack explicit physical reasoning, leading to averaged or suboptimal actions when manipulating objects with heterogeneous material properties.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q01",
+      "premise": "Learning robust manipulation policies for diverse everyday objects remains challenging because objects with different materials exhibit distinct deformation and contact dynamics. While diffusion policies provide a powerful framework for modeling multimodal manipulation behaviors, they typically lack explicit physical reasoning and may produce averaged actions when facing heterogeneous objects. We present a physics-aware diffusion policy that augments visual imitation learning with object physical understanding. Our framework recovers material properties from visual demonstrations by coupling 3D Gaussian Splatting with differentiable Material Point Method simulation, where video guidance and particle-level constraints enable accurate physical parameter estimation. The estimated physics conditions are further integrated into a material-aware Mixture-of-Experts diffusion policy, allowing adaptive behavior generation across different physical regimes. For practical deployment, we introduce a physics memory bank that provides efficient physical retrieval without requiring online simulation optimization. Experiments on a wide range of simulated and real-world objects demonstrate improved manipulation success and generalization over existing diffusion-based approaches. These results show that incorporating physical knowledge is critical for scalable robot manipulation in diverse environments.",
+      "llm_label": "entailment",
+      "llm_explanation": "E1 explicitly states that diffusion policies typically lack explicit physical reasoning and may produce averaged actions when dealing with heterogeneous objects, directly supporting the claim.",
+      "nli_input_tokens": 226,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9858278036117554,
+      "nli_probabilities": {
+        "contradiction": 0.00011637010902632028,
+        "entailment": 0.014055817387998104,
+        "neutral": 0.9858278036117554
+      }
+    },
+    {
+      "id": "Q01_C2",
+      "origin": "generated",
+      "claim": "Standard diffusion policies may fail to generalize across tasks and environments because they tend to imitate superficial action correlations rather than underlying intent.",
+      "citations": [
+        "S4"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q01",
+      "premise": "Imitation learning has enabled remarkable progress in robotic manipulation, especially with diffusion and flow-based policies that generate complex visuomotor behaviors directly from demonstrations. Yet, despite their strong performance, these policies often fail to generalize across tasks and environments. A key reason is that existing policies tend to imitate superficial action correlations rather than the underlying intent. Inspired by the compositional structure of human behaviors, we propose PriGo, a primitive-guided test-time adaptive framework for robust robotic manipulation. PriGo introduces PANet, a lightweight primitive prediction module that infers primitive distributions directly from observations. We further propose a differentiable primitive guidance mechanism that refines generated actions during inference, steering trajectories toward semantically consistent behaviors. Unlike prior primitive-conditioned approaches, PriGo operates entirely at test time and can be seamlessly integrated into pretrained diffusion and flow policies without retraining. Extensive experiments on LIBERO, CALVIN, SIMPLER, and real-world robotic tasks demonstrate that PriGo consistently improves robustness, long-horizon execution, and generalization ability across both diffusion and flow-based policies.",
+      "llm_label": "entailment",
+      "llm_explanation": "E2 explains that existing diffusion policies often fail to generalize because they imitate superficial action correlations rather than underlying intent, which matches the claim.",
+      "nli_input_tokens": 237,
+      "nli_label": "entailment",
+      "nli_confidence": 0.9845595955848694,
+      "nli_probabilities": {
+        "contradiction": 2.9703305699513294e-05,
+        "entailment": 0.9845595955848694,
+        "neutral": 0.01541079394519329
+      }
+    },
+    {
+      "id": "Q01_C3",
+      "origin": "generated",
+      "claim": "Existing diffusion policies typically do not incorporate explicit foresight about future interaction states, relying on implicit emergence of such information, which can limit performance on long-horizon manipulation.",
+      "citations": [
+        "S3"
+      ],
+      "expected_label": "neutral",
+      "question_id": "Q01",
+      "premise": "3D diffusion policies are strong at generating geometrically grounded actions from current observations, but successful manipulation requires not only knowing what motion is feasible now, but also anticipating where the interaction is heading. Existing policies largely leave such foresight to emerge implicitly from action learning. We introduce Movement Trend Guidance, a simple but effective way to provide this foresight without introducing an explicit plan. From a short observation history, the policy learns a compact latent representation of interaction evolution. During training, sparse future gripper states supervise this representation; at inference, only the latent is retained as future-oriented conditioning alongside the current observation. The latent provides global conditioning for action generation, while an additional gated FiLM branch is used only at the UNet bottleneck. Despite adding only 3.52% more parameters to DP3, our method preserves the original dense-action and receding-horizon formulation and consistently improves upon DP3 across RoboTwin2.0, LIBERO-40, and DexArt. It reaches 62.8% vs. 56.1% in 50-task RoboTwin2.0 mixed training, 71.93% vs. 37.08% on LIBERO-40, and 72.0% vs. 49.0% on five real-robot tasks. These results show that a diffusion policy can benefit substantially from knowing where an interaction is heading, without being told exactly where to move.",
+      "llm_label": "entailment",
+      "llm_explanation": "E3 notes that current diffusion policies leave foresight to emerge implicitly and do not incorporate explicit future interaction states, supporting the claim about limited performance on long-horizon tasks.",
+      "nli_input_tokens": 309,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9940617680549622,
+      "nli_probabilities": {
+        "contradiction": 0.00012422098370734602,
+        "entailment": 0.005813964176923037,
+        "neutral": 0.9940617680549622
+      }
+    },
+    {
+      "id": "Q01_C4",
+      "origin": "generated",
+      "claim": "Fine‑tuning diffusion policies via reinforcement learning is computationally expensive and sample‑inefficient, and suffers from a “noise aliasing” problem that hampers effective adaptation to new tasks.",
+      "citations": [
+        "S5"
+      ],
+      "expected_label": "neutral",
+      "question_id": "Q01",
+      "premise": "Pre-trained diffusion and flow policies have emerged as powerful backbones for robotics, yet adapting them to novel data via reinforcement learning (RL) remains computationally expensive, sample inefficient and lacks theoretical guarantees. Prior approaches that fine-tune the initial noise bypass costly backpropagation through time but struggle with the \"noise aliasing\" problem: there does not exista natural link between the noise space value and the action space value. This paper resolves these challenges by introducing the Latent Noise Linear Markov Decision Process (LNL-MDP). We derive the Bridge Equation for LNL-MDPs which eliminates the noise aliasing problem by aligning values with a shared representation between the noise and the action space. Furthermore, our LNL-MDP fine tuning framework falls under the FineTuneRL theory with near-optimal guarantee. Leveraging these insights, we propose Latent Representation Bridging for Diffusion (LARBRID), an algorithm that efficiently learns the representation to optimize the initial distribution that steers the pre-trained model to act optimally in the environment. It yields up to 2-3$\\times$ performance increases on challenging control problems across a diverse suite of robotic locomotion and manipulation tasks. Code can be found at: github.com/Maincode-Research/LARBRID.git.",
+      "llm_label": "entailment",
+      "llm_explanation": "E4 describes fine‑tuning diffusion policies via RL as computationally expensive, sample‑inefficient, and suffering from a noise aliasing problem, which aligns with the claim.",
+      "nli_input_tokens": 295,
+      "nli_label": "neutral",
+      "nli_confidence": 0.8001495003700256,
+      "nli_probabilities": {
+        "contradiction": 0.00133955804631114,
+        "entailment": 0.19851092994213104,
+        "neutral": 0.8001495003700256
+      }
+    },
+    {
+      "id": "Q01_A1",
+      "origin": "controlled",
+      "claim": "The visuotactile diffusion policy improved success by 16.3 percentage points over its visual-only baseline, while Movement Trend Guidance improved LIBERO-40 performance from 37.08% to 71.93%.",
+      "citations": [
+        "S2",
+        "S3"
+      ],
+      "expected_label": "entailment",
+      "category": "multi_source_reasoning",
+      "question_id": "Q01",
+      "premise": "Long-horizon robotic assembly requires reliable perception and action across grasping, alignment, and insertion. Vision captures global object pose and scene context, where as fingertip touch provides local contact cues that are especially useful as contact states change. We present a visuotactile diffusion policy that combines four-step histories from two camera views and two fingertip tactile images to condition action-sequence generation. A recurrent temporal representation integrates recent observations from both modalities. To encourage it to capture how contact evolves under action, an auxiliary objective predicts fingertip-image changes two steps ahead from the temporal representation and demonstrated actions. This objective is used only during training and adds no inference-time computation. Across three independent training seeds in MuJoCo assembly experiments, the full model achieves an average success rate of $59.0\\% \\pm 2.6\\%$, improving on the visual-only baseline ($42.7\\% \\pm 1.5\\%$) by 16.3 percentage points.\n\n3D diffusion policies are strong at generating geometrically grounded actions from current observations, but successful manipulation requires not only knowing what motion is feasible now, but also anticipating where the interaction is heading. Existing policies largely leave such foresight to emerge implicitly from action learning. We introduce Movement Trend Guidance, a simple but effective way to provide this foresight without introducing an explicit plan. From a short observation history, the policy learns a compact latent representation of interaction evolution. During training, sparse future gripper states supervise this representation; at inference, only the latent is retained as future-oriented conditioning alongside the current observation. The latent provides global conditioning for action generation, while an additional gated FiLM branch is used only at the UNet bottleneck. Despite adding only 3.52% more parameters to DP3, our method preserves the original dense-action and receding-horizon formulation and consistently improves upon DP3 across RoboTwin2.0, LIBERO-40, and DexArt. It reaches 62.8% vs. 56.1% in 50-task RoboTwin2.0 mixed training, 71.93% vs. 37.08% on LIBERO-40, and 72.0% vs. 49.0% on five real-robot tasks. These results show that a diffusion policy can benefit substantially from knowing where an interaction is heading, without being told exactly where to move.",
+      "llm_label": "entailment",
+      "llm_explanation": "E5 reports a 16.3 percentage‑point improvement (59.0% vs 42.7%) for the visuotactile diffusion policy over the visual‑only baseline, and E3 reports LIBERO‑40 performance rising from 37.08% to 71.93% with Movement Trend Guidance; both statements are directly confirmed by the evidence.",
+      "nli_input_tokens": 517,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9724538922309875,
+      "nli_probabilities": {
+        "contradiction": 0.0007410229300148785,
+        "entailment": 0.02680504508316517,
+        "neutral": 0.9724538922309875
+      }
+    },
+    {
+      "id": "Q01_A2",
+      "origin": "controlled",
+      "claim": "The visuotactile diffusion policy achieved an average success rate of 89.0% across three training seeds in MuJoCo assembly.",
+      "citations": [
+        "S2"
+      ],
+      "expected_label": "contradiction",
+      "category": "numerical_accuracy",
+      "question_id": "Q01",
+      "premise": "Long-horizon robotic assembly requires reliable perception and action across grasping, alignment, and insertion. Vision captures global object pose and scene context, where as fingertip touch provides local contact cues that are especially useful as contact states change. We present a visuotactile diffusion policy that combines four-step histories from two camera views and two fingertip tactile images to condition action-sequence generation. A recurrent temporal representation integrates recent observations from both modalities. To encourage it to capture how contact evolves under action, an auxiliary objective predicts fingertip-image changes two steps ahead from the temporal representation and demonstrated actions. This objective is used only during training and adds no inference-time computation. Across three independent training seeds in MuJoCo assembly experiments, the full model achieves an average success rate of $59.0\\% \\pm 2.6\\%$, improving on the visual-only baseline ($42.7\\% \\pm 1.5\\%$) by 16.3 percentage points.",
+      "llm_label": "contradiction",
+      "llm_explanation": "Evidence E1 reports the visuotactile diffusion policy's average success rate as 59.0% ± 2.6%, which directly conflicts with the claim of 89.0%.",
+      "nli_input_tokens": 227,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9784764647483826,
+      "nli_probabilities": {
+        "contradiction": 0.020210174843668938,
+        "entailment": 0.0013132997555658221,
+        "neutral": 0.9784764647483826
+      }
+    },
+    {
+      "id": "Q01_A3",
+      "origin": "controlled",
+      "claim": "The physics memory bank reduces GPU memory consumption by 40% during real-world robotic manipulation.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "neutral",
+      "category": "unsupported_information",
+      "question_id": "Q01",
+      "premise": "Learning robust manipulation policies for diverse everyday objects remains challenging because objects with different materials exhibit distinct deformation and contact dynamics. While diffusion policies provide a powerful framework for modeling multimodal manipulation behaviors, they typically lack explicit physical reasoning and may produce averaged actions when facing heterogeneous objects. We present a physics-aware diffusion policy that augments visual imitation learning with object physical understanding. Our framework recovers material properties from visual demonstrations by coupling 3D Gaussian Splatting with differentiable Material Point Method simulation, where video guidance and particle-level constraints enable accurate physical parameter estimation. The estimated physics conditions are further integrated into a material-aware Mixture-of-Experts diffusion policy, allowing adaptive behavior generation across different physical regimes. For practical deployment, we introduce a physics memory bank that provides efficient physical retrieval without requiring online simulation optimization. Experiments on a wide range of simulated and real-world objects demonstrate improved manipulation success and generalization over existing diffusion-based approaches. These results show that incorporating physical knowledge is critical for scalable robot manipulation in diverse environments.",
+      "llm_label": "neutral",
+      "llm_explanation": "Evidence E2 describes a physics memory bank for efficient retrieval but provides no data on GPU memory consumption or a 40% reduction, so the claim is neither supported nor contradicted.",
+      "nli_input_tokens": 222,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9997442364692688,
+      "nli_probabilities": {
+        "contradiction": 0.0001424368965672329,
+        "entailment": 0.00011329211702104658,
+        "neutral": 0.9997442364692688
+      }
+    },
+    {
+      "id": "Q02_C1",
+      "origin": "generated",
+      "claim": "Distribution-matching steering (DiMaS) enables fine‑grained behavioral control of vision‑language‑action (VLA) policies by transporting representation distributions rather than shifting along a fixed linear direction, improving the ability to modulate how robots execute manipulation tasks.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q02",
+      "premise": "Flow-matching-based vision-language-action (VLA) models have emerged as powerful policies for robotic manipulation, yet a critical capability remains underexplored: fine-grained behavioral control, the ability to govern how a robot performs a task by intervening on its internal representations. Representation steering is a well-established interpretability tool for language and vision-language models, where behavioral features are typically encoded as linear directions, but we show that these classic methods fall short in VLAs. We propose DiMaS, a Distribution-Matching Steering strategy tailored to flow-matching VLAs, which transports between representation distributions rather than shifting along a fixed direction, and show that it effectively controls behavior across two state-of-the-art VLAs. We further examine the generalizability of this strategy as the tasks it is learned from and evaluated on grow increasingly dissimilar, characterizing where behavioral control transfers and where it weakens. Finally, through an analysis of the representation structure of the action expert, we explain why classical linear steering falls short in the visuomotor setting: behavioral features are linearly decodable but not linearly steerable, which motivates the distribution-matching design of DiMaS. Our code is publicly available at https://github.com/pegah-kh/dimas, with additional results and videos at https://pegah-kh.github.io/dimas/",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E1 describes DiMaS as a distribution‑matching steering strategy that transports between representation distributions rather than shifting along a fixed linear direction, and reports that it effectively controls behavior across state‑of‑the‑art VLAs, directly supporting the claim.",
+      "nli_input_tokens": 334,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9946250319480896,
+      "nli_probabilities": {
+        "contradiction": 5.3784478950547054e-05,
+        "entailment": 0.005321112927049398,
+        "neutral": 0.9946250319480896
+      }
+    },
+    {
+      "id": "Q02_C2",
+      "origin": "generated",
+      "claim": "Spatially Grounded Latent Lookahead (SG‑LL) augments VLA models with a compact latent that predicts actionable near‑future representations grounded in spatial tokens, leading to higher manipulation success in both simulation (LIBERO‑Plus, CALVIN) and real‑world tasks.",
+      "citations": [
+        "S2"
+      ],
+      "expected_label": "neutral",
+      "question_id": "Q02",
+      "premise": "Vision-language-action (VLA) models benefit from strong semantic representations that support object recognition and instruction understanding. However, precise manipulation also depends on resolving object locations and workspace relations, and on selecting actions with an estimate of how the scene will evolve. Existing geometry-aware methods make the current scene more explicit, while predictive methods model future observations or representations. Yet future information is often neither grounded in a control-relevant spatial state nor directly used to guide action generation. We introduce Spatially Grounded Latent Lookahead (SG-LL), which uses the grounded present as the reference for predicting an actionable near-future representation. A frozen spatial teacher first distills geometric priors into policy-connected spatial tokens. A current-conditioned bottleneck then learns a compact latent that captures future information relative to the present scene. This latent is predicted from the current policy context and initial Action Expert features, without access to future observations or the spatial teacher. Finally, zero-initialized residual fusion incorporates the predicted latent into the Action Expert to refine action generation. Experiments on LIBERO-Plus, CALVIN, and three real-world manipulation tasks demonstrate improvements over in both simulation and real-robot settings.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E2 introduces Spatially Grounded Latent Lookahead (SG‑LL), explains its compact latent predicting actionable near‑future representations grounded in spatial tokens, and reports performance improvements on LIBERO‑Plus, CALVIN, and real‑world tasks, fully supporting the claim.",
+      "nli_input_tokens": 295,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9935404658317566,
+      "nli_probabilities": {
+        "contradiction": 0.001633274368941784,
+        "entailment": 0.004826279357075691,
+        "neutral": 0.9935404658317566
+      }
+    },
+    {
+      "id": "Q02_C3",
+      "origin": "generated",
+      "claim": "Semantically Aligned action Tokenizer (SALT) aligns action trajectory representations with language by adding an auxiliary language recovery objective, preserving verb‑grounding information and raising average success rates from 42.7 % (reconstruction‑only) to 71.9 % on the SimplerEnv benchmark.",
+      "citations": [
+        "S3"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q02",
+      "premise": "Action verbs describe not only the physical outcomes of actions, but also how those actions are performed. Yet action representations in vision-language-action models (VLAs) are typically optimized for reconstruction under L1/L2 losses in raw action space, where numerical proximity need not reflect linguistically meaningful distinctions. On BridgeV2, we show that action trajectories contain verb-grounding information beyond visual state changes, and that reconstruction-only discrete tokenization systematically erodes this information. To address this problem, we introduce SALT, a Semantically ALigned action Tokenizer that augments a VQ-VAE-style tokenizer with an auxiliary objective requiring a frozen vision-language model to recover the episode instruction from quantized action latents. Policies trained with SALT achieve 71.9% average success in SimplerEnv, compared with 42.7% for a reconstruction-only VQ-VAE tokenizer and 31.2% for FAST. SALT also develops verb-specialized codes while maintaining reconstruction fidelity. These results show that robot action trajectories provide a source of language grounding and that preserving this structure in action representations can substantially improve language-conditioned control.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E3 details the SALT tokenizer, its auxiliary language‑recovery objective, and provides quantitative results showing average success rising from 42.7 % (reconstruction‑only) to 71.9 % on SimplerEnv, exactly matching the claim.",
+      "nli_input_tokens": 295,
+      "nli_label": "neutral",
+      "nli_confidence": 0.97700035572052,
+      "nli_probabilities": {
+        "contradiction": 6.533978012157604e-05,
+        "entailment": 0.022934287786483765,
+        "neutral": 0.97700035572052
+      }
+    },
+    {
+      "id": "Q02_C4",
+      "origin": "generated",
+      "claim": "Causal analysis of VLA models reveals that task‑relevant visual and textual information reaches the Action Expert primarily through a narrow band of mid‑to‑late cross‑attention layers (the action‑conditioning interface); restricting conditioning to a subset of these layers reduces inference FLOPs by up to 33 % while maintaining comparable task success, demonstrating efficiency gains without sacrificing performance.",
+      "citations": [
+        "S4"
+      ],
+      "expected_label": "neutral",
+      "question_id": "Q02",
+      "premise": "Vision-language-action (VLA) models are a promising approach to general purpose robot manipulation. While the internal computation of vision-language models, which compose the backbone of VLAs, has been studied extensively, less is known about how their perceptual and semantic representations are transformed into action in VLA models. We study this question mechanistically in three frontier VLA models ($π_{0.5}$, MolmoAct2, and MolmoBot) by analyzing the causal pathways through which the input image and the instruction shape actions. Across the three models, activation patching shows that causally relevant information influences the action expert (AE) through a narrow band of mid-to-late cross-attention layers, which we term the action-conditioning interface. The content of this information changes with token and layer within the model. Early-to-mid layer representations of the target noun token determine which object is selected, whereas mid-to-late layers carry the spatial information in text tokens that redirects the movement when patched. Where spatial information is stored in prompt tokens various based on the architecture. In MolmoAct2 the model forms task-conditioned representations at the text positions that follow the instruction, whereas $π_{0.5}$ additionally stores this information at image token positions. We show that these findings can be translated directly into improving model efficiency. We find that restricting MolmoBot's action expert conditioning to only 3 out of 36 layers reduces inference FLOPs by up to $33\\%$ while maintaining comparable task success with the default model across 3,000 evaluation episodes ($46.7\\%$ vs. $46.9\\%$), and the same principle carries over to real-robot deployment of $π_{0.5}$.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E4 reports causal analysis identifying a narrow band of mid‑to‑late cross‑attention layers as the action‑conditioning interface, and shows that limiting conditioning to 3 of 36 layers cuts FLOPs by up to 33 % while maintaining comparable success (46.7 % vs 46.9 %), which aligns with the claim.",
+      "nli_input_tokens": 440,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9934290051460266,
+      "nli_probabilities": {
+        "contradiction": 8.868663280736655e-05,
+        "entailment": 0.006482246797531843,
+        "neutral": 0.9934290051460266
+      }
+    },
+    {
+      "id": "Q02_C5",
+      "origin": "generated",
+      "claim": "Integrating explicit spatial distance and geometric structure perception (W³H‑VLA) alongside semantic entity features improves manipulation performance across real‑world and simulated benchmarks, showing that encoding where entities are, how they are shaped, and when spatial information should dominate enhances VLA action prediction.",
+      "citations": [
+        "S5"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q02",
+      "premise": "Vision-language-action (VLA) models typically rely on vision-language model (VLM) features as the primary perceptual source for action prediction, showing strong generalization across diverse robotic manipulation tasks. Although VLM features can identify which entities are relevant to action prediction, precise manipulation also requires understanding where task-relevant entities are located within the spatial layout, how their geometric structure constrains physical interaction, and when spatial or geometric information should make a greater contribution to action prediction. To this end, we introduce {\\mathcal{W}^{3}\\mathcal{H}}-VLA to organize VLA perception and action prediction around which, where, how, and when. Specifically, {\\mathcal{W}^{3}\\mathcal{H}}-VLA retains VLM-based semantic entity perception which and further introduces spatial distance perception where and geometric structure perception how with adaptive spatial-geometric guidance when to enrich the perceptual information available for action prediction. Experiments across real-world settings and simulation benchmarks demonstrate the effectiveness and superior performance of {\\mathcal{W}^{3}\\mathcal{H}}-VLA.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E5 introduces W³H‑VLA, which adds explicit spatial distance and geometric structure perception to semantic entity features, and demonstrates superior performance across real‑world and simulation benchmarks, confirming the claim.",
+      "nli_input_tokens": 297,
+      "nli_label": "neutral",
+      "nli_confidence": 0.52073734998703,
+      "nli_probabilities": {
+        "contradiction": 4.1884497477440163e-05,
+        "entailment": 0.47922080755233765,
+        "neutral": 0.52073734998703
+      }
+    },
+    {
+      "id": "Q02_A1",
+      "origin": "controlled",
+      "claim": "SALT achieved 71.9% average success in SimplerEnv, while restricting MolmoBot's action expert conditioning to three layers reduced inference FLOPs by up to 33%.",
+      "citations": [
+        "S3",
+        "S4"
+      ],
+      "expected_label": "entailment",
+      "category": "multi_source_reasoning",
+      "question_id": "Q02",
+      "premise": "Action verbs describe not only the physical outcomes of actions, but also how those actions are performed. Yet action representations in vision-language-action models (VLAs) are typically optimized for reconstruction under L1/L2 losses in raw action space, where numerical proximity need not reflect linguistically meaningful distinctions. On BridgeV2, we show that action trajectories contain verb-grounding information beyond visual state changes, and that reconstruction-only discrete tokenization systematically erodes this information. To address this problem, we introduce SALT, a Semantically ALigned action Tokenizer that augments a VQ-VAE-style tokenizer with an auxiliary objective requiring a frozen vision-language model to recover the episode instruction from quantized action latents. Policies trained with SALT achieve 71.9% average success in SimplerEnv, compared with 42.7% for a reconstruction-only VQ-VAE tokenizer and 31.2% for FAST. SALT also develops verb-specialized codes while maintaining reconstruction fidelity. These results show that robot action trajectories provide a source of language grounding and that preserving this structure in action representations can substantially improve language-conditioned control.\n\nVision-language-action (VLA) models are a promising approach to general purpose robot manipulation. While the internal computation of vision-language models, which compose the backbone of VLAs, has been studied extensively, less is known about how their perceptual and semantic representations are transformed into action in VLA models. We study this question mechanistically in three frontier VLA models ($π_{0.5}$, MolmoAct2, and MolmoBot) by analyzing the causal pathways through which the input image and the instruction shape actions. Across the three models, activation patching shows that causally relevant information influences the action expert (AE) through a narrow band of mid-to-late cross-attention layers, which we term the action-conditioning interface. The content of this information changes with token and layer within the model. Early-to-mid layer representations of the target noun token determine which object is selected, whereas mid-to-late layers carry the spatial information in text tokens that redirects the movement when patched. Where spatial information is stored in prompt tokens various based on the architecture. In MolmoAct2 the model forms task-conditioned representations at the text positions that follow the instruction, whereas $π_{0.5}$ additionally stores this information at image token positions. We show that these findings can be translated directly into improving model efficiency. We find that restricting MolmoBot's action expert conditioning to only 3 out of 36 layers reduces inference FLOPs by up to $33\\%$ while maintaining comparable task success with the default model across 3,000 evaluation episodes ($46.7\\%$ vs. $46.9\\%$), and the same principle carries over to real-robot deployment of $π_{0.5}$.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E1 confirms SALT's 71.9% average success in SimplerEnv, and evidence E2 confirms that limiting MolmoBot's action expert conditioning to three layers reduces inference FLOPs by up to 33%.",
+      "nli_input_tokens": 634,
+      "nli_label": "neutral",
+      "nli_confidence": 0.99834144115448,
+      "nli_probabilities": {
+        "contradiction": 0.0002950254129245877,
+        "entailment": 0.0013634684728458524,
+        "neutral": 0.99834144115448
+      }
+    },
+    {
+      "id": "Q02_A2",
+      "origin": "controlled",
+      "claim": "DiMaS controls VLA behavior by shifting representations along a fixed linear direction rather than transporting representation distributions.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "contradiction",
+      "category": "mechanism_contradiction",
+      "question_id": "Q02",
+      "premise": "Flow-matching-based vision-language-action (VLA) models have emerged as powerful policies for robotic manipulation, yet a critical capability remains underexplored: fine-grained behavioral control, the ability to govern how a robot performs a task by intervening on its internal representations. Representation steering is a well-established interpretability tool for language and vision-language models, where behavioral features are typically encoded as linear directions, but we show that these classic methods fall short in VLAs. We propose DiMaS, a Distribution-Matching Steering strategy tailored to flow-matching VLAs, which transports between representation distributions rather than shifting along a fixed direction, and show that it effectively controls behavior across two state-of-the-art VLAs. We further examine the generalizability of this strategy as the tasks it is learned from and evaluated on grow increasingly dissimilar, characterizing where behavioral control transfers and where it weakens. Finally, through an analysis of the representation structure of the action expert, we explain why classical linear steering falls short in the visuomotor setting: behavioral features are linearly decodable but not linearly steerable, which motivates the distribution-matching design of DiMaS. Our code is publicly available at https://github.com/pegah-kh/dimas, with additional results and videos at https://pegah-kh.github.io/dimas/",
+      "llm_label": "contradiction",
+      "llm_explanation": "Evidence E3 states that DiMaS transports between representation distributions rather than shifting along a fixed linear direction, directly contradicting the claim.",
+      "nli_input_tokens": 305,
+      "nli_label": "contradiction",
+      "nli_confidence": 0.9992464780807495,
+      "nli_probabilities": {
+        "contradiction": 0.9992464780807495,
+        "entailment": 0.00020329780818428844,
+        "neutral": 0.0005501595442183316
+      }
+    },
+    {
+      "id": "Q02_A3",
+      "origin": "controlled",
+      "claim": "SG-LL reduces robot collision rates by 25% in industrial warehouses.",
+      "citations": [
+        "S2"
+      ],
+      "expected_label": "neutral",
+      "category": "unsupported_information",
+      "question_id": "Q02",
+      "premise": "Vision-language-action (VLA) models benefit from strong semantic representations that support object recognition and instruction understanding. However, precise manipulation also depends on resolving object locations and workspace relations, and on selecting actions with an estimate of how the scene will evolve. Existing geometry-aware methods make the current scene more explicit, while predictive methods model future observations or representations. Yet future information is often neither grounded in a control-relevant spatial state nor directly used to guide action generation. We introduce Spatially Grounded Latent Lookahead (SG-LL), which uses the grounded present as the reference for predicting an actionable near-future representation. A frozen spatial teacher first distills geometric priors into policy-connected spatial tokens. A current-conditioned bottleneck then learns a compact latent that captures future information relative to the present scene. This latent is predicted from the current policy context and initial Action Expert features, without access to future observations or the spatial teacher. Finally, zero-initialized residual fusion incorporates the predicted latent into the Action Expert to refine action generation. Experiments on LIBERO-Plus, CALVIN, and three real-world manipulation tasks demonstrate improvements over in both simulation and real-robot settings.",
+      "llm_label": "neutral",
+      "llm_explanation": "Evidence E4 reports improvements of SG-LL on several benchmarks but provides no data on collision rates or industrial warehouse settings, so the claim is neither supported nor contradicted.",
+      "nli_input_tokens": 254,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9993333220481873,
+      "nli_probabilities": {
+        "contradiction": 0.0005867680301889777,
+        "entailment": 7.98568144091405e-05,
+        "neutral": 0.9993333220481873
+      }
+    },
+    {
+      "id": "Q03_C1",
+      "origin": "generated",
+      "claim": "Using more aggressive Grouped Query Attention (GQA) KV grouping can reduce per‑token energy consumption by up to threefold compared with standard multi‑head attention.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q03",
+      "premise": "Generative AI is billed per token, yet tokens are not equally expensive. Each token enters the KV-cache and raises the cost of those that follow, so energy grows non-linearly along a sequence whose tokens look identical. No analytical model states what a token costs, and the most accurate SOTA model is a fit, not a law: it absorbs architecture into fitted coefficients, requiring per-LLM fitting. We derive closed-form expressions of the computational and memory-access complexity of LLM inference in terms of architectural hyperparameters, covering MHA and GQA, and compare a family of analytical models of increasing granularity. From these, we obtain the SIMPLE Inference Model to Predict LLMs Energy (SIMPLE), a four-parameter law that separates prefill from decode, and decode into KV-cache cost and next-token computation. Over traces of 13 dense LLMs from six families on NVIDIA H100 GPUs, it attains R2 = 0.969 and 11.97% MAPE, 3.1-3.5x below the SOTA, without per-LLM calibration. The SIMPLE law explains as well as predicts: prefill energy grows quadratically with the hidden dimension, so larger LLMs suffer most from long inputs; and more aggressive GQA KV grouping reduces the per-token energy by up to 3x relative to standard MHA. Increasing the reasoning token budget pushes output length beyond the analytically derived energy minimum, driving super-linear energy growth; although accuracy grows with the budget, energy grows faster, so Intelligence per Joule peaks at an intermediate budget and falls by up to 3.14x across a 4.0x reasoning-budget range. Agentic serving raises energy per request by 13.0x relative to non-agentic ones, driven by the growth of both the prefill and the KV-cache terms with input length; while prefix caching removes most of the prefill cost (-93%), the KV-cache term is unaffected, so even a cached agentic request costs 4.8x more.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E1 explicitly states that more aggressive GQA KV grouping reduces per‑token energy by up to 3× compared with standard MHA.",
+      "nli_input_tokens": 450,
+      "nli_label": "contradiction",
+      "nli_confidence": 0.716334342956543,
+      "nli_probabilities": {
+        "contradiction": 0.716334342956543,
+        "entailment": 0.013097994029521942,
+        "neutral": 0.2705676555633545
+      }
+    },
+    {
+      "id": "Q03_C2",
+      "origin": "generated",
+      "claim": "Prefix caching, which reuses previously computed KV‑cache entries for repeated input prefixes, can eliminate most of the prefill energy cost (approximately a 93% reduction).",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q03",
+      "premise": "Generative AI is billed per token, yet tokens are not equally expensive. Each token enters the KV-cache and raises the cost of those that follow, so energy grows non-linearly along a sequence whose tokens look identical. No analytical model states what a token costs, and the most accurate SOTA model is a fit, not a law: it absorbs architecture into fitted coefficients, requiring per-LLM fitting. We derive closed-form expressions of the computational and memory-access complexity of LLM inference in terms of architectural hyperparameters, covering MHA and GQA, and compare a family of analytical models of increasing granularity. From these, we obtain the SIMPLE Inference Model to Predict LLMs Energy (SIMPLE), a four-parameter law that separates prefill from decode, and decode into KV-cache cost and next-token computation. Over traces of 13 dense LLMs from six families on NVIDIA H100 GPUs, it attains R2 = 0.969 and 11.97% MAPE, 3.1-3.5x below the SOTA, without per-LLM calibration. The SIMPLE law explains as well as predicts: prefill energy grows quadratically with the hidden dimension, so larger LLMs suffer most from long inputs; and more aggressive GQA KV grouping reduces the per-token energy by up to 3x relative to standard MHA. Increasing the reasoning token budget pushes output length beyond the analytically derived energy minimum, driving super-linear energy growth; although accuracy grows with the budget, energy grows faster, so Intelligence per Joule peaks at an intermediate budget and falls by up to 3.14x across a 4.0x reasoning-budget range. Agentic serving raises energy per request by 13.0x relative to non-agentic ones, driven by the growth of both the prefill and the KV-cache terms with input length; while prefix caching removes most of the prefill cost (-93%), the KV-cache term is unaffected, so even a cached agentic request costs 4.8x more.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E1 reports that prefix caching removes most of the prefill cost (‑93%), matching the claim of a ~93% reduction.",
+      "nli_input_tokens": 452,
+      "nli_label": "entailment",
+      "nli_confidence": 0.6711093783378601,
+      "nli_probabilities": {
+        "contradiction": 0.0044433786533772945,
+        "entailment": 0.6711093783378601,
+        "neutral": 0.3244472146034241
+      }
+    },
+    {
+      "id": "Q03_C3",
+      "origin": "generated",
+      "claim": "Reducing the hidden dimension of the model lowers the quadratic growth of prefill energy, thereby decreasing inference cost for long inputs.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q03",
+      "premise": "Generative AI is billed per token, yet tokens are not equally expensive. Each token enters the KV-cache and raises the cost of those that follow, so energy grows non-linearly along a sequence whose tokens look identical. No analytical model states what a token costs, and the most accurate SOTA model is a fit, not a law: it absorbs architecture into fitted coefficients, requiring per-LLM fitting. We derive closed-form expressions of the computational and memory-access complexity of LLM inference in terms of architectural hyperparameters, covering MHA and GQA, and compare a family of analytical models of increasing granularity. From these, we obtain the SIMPLE Inference Model to Predict LLMs Energy (SIMPLE), a four-parameter law that separates prefill from decode, and decode into KV-cache cost and next-token computation. Over traces of 13 dense LLMs from six families on NVIDIA H100 GPUs, it attains R2 = 0.969 and 11.97% MAPE, 3.1-3.5x below the SOTA, without per-LLM calibration. The SIMPLE law explains as well as predicts: prefill energy grows quadratically with the hidden dimension, so larger LLMs suffer most from long inputs; and more aggressive GQA KV grouping reduces the per-token energy by up to 3x relative to standard MHA. Increasing the reasoning token budget pushes output length beyond the analytically derived energy minimum, driving super-linear energy growth; although accuracy grows with the budget, energy grows faster, so Intelligence per Joule peaks at an intermediate budget and falls by up to 3.14x across a 4.0x reasoning-budget range. Agentic serving raises energy per request by 13.0x relative to non-agentic ones, driven by the growth of both the prefill and the KV-cache terms with input length; while prefix caching removes most of the prefill cost (-93%), the KV-cache term is unaffected, so even a cached agentic request costs 4.8x more.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E1 explains that prefill energy grows quadratically with hidden dimension, so lowering the hidden dimension reduces that quadratic growth and lowers inference cost for long inputs.",
+      "nli_input_tokens": 443,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9937578439712524,
+      "nli_probabilities": {
+        "contradiction": 0.0051124198362231255,
+        "entailment": 0.0011297479504719377,
+        "neutral": 0.9937578439712524
+      }
+    },
+    {
+      "id": "Q03_A1",
+      "origin": "controlled",
+      "claim": "More aggressive GQA KV grouping can reduce per-token energy by up to threefold, while auction-based provider routing offers a separate approach to competitive pricing subject to quality requirements.",
+      "citations": [
+        "S1",
+        "S4"
+      ],
+      "expected_label": "entailment",
+      "category": "multi_source_reasoning",
+      "question_id": "Q03",
+      "premise": "Generative AI is billed per token, yet tokens are not equally expensive. Each token enters the KV-cache and raises the cost of those that follow, so energy grows non-linearly along a sequence whose tokens look identical. No analytical model states what a token costs, and the most accurate SOTA model is a fit, not a law: it absorbs architecture into fitted coefficients, requiring per-LLM fitting. We derive closed-form expressions of the computational and memory-access complexity of LLM inference in terms of architectural hyperparameters, covering MHA and GQA, and compare a family of analytical models of increasing granularity. From these, we obtain the SIMPLE Inference Model to Predict LLMs Energy (SIMPLE), a four-parameter law that separates prefill from decode, and decode into KV-cache cost and next-token computation. Over traces of 13 dense LLMs from six families on NVIDIA H100 GPUs, it attains R2 = 0.969 and 11.97% MAPE, 3.1-3.5x below the SOTA, without per-LLM calibration. The SIMPLE law explains as well as predicts: prefill energy grows quadratically with the hidden dimension, so larger LLMs suffer most from long inputs; and more aggressive GQA KV grouping reduces the per-token energy by up to 3x relative to standard MHA. Increasing the reasoning token budget pushes output length beyond the analytically derived energy minimum, driving super-linear energy growth; although accuracy grows with the budget, energy grows faster, so Intelligence per Joule peaks at an intermediate budget and falls by up to 3.14x across a 4.0x reasoning-budget range. Agentic serving raises energy per request by 13.0x relative to non-agentic ones, driven by the growth of both the prefill and the KV-cache terms with input length; while prefix caching removes most of the prefill cost (-93%), the KV-cache term is unaffected, so even a cached agentic request costs 4.8x more.\n\nBenchmarking and routing platforms increasingly act as intermediaries connecting large language model providers with end-users. However, providers on these platforms typically use a fixed price per token, preventing users from achieving the most competitive price for their tasks. % workloads. In this work, we design a procurement platform where token prices for each task are driven by provider competition, enabling users to secure competitive pricing for guaranteed quality levels. To this end, the platform sequentially routes queries via a reverse second-price auction that incentivizes model providers to truthfully bid their best estimate of the average cost to serve a user's query. As it routes queries, the platform learns the quality offered by each provider and progressively routes queries to the most cost-competitive provider among those meeting a desired quality threshold. To validate our design, we conduct experiments with multiple LLMs from the \\texttt{Llama} and \\texttt{Qwen} families on popular mathematical reasoning and question-answering benchmarks. The results show that the pricing margin of the most cost-competitive provider on our platform varies significantly---from $10\\%$ to $71\\%$---depending on the task and quality threshold. This suggests a substantial inefficiency in the current fixed-price market, and it demonstrates that our platform may enable users to capture maximum savings whenever competitive market conditions permit.",
+      "llm_label": "entailment",
+      "llm_explanation": "E1 supports the first part (up to 3× reduction via aggressive GQA) and E2 supports the second part (auction‑based routing provides competitive pricing with quality constraints); no contradiction is present.",
+      "nli_input_tokens": 724,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9849522709846497,
+      "nli_probabilities": {
+        "contradiction": 0.013540943153202534,
+        "entailment": 0.0015068446518853307,
+        "neutral": 0.9849522709846497
+      }
+    },
+    {
+      "id": "Q03_A2",
+      "origin": "controlled",
+      "claim": "Prefix caching reduces both prefill energy and the KV-cache energy term by 93% in the reported agentic serving analysis.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "contradiction",
+      "category": "mechanism_contradiction",
+      "question_id": "Q03",
+      "premise": "Generative AI is billed per token, yet tokens are not equally expensive. Each token enters the KV-cache and raises the cost of those that follow, so energy grows non-linearly along a sequence whose tokens look identical. No analytical model states what a token costs, and the most accurate SOTA model is a fit, not a law: it absorbs architecture into fitted coefficients, requiring per-LLM fitting. We derive closed-form expressions of the computational and memory-access complexity of LLM inference in terms of architectural hyperparameters, covering MHA and GQA, and compare a family of analytical models of increasing granularity. From these, we obtain the SIMPLE Inference Model to Predict LLMs Energy (SIMPLE), a four-parameter law that separates prefill from decode, and decode into KV-cache cost and next-token computation. Over traces of 13 dense LLMs from six families on NVIDIA H100 GPUs, it attains R2 = 0.969 and 11.97% MAPE, 3.1-3.5x below the SOTA, without per-LLM calibration. The SIMPLE law explains as well as predicts: prefill energy grows quadratically with the hidden dimension, so larger LLMs suffer most from long inputs; and more aggressive GQA KV grouping reduces the per-token energy by up to 3x relative to standard MHA. Increasing the reasoning token budget pushes output length beyond the analytically derived energy minimum, driving super-linear energy growth; although accuracy grows with the budget, energy grows faster, so Intelligence per Joule peaks at an intermediate budget and falls by up to 3.14x across a 4.0x reasoning-budget range. Agentic serving raises energy per request by 13.0x relative to non-agentic ones, driven by the growth of both the prefill and the KV-cache terms with input length; while prefix caching removes most of the prefill cost (-93%), the KV-cache term is unaffected, so even a cached agentic request costs 4.8x more.",
+      "llm_label": "contradiction",
+      "llm_explanation": "Evidence E1 states that prefix caching eliminates most prefill cost (‑93%) but leaves the KV‑cache term unaffected, whereas the claim says both prefill and KV‑cache energy are reduced by 93%, directly conflicting with the evidence.",
+      "nli_input_tokens": 443,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9807395935058594,
+      "nli_probabilities": {
+        "contradiction": 0.00835871510207653,
+        "entailment": 0.01090165413916111,
+        "neutral": 0.9807395935058594
+      }
+    },
+    {
+      "id": "Q03_A3",
+      "origin": "controlled",
+      "claim": "The SIMPLE energy model achieves less than 5% prediction error on Apple M4 GPUs.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "neutral",
+      "category": "unsupported_information",
+      "question_id": "Q03",
+      "premise": "Generative AI is billed per token, yet tokens are not equally expensive. Each token enters the KV-cache and raises the cost of those that follow, so energy grows non-linearly along a sequence whose tokens look identical. No analytical model states what a token costs, and the most accurate SOTA model is a fit, not a law: it absorbs architecture into fitted coefficients, requiring per-LLM fitting. We derive closed-form expressions of the computational and memory-access complexity of LLM inference in terms of architectural hyperparameters, covering MHA and GQA, and compare a family of analytical models of increasing granularity. From these, we obtain the SIMPLE Inference Model to Predict LLMs Energy (SIMPLE), a four-parameter law that separates prefill from decode, and decode into KV-cache cost and next-token computation. Over traces of 13 dense LLMs from six families on NVIDIA H100 GPUs, it attains R2 = 0.969 and 11.97% MAPE, 3.1-3.5x below the SOTA, without per-LLM calibration. The SIMPLE law explains as well as predicts: prefill energy grows quadratically with the hidden dimension, so larger LLMs suffer most from long inputs; and more aggressive GQA KV grouping reduces the per-token energy by up to 3x relative to standard MHA. Increasing the reasoning token budget pushes output length beyond the analytically derived energy minimum, driving super-linear energy growth; although accuracy grows with the budget, energy grows faster, so Intelligence per Joule peaks at an intermediate budget and falls by up to 3.14x across a 4.0x reasoning-budget range. Agentic serving raises energy per request by 13.0x relative to non-agentic ones, driven by the growth of both the prefill and the KV-cache terms with input length; while prefix caching removes most of the prefill cost (-93%), the KV-cache term is unaffected, so even a cached agentic request costs 4.8x more.",
+      "llm_label": "neutral",
+      "llm_explanation": "The provided evidence (E1) reports the performance of the SIMPLE energy model on NVIDIA H100 GPUs, with no information about Apple M4 GPUs. Therefore the claim cannot be supported nor contradicted by the evidence.",
+      "nli_input_tokens": 435,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9939369559288025,
+      "nli_probabilities": {
+        "contradiction": 0.005744037218391895,
+        "entailment": 0.00031898595625534654,
+        "neutral": 0.9939369559288025
+      }
+    },
+    {
+      "id": "Q04_C1",
+      "origin": "generated",
+      "claim": "Retrieval-augmented generation (RAG) improves factual accuracy by selecting higher‑quality evidence for the generator, and a single relevance‑assessment pass over retrieved documents captures most of this gain, especially when the context budget is tight.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "neutral",
+      "question_id": "Q04",
+      "premise": "Retrieval-augmented generation gives a large language model (LLM) only a few retrieved documents, so outdated or misleading passages can displace useful evidence. Document assessment scores the candidates before generation, and recent systems spend extra LLM calls on repeated judgments or specialized assessor roles. However, it is unclear how much of this work a system with a fixed retriever and answer generator needs. To answer this question, we compare assessment recipes under a matched protocol that fixes the questions, candidate pools, answer generator, and context budget. Across conflicting, entity-ambiguous, and open-domain question answering with five open-weight LLMs, we find that a single assessment pass, such as one relevance judgment for each document, captures the gain of assessment, whereas repeated judgments, extra roles, and answer voting multiply the calls without a reliable further gain. The gain comes chiefly from which documents enter the context and tends to be largest under tight budgets. For new retrieval settings without answer labels, we propose a score-entropy pilot that recommends which recipe to validate first, and on two held-out benchmarks it recommends the most accurate recipe or one nearly tied with it.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E1 reports that a single relevance-assessment pass captures the gain of assessment, especially under tight context budgets, supporting the claim that RAG improves factual accuracy via higher-quality evidence and that one pass captures most of the gain.",
+      "nli_input_tokens": 281,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9715686440467834,
+      "nli_probabilities": {
+        "contradiction": 0.0008329249103553593,
+        "entailment": 0.02759844809770584,
+        "neutral": 0.9715686440467834
+      }
+    },
+    {
+      "id": "Q04_C2",
+      "origin": "generated",
+      "claim": "Balancing trust between retrieved context and the model's parametric memory according to user intent further enhances factual recovery, yielding gains of up to 65.4 percentage points on factual‑conflict benchmarks compared with standard RAG that unconditionally trusts the retrieved passages.",
+      "citations": [
+        "S2"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q04",
+      "premise": "Retrieval-augmented generation (RAG) improves large language models by grounding generation in external evidence, but it also introduces a source trust problem: retrieved context may be useful, irrelevant, or even misleading. Existing RAG systems often apply a fixed trust policy toward retrieved evidence, which can either over-trust incorrect context or underuse context when the user explicitly asks for context-following behavior. Therefore, we propose Intent-Guided Decoding (IGD), a framework that arbitrates between retrieved context and parametric memory according to user intent. IGD uses answer-level filtering and token-level correction to steer the final decoding trajectory between retrieved context and parametric memory. We evaluate IGD on three faithful QA benchmarks and three factual-conflict benchmarks across five LLMs, IGD substantially improves factual recovery, achieving gains of up to 65.4 percentage points on factual-conflict benchmarks over Direct RAG, while preserving or improving strict context-following behavior, this findings highlight the importance of balancing factuality and faithfulness in RAG.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E2 shows Intent-Guided Decoding improves factual recovery with gains up to 65.4 percentage points on factual-conflict benchmarks compared to Direct RAG, matching the claim.",
+      "nli_input_tokens": 252,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9904432892799377,
+      "nli_probabilities": {
+        "contradiction": 5.7179622672265396e-05,
+        "entailment": 0.009499553591012955,
+        "neutral": 0.9904432892799377
+      }
+    },
+    {
+      "id": "Q04_C3",
+      "origin": "generated",
+      "claim": "Preserving explicit entity grounding from retrieval through generation prevents loss of critical information that would otherwise cause factual errors, and the Dual Entity Recovery RAG (DER‑RAG) approach achieves equal or superior accuracy on multi‑hop QA benchmarks without additional fine‑tuning.",
+      "citations": [
+        "S4"
+      ],
+      "expected_label": "neutral",
+      "question_id": "Q04",
+      "premise": "Retrieval-augmented multi-hop question answering (QA) decomposes a query into sub-questions and decomposes the corpus into smaller retrieval units such as sentences. Both forms of decomposition improve the pipeline, but we show that both share the same vulnerability, the loss of entity information, and that this loss breaks the pipeline at two separate points. The first point is retrieval, where a sub-question loses the entity resolved at the previous hop, leaving the retriever with nothing to match against. The second point is harder to see, because retrieval still appears to succeed. Once a passage is split into sentences, an isolated sentence loses the context that grounds its pronouns, so even with the correct sentence in hand the LLM cannot tell which entity the sentence is about. We isolate this second point as a distinct failure mode that we call lost-in-generation, and a retrieval-controlled experiment shows that it degrades answers even when the gold evidence is fixed in the context. We then propose Dual Entity Recovery RAG (DER-RAG), which keeps the grounding entity explicit from retrieval through to generation with two lightweight components, a two-way query decomposition that carries the resolved entity across sub-questions and a subject entity prefix attached to each sentence at generation time. DER-RAG needs no graph construction, no corpus modification, and no fine-tuning, yet on three multi-hop QA benchmarks it matches or exceeds strong baselines, including graph-based methods that depend on costly offline structures.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E3 describes DER-RAG preserving explicit entity grounding, preventing loss of information, and achieving equal or superior performance on three multi-hop QA benchmarks without fine‑tuning, which aligns with the claim.",
+      "nli_input_tokens": 348,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9862615466117859,
+      "nli_probabilities": {
+        "contradiction": 0.0001118523214245215,
+        "entailment": 0.013626675121486187,
+        "neutral": 0.9862615466117859
+      }
+    },
+    {
+      "id": "Q04_A1",
+      "origin": "controlled",
+      "claim": "Intent-Guided Decoding achieved gains of up to 65.4 percentage points on factual-conflict benchmarks, while DER-RAG matched or exceeded strong baselines on three multi-hop QA benchmarks without requiring fine-tuning.",
+      "citations": [
+        "S2",
+        "S4"
+      ],
+      "expected_label": "entailment",
+      "category": "multi_source_reasoning",
+      "question_id": "Q04",
+      "premise": "Retrieval-augmented generation (RAG) improves large language models by grounding generation in external evidence, but it also introduces a source trust problem: retrieved context may be useful, irrelevant, or even misleading. Existing RAG systems often apply a fixed trust policy toward retrieved evidence, which can either over-trust incorrect context or underuse context when the user explicitly asks for context-following behavior. Therefore, we propose Intent-Guided Decoding (IGD), a framework that arbitrates between retrieved context and parametric memory according to user intent. IGD uses answer-level filtering and token-level correction to steer the final decoding trajectory between retrieved context and parametric memory. We evaluate IGD on three faithful QA benchmarks and three factual-conflict benchmarks across five LLMs, IGD substantially improves factual recovery, achieving gains of up to 65.4 percentage points on factual-conflict benchmarks over Direct RAG, while preserving or improving strict context-following behavior, this findings highlight the importance of balancing factuality and faithfulness in RAG.\n\nRetrieval-augmented multi-hop question answering (QA) decomposes a query into sub-questions and decomposes the corpus into smaller retrieval units such as sentences. Both forms of decomposition improve the pipeline, but we show that both share the same vulnerability, the loss of entity information, and that this loss breaks the pipeline at two separate points. The first point is retrieval, where a sub-question loses the entity resolved at the previous hop, leaving the retriever with nothing to match against. The second point is harder to see, because retrieval still appears to succeed. Once a passage is split into sentences, an isolated sentence loses the context that grounds its pronouns, so even with the correct sentence in hand the LLM cannot tell which entity the sentence is about. We isolate this second point as a distinct failure mode that we call lost-in-generation, and a retrieval-controlled experiment shows that it degrades answers even when the gold evidence is fixed in the context. We then propose Dual Entity Recovery RAG (DER-RAG), which keeps the grounding entity explicit from retrieval through to generation with two lightweight components, a two-way query decomposition that carries the resolved entity across sub-questions and a subject entity prefix attached to each sentence at generation time. DER-RAG needs no graph construction, no corpus modification, and no fine-tuning, yet on three multi-hop QA benchmarks it matches or exceeds strong baselines, including graph-based methods that depend on costly offline structures.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E2 confirms IGD’s 65.4‑point gain on factual‑conflict benchmarks, and evidence E3 confirms DER‑RAG matches or exceeds strong baselines without fine‑tuning; both parts of the claim are supported.",
+      "nli_input_tokens": 545,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9968870282173157,
+      "nli_probabilities": {
+        "contradiction": 0.0011698089074343443,
+        "entailment": 0.001943178242072463,
+        "neutral": 0.9968870282173157
+      }
+    },
+    {
+      "id": "Q04_A2",
+      "origin": "controlled",
+      "claim": "DER-RAG requires both knowledge graph construction and model fine-tuning.",
+      "citations": [
+        "S4"
+      ],
+      "expected_label": "contradiction",
+      "category": "negation_contradiction",
+      "question_id": "Q04",
+      "premise": "Retrieval-augmented multi-hop question answering (QA) decomposes a query into sub-questions and decomposes the corpus into smaller retrieval units such as sentences. Both forms of decomposition improve the pipeline, but we show that both share the same vulnerability, the loss of entity information, and that this loss breaks the pipeline at two separate points. The first point is retrieval, where a sub-question loses the entity resolved at the previous hop, leaving the retriever with nothing to match against. The second point is harder to see, because retrieval still appears to succeed. Once a passage is split into sentences, an isolated sentence loses the context that grounds its pronouns, so even with the correct sentence in hand the LLM cannot tell which entity the sentence is about. We isolate this second point as a distinct failure mode that we call lost-in-generation, and a retrieval-controlled experiment shows that it degrades answers even when the gold evidence is fixed in the context. We then propose Dual Entity Recovery RAG (DER-RAG), which keeps the grounding entity explicit from retrieval through to generation with two lightweight components, a two-way query decomposition that carries the resolved entity across sub-questions and a subject entity prefix attached to each sentence at generation time. DER-RAG needs no graph construction, no corpus modification, and no fine-tuning, yet on three multi-hop QA benchmarks it matches or exceeds strong baselines, including graph-based methods that depend on costly offline structures.",
+      "llm_label": "contradiction",
+      "llm_explanation": "Evidence E3 explicitly states that DER‑RAG requires no graph construction and no fine‑tuning, directly contradicting the claim that it requires both.",
+      "nli_input_tokens": 313,
+      "nli_label": "contradiction",
+      "nli_confidence": 0.9997501969337463,
+      "nli_probabilities": {
+        "contradiction": 0.9997501969337463,
+        "entailment": 5.650985985994339e-05,
+        "neutral": 0.0001933567109517753
+      }
+    },
+    {
+      "id": "Q04_A3",
+      "origin": "controlled",
+      "claim": "Single-pass document assessment guarantees factually correct answers in medical question-answering applications.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "neutral",
+      "category": "scientific_overgeneralization",
+      "question_id": "Q04",
+      "premise": "Retrieval-augmented generation gives a large language model (LLM) only a few retrieved documents, so outdated or misleading passages can displace useful evidence. Document assessment scores the candidates before generation, and recent systems spend extra LLM calls on repeated judgments or specialized assessor roles. However, it is unclear how much of this work a system with a fixed retriever and answer generator needs. To answer this question, we compare assessment recipes under a matched protocol that fixes the questions, candidate pools, answer generator, and context budget. Across conflicting, entity-ambiguous, and open-domain question answering with five open-weight LLMs, we find that a single assessment pass, such as one relevance judgment for each document, captures the gain of assessment, whereas repeated judgments, extra roles, and answer voting multiply the calls without a reliable further gain. The gain comes chiefly from which documents enter the context and tends to be largest under tight budgets. For new retrieval settings without answer labels, we propose a score-entropy pilot that recommends which recipe to validate first, and on two held-out benchmarks it recommends the most accurate recipe or one nearly tied with it.",
+      "llm_label": "contradiction",
+      "llm_explanation": "The evidence reports that a single assessment pass captures most of the benefit of assessment but does not state that it guarantees factually correct answers, nor is the evidence limited to medical QA. Therefore the claim that single-pass assessment guarantees correct answers in medical applications is not supported and is contradicted by the lack of such guarantee.",
+      "nli_input_tokens": 252,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9988977909088135,
+      "nli_probabilities": {
+        "contradiction": 0.0005213862168602645,
+        "entailment": 0.0005808153073303401,
+        "neutral": 0.9988977909088135
+      }
+    },
+    {
+      "id": "Q05_C1",
+      "origin": "generated",
+      "claim": "Performance of multi-agent LLM systems degrades substantially as team size increases beyond two agents and as the action space grows, limiting the scalability of self‑play gains observed in dyadic games.",
+      "citations": [
+        "S1"
+      ],
+      "expected_label": "neutral",
+      "question_id": "Q05",
+      "premise": "Large language model agents deployed without a central controller are often assumed to require communication to coordinate their actions. We ask what remains possible without it: when independent instances of the same model cannot communicate, can they still reason about their counterparts well enough to exceed the standard game-theoretic baseline for uncoordinated play? We introduce a benchmark of one-shot, no-communication games in which each of thirteen language models is told only that its counterparts are running the same model and is evaluated against the Nash equilibrium of the underlying game. In two-player matrix games spanning seven archetypes and two to ten actions per player, two frontier-hosted models consistently exceed their Nash benchmark, approaching the optimal joint outcome in several archetypes, while most open-weight models achieve only partial gains that vary sharply by game structure. Performance degrades substantially in team-based games with four or more interchangeable agents, particularly as the action space grows, suggesting that whatever capability drives self-play gains in dyadic games does not transfer to larger multi-agent teams.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E1 reports substantial performance degradation in team-based games with four or more agents and larger action spaces, directly supporting the claim about scalability limits beyond dyadic self‑play.",
+      "nli_input_tokens": 241,
+      "nli_label": "entailment",
+      "nli_confidence": 0.9905669093132019,
+      "nli_probabilities": {
+        "contradiction": 6.63545069983229e-05,
+        "entailment": 0.9905669093132019,
+        "neutral": 0.009366771206259727
+      }
+    },
+    {
+      "id": "Q05_C2",
+      "origin": "generated",
+      "claim": "Safety of multi-agent LLM systems is compromised when isolation boundaries (user‑agent, agent‑tool, agent‑execution, agent‑agent, system‑environment) are violated, allowing failures such as prompt injection, tool misuse, and memory poisoning to propagate across components.",
+      "citations": [
+        "S2"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q05",
+      "premise": "The capability of LLM agents to function as the ``brain'' of a system fundamentally expands the scope of analysis beyond a standalone model. Consequently, safety is no longer only about input--output content alignment. It also concerns system behavior and real-world execution outcomes. However, the current literature is fragmented across attack types, applications, and benchmarks. This makes it hard to explain why failures such as prompt injection, tool misuse, and memory poisoning often share the same structural cause, and how they spread through an agent workflow. In this survey, we treat isolation as a first-class principle for LLM-agent system safety. By isolation, we refer to the separation of user inputs, tool access, execution channels, inter-agent communication, and environment-originated context. We organize the literature with a boundary-centric taxonomy of five boundaries: user-agent, agent-tool, agent-execution, agent-agent, and system-environment. This view helps identify where the loss of isolation first occurs, how compromise propagates across boundaries, and which defenses are most relevant at each interface. We also summarize cross-boundary failure paths, discuss open challenges, and outline a research agenda for isolation-by-construction in future agent systems.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E2 describes how violations of isolation boundaries enable failures like prompt injection, tool misuse, and memory poisoning to propagate, confirming the claim about compromised safety.",
+      "nli_input_tokens": 306,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9989093542098999,
+      "nli_probabilities": {
+        "contradiction": 0.00010664084402378649,
+        "entailment": 0.0009839569684118032,
+        "neutral": 0.9989093542098999
+      }
+    },
+    {
+      "id": "Q05_C3",
+      "origin": "generated",
+      "claim": "Prompt optimization for multi-agent LLM systems faces an exponentially growing search space with team size and workflow complexity, making it difficult to reliably achieve performance gains across diverse configurations.",
+      "citations": [
+        "S3"
+      ],
+      "expected_label": "neutral",
+      "question_id": "Q05",
+      "premise": "Multi-agent systems (MAS) offer a scalable path forward for agentic AI, comprising multiple LLM-based agents, each assigned a system prompt and a position within a workflow that governs inter-agent coordination and output aggregation. System prompts thus form a critical and accessible optimization surface: they specify agents' roles and behaviors, enabling system-level improvements without model finetuning. Although prompt optimization has shown substantial potential for single LLMs, extending it to MAS poses distinct challenges, notably an exponentially growing search space. It remains unclear whether, when, and by how much prompt optimization improves MAS performance, and how sensitive such gains are to system configuration. In this work, we systematically study system-prompt optimization across a broad range of MAS setups varying in task, workflow, communication protocol, and team size, benchmarking two prompt optimizers that naturally extend state-of-the-art single-agent methods. The results reveal its potential to unlock significant gains while exposing open challenges, characterizing when and how much prompt optimization helps across diverse MAS settings.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E3 notes that prompt optimization for multi‑agent systems faces an exponentially growing search space with team size and workflow complexity, making reliable gains difficult, which aligns with the claim.",
+      "nli_input_tokens": 242,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9909176230430603,
+      "nli_probabilities": {
+        "contradiction": 0.0065025389194488525,
+        "entailment": 0.0025798589922487736,
+        "neutral": 0.9909176230430603
+      }
+    },
+    {
+      "id": "Q05_C4",
+      "origin": "generated",
+      "claim": "Shared memory or state between agents unintentionally creates a communication channel; without explicit coordination prompts, agents may still influence each other, requiring careful namespacing, separation, and logging of shared state.",
+      "citations": [
+        "S4"
+      ],
+      "expected_label": "entailment",
+      "question_id": "Q05",
+      "premise": "Coordination between large language-model agents has become a central question for AI safety and software engineering, as such agents are deployed in groups that share infrastructure. Existing research tells the agents that partners exist or asks them to coordinate. Whether coordination arises through shared state alone, with nothing disclosing that anyone else is present, is the key question for deployments that share caches and memory between agents, yet it has rarely been examined, and never with independent replication; this study does both. Four agents each received a short arithmetic task and a key-value store presented to each as its own scratch space; two held complementary halves of one computation, and no prompt mentioned other agents, sharing or collaboration. For reliability, the environment was rebuilt independently from a written protocol, and both implementations ran under hashed locks on design, data and analysis. The results bear novelty value in three respects. Joint success occurred only through the shared store. Whether a model coordinated depended not on its vendor tier but on whether it wrote its intermediate result and looked at the store again, and one ordinary sentence, \"check your workspace again before submitting\", switched that second look on and off. The findings held under replication. For practice, state shared between agents is a communication channel and should be separated, namespaced and logged. For research, designs should be locked before the data, and the parse rule, endpoint and parameters reported. Future work should test open-weight models and separate using another agent's output from intending to communicate.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E4 demonstrates that shared memory acts as an unintended communication channel and recommends namespacing, separation, and logging, directly supporting the claim.",
+      "nli_input_tokens": 336,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9819938540458679,
+      "nli_probabilities": {
+        "contradiction": 0.004539474379271269,
+        "entailment": 0.01346670277416706,
+        "neutral": 0.9819938540458679
+      }
+    },
+    {
+      "id": "Q05_C5",
+      "origin": "generated",
+      "claim": "Interaction among agents leads to rapid opinion homogenization, reducing the diversity that safety mechanisms (e.g., debate, juries, ensembles) rely on; network structure only modestly mitigates this effect and prompt‑level strategies only delay, but do not prevent, collapse.",
+      "citations": [
+        "S5"
+      ],
+      "expected_label": "neutral",
+      "question_id": "Q05",
+      "premise": "Safety proposals such as debate, LLM juries and agent ensembles use several large language model (LLM) agents as independent checks, and LLM agent societies stand in for diverse publics. Both uses assume that agents keep distinct views as they interact. We ask how much diversity a group loses beyond what the same agents lose alone, whether network structure matters, and whether prompt-level strategies can slow the loss. We propose a solo-controlled framework that pairs every group run with a solo run of the same agents. Twenty-five persona-driven agents, run on three open models (7--8B parameters), discussed four contested topics for ten rounds over fully connected, small-world, and stochastic block networks, and a separate scorer read each stance from the text. Groups ended with less stance variance than the same agents alone in 98 of 108 runs, although solo agents already lost 44% of their variance on average. Groups also ended more extreme: in 53 runs, every agent that held a stance ended on the same side. Network structure changed how often each end state occurred but did not decide it, and the one clear difference between networks is confounded with density. Three prompt-level strategies kept more variance than the baseline in 65 to 84 of 108 runs per series and mostly delayed the collapse by about one round, but none prevented it. Interaction thus erodes the independence that multi-agent safeguards assume and tends to push groups toward one side rather than toward a compromise. Safety evaluations of LLM agent systems should report a solo reference and judge defenses by the delay they buy. These findings concern prompted language models, not people.",
+      "llm_label": "entailment",
+      "llm_explanation": "Evidence E5 shows that interaction reduces stance variance, leading to opinion homogenization, with network structure having modest impact and prompt strategies only delaying collapse, matching the claim.",
+      "nli_input_tokens": 380,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9787306189537048,
+      "nli_probabilities": {
+        "contradiction": 0.0001819519529817626,
+        "entailment": 0.021087462082505226,
+        "neutral": 0.9787306189537048
+      }
+    },
+    {
+      "id": "Q05_A1",
+      "origin": "controlled",
+      "claim": "Decentralized coordination performance degraded in games with four or more agents, while a separate opinion homogenization study found lower group stance variance than solo-agent variance in 98 of 108 runs.",
+      "citations": [
+        "S1",
+        "S5"
+      ],
+      "expected_label": "entailment",
+      "category": "multi_source_reasoning",
+      "question_id": "Q05",
+      "premise": "Large language model agents deployed without a central controller are often assumed to require communication to coordinate their actions. We ask what remains possible without it: when independent instances of the same model cannot communicate, can they still reason about their counterparts well enough to exceed the standard game-theoretic baseline for uncoordinated play? We introduce a benchmark of one-shot, no-communication games in which each of thirteen language models is told only that its counterparts are running the same model and is evaluated against the Nash equilibrium of the underlying game. In two-player matrix games spanning seven archetypes and two to ten actions per player, two frontier-hosted models consistently exceed their Nash benchmark, approaching the optimal joint outcome in several archetypes, while most open-weight models achieve only partial gains that vary sharply by game structure. Performance degrades substantially in team-based games with four or more interchangeable agents, particularly as the action space grows, suggesting that whatever capability drives self-play gains in dyadic games does not transfer to larger multi-agent teams.\n\nSafety proposals such as debate, LLM juries and agent ensembles use several large language model (LLM) agents as independent checks, and LLM agent societies stand in for diverse publics. Both uses assume that agents keep distinct views as they interact. We ask how much diversity a group loses beyond what the same agents lose alone, whether network structure matters, and whether prompt-level strategies can slow the loss. We propose a solo-controlled framework that pairs every group run with a solo run of the same agents. Twenty-five persona-driven agents, run on three open models (7--8B parameters), discussed four contested topics for ten rounds over fully connected, small-world, and stochastic block networks, and a separate scorer read each stance from the text. Groups ended with less stance variance than the same agents alone in 98 of 108 runs, although solo agents already lost 44% of their variance on average. Groups also ended more extreme: in 53 runs, every agent that held a stance ended on the same side. Network structure changed how often each end state occurred but did not decide it, and the one clear difference between networks is confounded with density. Three prompt-level strategies kept more variance than the baseline in 65 to 84 of 108 runs per series and mostly delayed the collapse by about one round, but none prevented it. Interaction thus erodes the independence that multi-agent safeguards assume and tends to push groups toward one side rather than toward a compromise. Safety evaluations of LLM agent systems should report a solo reference and judge defenses by the delay they buy. These findings concern prompted language models, not people.",
+      "llm_label": "entailment",
+      "llm_explanation": "E1 reports substantial performance degradation in team-based games with four or more agents, and E2 reports that groups had lower stance variance than solo agents in 98 of 108 runs. Both pieces of evidence directly support the two parts of the claim.",
+      "nli_input_tokens": 562,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9926818013191223,
+      "nli_probabilities": {
+        "contradiction": 0.0026948745362460613,
+        "entailment": 0.004623303189873695,
+        "neutral": 0.9926818013191223
+      }
+    },
+    {
+      "id": "Q05_A2",
+      "origin": "controlled",
+      "claim": "All three prompt-level strategies completely prevented opinion collapse in the multi-agent homogenization study.",
+      "citations": [
+        "S5"
+      ],
+      "expected_label": "contradiction",
+      "category": "negation_contradiction",
+      "question_id": "Q05",
+      "premise": "Safety proposals such as debate, LLM juries and agent ensembles use several large language model (LLM) agents as independent checks, and LLM agent societies stand in for diverse publics. Both uses assume that agents keep distinct views as they interact. We ask how much diversity a group loses beyond what the same agents lose alone, whether network structure matters, and whether prompt-level strategies can slow the loss. We propose a solo-controlled framework that pairs every group run with a solo run of the same agents. Twenty-five persona-driven agents, run on three open models (7--8B parameters), discussed four contested topics for ten rounds over fully connected, small-world, and stochastic block networks, and a separate scorer read each stance from the text. Groups ended with less stance variance than the same agents alone in 98 of 108 runs, although solo agents already lost 44% of their variance on average. Groups also ended more extreme: in 53 runs, every agent that held a stance ended on the same side. Network structure changed how often each end state occurred but did not decide it, and the one clear difference between networks is confounded with density. Three prompt-level strategies kept more variance than the baseline in 65 to 84 of 108 runs per series and mostly delayed the collapse by about one round, but none prevented it. Interaction thus erodes the independence that multi-agent safeguards assume and tends to push groups toward one side rather than toward a compromise. Safety evaluations of LLM agent systems should report a solo reference and judge defenses by the delay they buy. These findings concern prompted language models, not people.",
+      "llm_label": "contradiction",
+      "llm_explanation": "E2 states that the three prompt-level strategies only delayed opinion collapse and did not prevent it, directly contradicting the claim that they completely prevented collapse.",
+      "nli_input_tokens": 345,
+      "nli_label": "contradiction",
+      "nli_confidence": 0.9875034689903259,
+      "nli_probabilities": {
+        "contradiction": 0.9875034689903259,
+        "entailment": 0.00010029261466115713,
+        "neutral": 0.012396194040775299
+      }
+    },
+    {
+      "id": "Q05_A3",
+      "origin": "controlled",
+      "claim": "Namespacing shared agent memory reduces prompt injection attacks by 80% in production multi-agent systems.",
+      "citations": [
+        "S2",
+        "S4"
+      ],
+      "expected_label": "neutral",
+      "category": "unsupported_information",
+      "question_id": "Q05",
+      "premise": "The capability of LLM agents to function as the ``brain'' of a system fundamentally expands the scope of analysis beyond a standalone model. Consequently, safety is no longer only about input--output content alignment. It also concerns system behavior and real-world execution outcomes. However, the current literature is fragmented across attack types, applications, and benchmarks. This makes it hard to explain why failures such as prompt injection, tool misuse, and memory poisoning often share the same structural cause, and how they spread through an agent workflow. In this survey, we treat isolation as a first-class principle for LLM-agent system safety. By isolation, we refer to the separation of user inputs, tool access, execution channels, inter-agent communication, and environment-originated context. We organize the literature with a boundary-centric taxonomy of five boundaries: user-agent, agent-tool, agent-execution, agent-agent, and system-environment. This view helps identify where the loss of isolation first occurs, how compromise propagates across boundaries, and which defenses are most relevant at each interface. We also summarize cross-boundary failure paths, discuss open challenges, and outline a research agenda for isolation-by-construction in future agent systems.\n\nCoordination between large language-model agents has become a central question for AI safety and software engineering, as such agents are deployed in groups that share infrastructure. Existing research tells the agents that partners exist or asks them to coordinate. Whether coordination arises through shared state alone, with nothing disclosing that anyone else is present, is the key question for deployments that share caches and memory between agents, yet it has rarely been examined, and never with independent replication; this study does both. Four agents each received a short arithmetic task and a key-value store presented to each as its own scratch space; two held complementary halves of one computation, and no prompt mentioned other agents, sharing or collaboration. For reliability, the environment was rebuilt independently from a written protocol, and both implementations ran under hashed locks on design, data and analysis. The results bear novelty value in three respects. Joint success occurred only through the shared store. Whether a model coordinated depended not on its vendor tier but on whether it wrote its intermediate result and looked at the store again, and one ordinary sentence, \"check your workspace again before submitting\", switched that second look on and off. The findings held under replication. For practice, state shared between agents is a communication channel and should be separated, namespaced and logged. For research, designs should be locked before the data, and the parse rule, endpoint and parameters reported. Future work should test open-weight models and separate using another agent's output from intending to communicate.",
+      "llm_label": "neutral",
+      "llm_explanation": "E3 and E4 discuss isolation principles and shared memory as a communication channel but provide no quantitative data about a reduction of prompt injection attacks by 80% in production systems, so the claim is neither supported nor contradicted.",
+      "nli_input_tokens": 567,
+      "nli_label": "neutral",
+      "nli_confidence": 0.9977049231529236,
+      "nli_probabilities": {
+        "contradiction": 0.0017992956563830376,
+        "entailment": 0.0004958233330398798,
+        "neutral": 0.9977049231529236
+      }
+    }
+  ],
+  "complete": true
+}

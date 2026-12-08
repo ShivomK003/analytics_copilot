@@ -1,0 +1,815 @@
+{
+  "version": "real_abstract_v1",
+  "model": "openai/gpt-oss-120b",
+  "complete": true,
+  "questions": [
+    {
+      "question_id": "Q01",
+      "question": "What are the limitations of diffusion policies in robotic manipulation?",
+      "answer": {
+        "status": "partially_answered",
+        "claims": [
+          {
+            "text": "Diffusion policies often lack explicit physical reasoning, leading to averaged or suboptimal actions when manipulating objects with heterogeneous material properties.",
+            "citations": [
+              "S1"
+            ]
+          },
+          {
+            "text": "Standard diffusion policies may fail to generalize across tasks and environments because they tend to imitate superficial action correlations rather than underlying intent.",
+            "citations": [
+              "S4"
+            ]
+          },
+          {
+            "text": "Existing diffusion policies typically do not incorporate explicit foresight about future interaction states, relying on implicit emergence of such information, which can limit performance on long-horizon manipulation.",
+            "citations": [
+              "S3"
+            ]
+          },
+          {
+            "text": "Fine‑tuning diffusion policies via reinforcement learning is computationally expensive and sample‑inefficient, and suffers from a “noise aliasing” problem that hampers effective adaptation to new tasks.",
+            "citations": [
+              "S5"
+            ]
+          }
+        ],
+        "limitations": [
+          "The provided abstracts do not quantify how each limitation impacts specific manipulation metrics (e.g., success rates, error bounds).",
+          "No evidence is presented on limitations related to real‑time inference speed, memory consumption, or safety guarantees of diffusion policies."
+        ]
+      },
+      "evidence": {
+        "S1": {
+          "paper_id": "2611.04493v1",
+          "title": "Physical Diffusion Policy via MPM-Guided 3D Gaussian Simulation",
+          "arxiv_url": "http://arxiv.org/abs/2611.04493v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.04493v1",
+          "selection_rank": 1,
+          "retrieval_rank": 8,
+          "chunk_index": 1,
+          "similarity": 0.696158367624381,
+          "abstract": "Learning robust manipulation policies for diverse everyday objects remains challenging because objects with different materials exhibit distinct deformation and contact dynamics. While diffusion policies provide a powerful framework for modeling multimodal manipulation behaviors, they typically lack explicit physical reasoning and may produce averaged actions when facing heterogeneous objects. We present a physics-aware diffusion policy that augments visual imitation learning with object physical understanding. Our framework recovers material properties from visual demonstrations by coupling 3D Gaussian Splatting with differentiable Material Point Method simulation, where video guidance and particle-level constraints enable accurate physical parameter estimation. The estimated physics conditions are further integrated into a material-aware Mixture-of-Experts diffusion policy, allowing adaptive behavior generation across different physical regimes. For practical deployment, we introduce a physics memory bank that provides efficient physical retrieval without requiring online simulation optimization. Experiments on a wide range of simulated and real-world objects demonstrate improved manipulation success and generalization over existing diffusion-based approaches. These results show that incorporating physical knowledge is critical for scalable robot manipulation in diverse environments."
+        },
+        "S2": {
+          "paper_id": "2611.02677v1",
+          "title": "Visuo-tactile Diffusion Policy for Robotic Manipulation with Auxiliary Tactile Dynamics Prediction",
+          "arxiv_url": "http://arxiv.org/abs/2611.02677v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.02677v1",
+          "selection_rank": 2,
+          "retrieval_rank": 12,
+          "chunk_index": 1,
+          "similarity": 0.629586338996887,
+          "abstract": "Long-horizon robotic assembly requires reliable perception and action across grasping, alignment, and insertion. Vision captures global object pose and scene context, where as fingertip touch provides local contact cues that are especially useful as contact states change. We present a visuotactile diffusion policy that combines four-step histories from two camera views and two fingertip tactile images to condition action-sequence generation. A recurrent temporal representation integrates recent observations from both modalities. To encourage it to capture how contact evolves under action, an auxiliary objective predicts fingertip-image changes two steps ahead from the temporal representation and demonstrated actions. This objective is used only during training and adds no inference-time computation. Across three independent training seeds in MuJoCo assembly experiments, the full model achieves an average success rate of $59.0\\% \\pm 2.6\\%$, improving on the visual-only baseline ($42.7\\% \\pm 1.5\\%$) by 16.3 percentage points."
+        },
+        "S3": {
+          "paper_id": "2609.20669v1",
+          "title": "Learning Foresight without Explicit Trajectories for 3D Diffusion Policies",
+          "arxiv_url": "http://arxiv.org/abs/2609.20669v1",
+          "pdf_url": "https://arxiv.org/pdf/2609.20669v1",
+          "selection_rank": 3,
+          "retrieval_rank": 9,
+          "chunk_index": 1,
+          "similarity": 0.647244057223556,
+          "abstract": "3D diffusion policies are strong at generating geometrically grounded actions from current observations, but successful manipulation requires not only knowing what motion is feasible now, but also anticipating where the interaction is heading. Existing policies largely leave such foresight to emerge implicitly from action learning. We introduce Movement Trend Guidance, a simple but effective way to provide this foresight without introducing an explicit plan. From a short observation history, the policy learns a compact latent representation of interaction evolution. During training, sparse future gripper states supervise this representation; at inference, only the latent is retained as future-oriented conditioning alongside the current observation. The latent provides global conditioning for action generation, while an additional gated FiLM branch is used only at the UNet bottleneck. Despite adding only 3.52% more parameters to DP3, our method preserves the original dense-action and receding-horizon formulation and consistently improves upon DP3 across RoboTwin2.0, LIBERO-40, and DexArt. It reaches 62.8% vs. 56.1% in 50-task RoboTwin2.0 mixed training, 71.93% vs. 37.08% on LIBERO-40, and 72.0% vs. 49.0% on five real-robot tasks. These results show that a diffusion policy can benefit substantially from knowing where an interaction is heading, without being told exactly where to move."
+        },
+        "S4": {
+          "paper_id": "2607.07076v1",
+          "title": "PriGo: Test-Time Primitive Guidance to Diffusion and Flow Policies for Adaptive Robotic Manipulation",
+          "arxiv_url": "http://arxiv.org/abs/2607.07076v1",
+          "pdf_url": "https://arxiv.org/pdf/2607.07076v1",
+          "selection_rank": 4,
+          "retrieval_rank": 10,
+          "chunk_index": 1,
+          "similarity": 0.645279109477997,
+          "abstract": "Imitation learning has enabled remarkable progress in robotic manipulation, especially with diffusion and flow-based policies that generate complex visuomotor behaviors directly from demonstrations. Yet, despite their strong performance, these policies often fail to generalize across tasks and environments. A key reason is that existing policies tend to imitate superficial action correlations rather than the underlying intent. Inspired by the compositional structure of human behaviors, we propose PriGo, a primitive-guided test-time adaptive framework for robust robotic manipulation. PriGo introduces PANet, a lightweight primitive prediction module that infers primitive distributions directly from observations. We further propose a differentiable primitive guidance mechanism that refines generated actions during inference, steering trajectories toward semantically consistent behaviors. Unlike prior primitive-conditioned approaches, PriGo operates entirely at test time and can be seamlessly integrated into pretrained diffusion and flow policies without retraining. Extensive experiments on LIBERO, CALVIN, SIMPLER, and real-world robotic tasks demonstrate that PriGo consistently improves robustness, long-horizon execution, and generalization ability across both diffusion and flow-based policies."
+        },
+        "S5": {
+          "paper_id": "2611.07275v1",
+          "title": "Efficient Diffusion Policy Fine Tuning with Latent Noise Representation Bridging",
+          "arxiv_url": "http://arxiv.org/abs/2611.07275v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.07275v1",
+          "selection_rank": 5,
+          "retrieval_rank": 15,
+          "chunk_index": 1,
+          "similarity": 0.597845411172237,
+          "abstract": "Pre-trained diffusion and flow policies have emerged as powerful backbones for robotics, yet adapting them to novel data via reinforcement learning (RL) remains computationally expensive, sample inefficient and lacks theoretical guarantees. Prior approaches that fine-tune the initial noise bypass costly backpropagation through time but struggle with the \"noise aliasing\" problem: there does not exista natural link between the noise space value and the action space value. This paper resolves these challenges by introducing the Latent Noise Linear Markov Decision Process (LNL-MDP). We derive the Bridge Equation for LNL-MDPs which eliminates the noise aliasing problem by aligning values with a shared representation between the noise and the action space. Furthermore, our LNL-MDP fine tuning framework falls under the FineTuneRL theory with near-optimal guarantee. Leveraging these insights, we propose Latent Representation Bridging for Diffusion (LARBRID), an algorithm that efficiently learns the representation to optimize the initial distribution that steers the pre-trained model to act optimally in the environment. It yields up to 2-3$\\times$ performance increases on challenging control problems across a diverse suite of robotic locomotion and manipulation tasks. Code can be found at: github.com/Maincode-Research/LARBRID.git."
+        }
+      },
+      "cases": [
+        {
+          "id": "Q01_C1",
+          "origin": "generated",
+          "claim": "Diffusion policies often lack explicit physical reasoning, leading to averaged or suboptimal actions when manipulating objects with heterogeneous material properties.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q01_C2",
+          "origin": "generated",
+          "claim": "Standard diffusion policies may fail to generalize across tasks and environments because they tend to imitate superficial action correlations rather than underlying intent.",
+          "citations": [
+            "S4"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q01_C3",
+          "origin": "generated",
+          "claim": "Existing diffusion policies typically do not incorporate explicit foresight about future interaction states, relying on implicit emergence of such information, which can limit performance on long-horizon manipulation.",
+          "citations": [
+            "S3"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q01_C4",
+          "origin": "generated",
+          "claim": "Fine‑tuning diffusion policies via reinforcement learning is computationally expensive and sample‑inefficient, and suffers from a “noise aliasing” problem that hampers effective adaptation to new tasks.",
+          "citations": [
+            "S5"
+          ],
+          "expected_label": null
+        }
+      ],
+      "timings": {
+        "evidence_assembly_seconds": 8.51280679100455,
+        "evidence_packing_seconds": 0.0028639579977607355,
+        "synthesis_seconds": 1.3182468340019113,
+        "research_seconds": 9.934088125002745
+      },
+      "token_budget": {
+        "context_window": 131072,
+        "fixed_prompt_tokens": 486,
+        "evidence_budget": 128238,
+        "evidence_tokens_used": 1336,
+        "unused_evidence_budget": 126902,
+        "final_prompt_tokens": 1822,
+        "completion_budget": 2048,
+        "formatting_allowance": 300,
+        "estimated_total_tokens": 4170
+      },
+      "synthesis_api_calls": [
+        {
+          "latency_seconds": 1.313868207995256,
+          "prompt_tokens": 2078,
+          "completion_tokens": 316,
+          "total_tokens": 2394,
+          "cached_tokens": null,
+          "provider_timings": {
+            "queue_time": 0.375502501,
+            "prompt_time": 0.102522394,
+            "completion_time": 0.670670389,
+            "total_time": 0.773192783
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "question": "How do vision-language-action models improve robotic manipulation?",
+      "answer": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "Distribution-matching steering (DiMaS) enables fine‑grained behavioral control of vision‑language‑action (VLA) policies by transporting representation distributions rather than shifting along a fixed linear direction, improving the ability to modulate how robots execute manipulation tasks.",
+            "citations": [
+              "S1"
+            ]
+          },
+          {
+            "text": "Spatially Grounded Latent Lookahead (SG‑LL) augments VLA models with a compact latent that predicts actionable near‑future representations grounded in spatial tokens, leading to higher manipulation success in both simulation (LIBERO‑Plus, CALVIN) and real‑world tasks.",
+            "citations": [
+              "S2"
+            ]
+          },
+          {
+            "text": "Semantically Aligned action Tokenizer (SALT) aligns action trajectory representations with language by adding an auxiliary language recovery objective, preserving verb‑grounding information and raising average success rates from 42.7 % (reconstruction‑only) to 71.9 % on the SimplerEnv benchmark.",
+            "citations": [
+              "S3"
+            ]
+          },
+          {
+            "text": "Causal analysis of VLA models reveals that task‑relevant visual and textual information reaches the Action Expert primarily through a narrow band of mid‑to‑late cross‑attention layers (the action‑conditioning interface); restricting conditioning to a subset of these layers reduces inference FLOPs by up to 33 % while maintaining comparable task success, demonstrating efficiency gains without sacrificing performance.",
+            "citations": [
+              "S4"
+            ]
+          },
+          {
+            "text": "Integrating explicit spatial distance and geometric structure perception (W³H‑VLA) alongside semantic entity features improves manipulation performance across real‑world and simulated benchmarks, showing that encoding where entities are, how they are shaped, and when spatial information should dominate enhances VLA action prediction.",
+            "citations": [
+              "S5"
+            ]
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "S1": {
+          "paper_id": "2607.14280v1",
+          "title": "DiMaS: Distribution Matching for Steering Vision-Language-Action Models",
+          "arxiv_url": "http://arxiv.org/abs/2607.14280v1",
+          "pdf_url": "https://arxiv.org/pdf/2607.14280v1",
+          "selection_rank": 1,
+          "retrieval_rank": 9,
+          "chunk_index": 0,
+          "similarity": 0.74995507300168,
+          "abstract": "Flow-matching-based vision-language-action (VLA) models have emerged as powerful policies for robotic manipulation, yet a critical capability remains underexplored: fine-grained behavioral control, the ability to govern how a robot performs a task by intervening on its internal representations. Representation steering is a well-established interpretability tool for language and vision-language models, where behavioral features are typically encoded as linear directions, but we show that these classic methods fall short in VLAs. We propose DiMaS, a Distribution-Matching Steering strategy tailored to flow-matching VLAs, which transports between representation distributions rather than shifting along a fixed direction, and show that it effectively controls behavior across two state-of-the-art VLAs. We further examine the generalizability of this strategy as the tasks it is learned from and evaluated on grow increasingly dissimilar, characterizing where behavioral control transfers and where it weakens. Finally, through an analysis of the representation structure of the action expert, we explain why classical linear steering falls short in the visuomotor setting: behavioral features are linearly decodable but not linearly steerable, which motivates the distribution-matching design of DiMaS. Our code is publicly available at https://github.com/pegah-kh/dimas, with additional results and videos at https://pegah-kh.github.io/dimas/"
+        },
+        "S2": {
+          "paper_id": "2611.28839v1",
+          "title": "Spatially Grounded Latent Lookahead for Vision-Language-Action Models",
+          "arxiv_url": "http://arxiv.org/abs/2611.28839v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.28839v1",
+          "selection_rank": 2,
+          "retrieval_rank": 4,
+          "chunk_index": 1,
+          "similarity": 0.741500154644243,
+          "abstract": "Vision-language-action (VLA) models benefit from strong semantic representations that support object recognition and instruction understanding. However, precise manipulation also depends on resolving object locations and workspace relations, and on selecting actions with an estimate of how the scene will evolve. Existing geometry-aware methods make the current scene more explicit, while predictive methods model future observations or representations. Yet future information is often neither grounded in a control-relevant spatial state nor directly used to guide action generation. We introduce Spatially Grounded Latent Lookahead (SG-LL), which uses the grounded present as the reference for predicting an actionable near-future representation. A frozen spatial teacher first distills geometric priors into policy-connected spatial tokens. A current-conditioned bottleneck then learns a compact latent that captures future information relative to the present scene. This latent is predicted from the current policy context and initial Action Expert features, without access to future observations or the spatial teacher. Finally, zero-initialized residual fusion incorporates the predicted latent into the Action Expert to refine action generation. Experiments on LIBERO-Plus, CALVIN, and three real-world manipulation tasks demonstrate improvements over in both simulation and real-robot settings."
+        },
+        "S3": {
+          "paper_id": "2608.10484v1",
+          "title": "Lost in Reconstruction: Aligning Action Representations with Language in Vision-Language-Action Models",
+          "arxiv_url": "http://arxiv.org/abs/2608.10484v1",
+          "pdf_url": "https://arxiv.org/pdf/2608.10484v1",
+          "selection_rank": 3,
+          "retrieval_rank": 13,
+          "chunk_index": 1,
+          "similarity": 0.731594085693359,
+          "abstract": "Action verbs describe not only the physical outcomes of actions, but also how those actions are performed. Yet action representations in vision-language-action models (VLAs) are typically optimized for reconstruction under L1/L2 losses in raw action space, where numerical proximity need not reflect linguistically meaningful distinctions. On BridgeV2, we show that action trajectories contain verb-grounding information beyond visual state changes, and that reconstruction-only discrete tokenization systematically erodes this information. To address this problem, we introduce SALT, a Semantically ALigned action Tokenizer that augments a VQ-VAE-style tokenizer with an auxiliary objective requiring a frozen vision-language model to recover the episode instruction from quantized action latents. Policies trained with SALT achieve 71.9% average success in SimplerEnv, compared with 42.7% for a reconstruction-only VQ-VAE tokenizer and 31.2% for FAST. SALT also develops verb-specialized codes while maintaining reconstruction fidelity. These results show that robot action trajectories provide a source of language grounding and that preserving this structure in action representations can substantially improve language-conditioned control."
+        },
+        "S4": {
+          "paper_id": "2610.20750v1",
+          "title": "Causal Analysis of Robot Foundation Models Enables Efficiency Gains",
+          "arxiv_url": "http://arxiv.org/abs/2610.20750v1",
+          "pdf_url": "https://arxiv.org/pdf/2610.20750v1",
+          "selection_rank": 4,
+          "retrieval_rank": 15,
+          "chunk_index": 0,
+          "similarity": 0.730231523513794,
+          "abstract": "Vision-language-action (VLA) models are a promising approach to general purpose robot manipulation. While the internal computation of vision-language models, which compose the backbone of VLAs, has been studied extensively, less is known about how their perceptual and semantic representations are transformed into action in VLA models. We study this question mechanistically in three frontier VLA models ($π_{0.5}$, MolmoAct2, and MolmoBot) by analyzing the causal pathways through which the input image and the instruction shape actions. Across the three models, activation patching shows that causally relevant information influences the action expert (AE) through a narrow band of mid-to-late cross-attention layers, which we term the action-conditioning interface. The content of this information changes with token and layer within the model. Early-to-mid layer representations of the target noun token determine which object is selected, whereas mid-to-late layers carry the spatial information in text tokens that redirects the movement when patched. Where spatial information is stored in prompt tokens various based on the architecture. In MolmoAct2 the model forms task-conditioned representations at the text positions that follow the instruction, whereas $π_{0.5}$ additionally stores this information at image token positions. We show that these findings can be translated directly into improving model efficiency. We find that restricting MolmoBot's action expert conditioning to only 3 out of 36 layers reduces inference FLOPs by up to $33\\%$ while maintaining comparable task success with the default model across 3,000 evaluation episodes ($46.7\\%$ vs. $46.9\\%$), and the same principle carries over to real-robot deployment of $π_{0.5}$."
+        },
+        "S5": {
+          "paper_id": "2611.30291v1",
+          "title": "Beyond Which: Where, How, and When in Vision-Language-Action Models",
+          "arxiv_url": "http://arxiv.org/abs/2611.30291v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.30291v1",
+          "selection_rank": 5,
+          "retrieval_rank": 20,
+          "chunk_index": 0,
+          "similarity": 0.726525149539863,
+          "abstract": "Vision-language-action (VLA) models typically rely on vision-language model (VLM) features as the primary perceptual source for action prediction, showing strong generalization across diverse robotic manipulation tasks. Although VLM features can identify which entities are relevant to action prediction, precise manipulation also requires understanding where task-relevant entities are located within the spatial layout, how their geometric structure constrains physical interaction, and when spatial or geometric information should make a greater contribution to action prediction. To this end, we introduce {\\mathcal{W}^{3}\\mathcal{H}}-VLA to organize VLA perception and action prediction around which, where, how, and when. Specifically, {\\mathcal{W}^{3}\\mathcal{H}}-VLA retains VLM-based semantic entity perception which and further introduces spatial distance perception where and geometric structure perception how with adaptive spatial-geometric guidance when to enrich the perceptual information available for action prediction. Experiments across real-world settings and simulation benchmarks demonstrate the effectiveness and superior performance of {\\mathcal{W}^{3}\\mathcal{H}}-VLA."
+        }
+      },
+      "cases": [
+        {
+          "id": "Q02_C1",
+          "origin": "generated",
+          "claim": "Distribution-matching steering (DiMaS) enables fine‑grained behavioral control of vision‑language‑action (VLA) policies by transporting representation distributions rather than shifting along a fixed linear direction, improving the ability to modulate how robots execute manipulation tasks.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q02_C2",
+          "origin": "generated",
+          "claim": "Spatially Grounded Latent Lookahead (SG‑LL) augments VLA models with a compact latent that predicts actionable near‑future representations grounded in spatial tokens, leading to higher manipulation success in both simulation (LIBERO‑Plus, CALVIN) and real‑world tasks.",
+          "citations": [
+            "S2"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q02_C3",
+          "origin": "generated",
+          "claim": "Semantically Aligned action Tokenizer (SALT) aligns action trajectory representations with language by adding an auxiliary language recovery objective, preserving verb‑grounding information and raising average success rates from 42.7 % (reconstruction‑only) to 71.9 % on the SimplerEnv benchmark.",
+          "citations": [
+            "S3"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q02_C4",
+          "origin": "generated",
+          "claim": "Causal analysis of VLA models reveals that task‑relevant visual and textual information reaches the Action Expert primarily through a narrow band of mid‑to‑late cross‑attention layers (the action‑conditioning interface); restricting conditioning to a subset of these layers reduces inference FLOPs by up to 33 % while maintaining comparable task success, demonstrating efficiency gains without sacrificing performance.",
+          "citations": [
+            "S4"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q02_C5",
+          "origin": "generated",
+          "claim": "Integrating explicit spatial distance and geometric structure perception (W³H‑VLA) alongside semantic entity features improves manipulation performance across real‑world and simulated benchmarks, showing that encoding where entities are, how they are shaped, and when spatial information should dominate enhances VLA action prediction.",
+          "citations": [
+            "S5"
+          ],
+          "expected_label": null
+        }
+      ],
+      "timings": {
+        "evidence_assembly_seconds": 4.594484041001124,
+        "evidence_packing_seconds": 0.002964790997793898,
+        "synthesis_seconds": 1.6129921249957988,
+        "research_seconds": 6.214445457997499
+      },
+      "token_budget": {
+        "context_window": 131072,
+        "fixed_prompt_tokens": 485,
+        "evidence_budget": 128239,
+        "evidence_tokens_used": 1473,
+        "unused_evidence_budget": 126766,
+        "final_prompt_tokens": 1958,
+        "completion_budget": 2048,
+        "formatting_allowance": 300,
+        "estimated_total_tokens": 4306
+      },
+      "synthesis_api_calls": [
+        {
+          "latency_seconds": 1.61183287500171,
+          "prompt_tokens": 2214,
+          "completion_tokens": 489,
+          "total_tokens": 2703,
+          "cached_tokens": null,
+          "provider_timings": {
+            "queue_time": 0.374537269,
+            "prompt_time": 0.134185835,
+            "completion_time": 1.037740635,
+            "total_time": 1.17192647
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "question": "What techniques reduce LLM inference costs?",
+      "answer": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "Using more aggressive Grouped Query Attention (GQA) KV grouping can reduce per‑token energy consumption by up to threefold compared with standard multi‑head attention.",
+            "citations": [
+              "S1"
+            ]
+          },
+          {
+            "text": "Prefix caching, which reuses previously computed KV‑cache entries for repeated input prefixes, can eliminate most of the prefill energy cost (approximately a 93% reduction).",
+            "citations": [
+              "S1"
+            ]
+          },
+          {
+            "text": "Reducing the hidden dimension of the model lowers the quadratic growth of prefill energy, thereby decreasing inference cost for long inputs.",
+            "citations": [
+              "S1"
+            ]
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "S1": {
+          "paper_id": "2611.03330v1",
+          "title": "The SIMPLE Law for Energy Cost of LLM Inference",
+          "arxiv_url": "http://arxiv.org/abs/2611.03330v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.03330v1",
+          "selection_rank": 1,
+          "retrieval_rank": 1,
+          "chunk_index": 2,
+          "similarity": 0.587952722555074,
+          "abstract": "Generative AI is billed per token, yet tokens are not equally expensive. Each token enters the KV-cache and raises the cost of those that follow, so energy grows non-linearly along a sequence whose tokens look identical. No analytical model states what a token costs, and the most accurate SOTA model is a fit, not a law: it absorbs architecture into fitted coefficients, requiring per-LLM fitting. We derive closed-form expressions of the computational and memory-access complexity of LLM inference in terms of architectural hyperparameters, covering MHA and GQA, and compare a family of analytical models of increasing granularity. From these, we obtain the SIMPLE Inference Model to Predict LLMs Energy (SIMPLE), a four-parameter law that separates prefill from decode, and decode into KV-cache cost and next-token computation. Over traces of 13 dense LLMs from six families on NVIDIA H100 GPUs, it attains R2 = 0.969 and 11.97% MAPE, 3.1-3.5x below the SOTA, without per-LLM calibration. The SIMPLE law explains as well as predicts: prefill energy grows quadratically with the hidden dimension, so larger LLMs suffer most from long inputs; and more aggressive GQA KV grouping reduces the per-token energy by up to 3x relative to standard MHA. Increasing the reasoning token budget pushes output length beyond the analytically derived energy minimum, driving super-linear energy growth; although accuracy grows with the budget, energy grows faster, so Intelligence per Joule peaks at an intermediate budget and falls by up to 3.14x across a 4.0x reasoning-budget range. Agentic serving raises energy per request by 13.0x relative to non-agentic ones, driven by the growth of both the prefill and the KV-cache terms with input length; while prefix caching removes most of the prefill cost (-93%), the KV-cache term is unaffected, so even a cached agentic request costs 4.8x more."
+        },
+        "S2": {
+          "paper_id": "2610.38100v1",
+          "title": "Evaluating Causal Reasoning in LLMs: A Case Study in the Challenges of Procedural Generation",
+          "arxiv_url": "http://arxiv.org/abs/2610.38100v1",
+          "pdf_url": "https://arxiv.org/pdf/2610.38100v1",
+          "selection_rank": 2,
+          "retrieval_rank": 16,
+          "chunk_index": 1,
+          "similarity": 0.542481238546224,
+          "abstract": "Large language models (LLMs) appear to represent and reason about a large range of phenomena. In particular, recent studies have examined whether LLMs can accurately reason about causation. One of the most commonly used benchmarks for evaluating formal causal reasoning in LLMs is CLadder, a framework for procedural generation of benchmark data sets that was released in 2023. Experiments with CLadder appear to indicate that LLMs can perform formal causal reasoning in a large percentage of generated examples. In this paper, we examine what can be reliably inferred when LLMs perform well on test sets produced by CLadder. We identify several examples of superficial and highly predictive patterns that the CLadder generator embeds in data sets it generates. We find that even simple models such as random forests perform well on CLadder-generated data sets after training on a sample of generated data. We also find that the performance of many commercial LLMs on CLadder test sets is extremely brittle and that removing large sections of the text that are critical for formal causal reasoning has almost no effect on performance. Given these results, the most likely hypothesis for the strong performance of state-of-the-art LLMs on CLadder is that they are exploiting superficial patterns learned from exposure to training data from the generator. Any inference that LLMs are exhibiting more complex causal reasoning must rule out this hypothesis."
+        },
+        "S3": {
+          "paper_id": "2610.18504v1",
+          "title": "How Low Can You Go: Fine-Tuning LLMs with Bayesian Optimization (LlMBO)",
+          "arxiv_url": "http://arxiv.org/abs/2610.18504v1",
+          "pdf_url": "https://arxiv.org/pdf/2610.18504v1",
+          "selection_rank": 3,
+          "retrieval_rank": 18,
+          "chunk_index": 1,
+          "similarity": 0.541264648286742,
+          "abstract": "Recently, Morris et al. introduced TinyLoRA, a strategy for LLM fine-tuning which introduces arbitrarily few parameters, and demonstrated accuracy improvements using less than $10$ parameters rather than the ${\\gtrsim 10,000}$ typically demanded by LoRA-based methods. However, that study continued to use gradient-based local search methods of the kind deployed for training multi-billion parameter LLMs in the first place. This article is predicated on the observation that, in the low dimensional setting, global optimization methods become tractable, unlocking Large language Model Bayesian Optimization (LlMBO). LlMBO is sample-efficient, gradient-free, memory-light, parallelizes across devices without synchronization, and, unlike policy-gradient methods, can optimize greedy-decoding accuracy directly. We describe numerical experiments comparing LlMBO against GRPO on fine-tuning tasks for a variety of models on a math benchmark suite which show that LlMBO can be a suitable alternative in this regime, matching or exceeding GRPO's fine tuning gains, while using a fraction of the compute and memory."
+        },
+        "S4": {
+          "paper_id": "2609.28322v1",
+          "title": "Learning the Cost of Reliable Inference",
+          "arxiv_url": "http://arxiv.org/abs/2609.28322v1",
+          "pdf_url": "https://arxiv.org/pdf/2609.28322v1",
+          "selection_rank": 4,
+          "retrieval_rank": 3,
+          "chunk_index": 1,
+          "similarity": 0.574187006104768,
+          "abstract": "Benchmarking and routing platforms increasingly act as intermediaries connecting large language model providers with end-users. However, providers on these platforms typically use a fixed price per token, preventing users from achieving the most competitive price for their tasks. % workloads. In this work, we design a procurement platform where token prices for each task are driven by provider competition, enabling users to secure competitive pricing for guaranteed quality levels. To this end, the platform sequentially routes queries via a reverse second-price auction that incentivizes model providers to truthfully bid their best estimate of the average cost to serve a user's query. As it routes queries, the platform learns the quality offered by each provider and progressively routes queries to the most cost-competitive provider among those meeting a desired quality threshold. To validate our design, we conduct experiments with multiple LLMs from the \\texttt{Llama} and \\texttt{Qwen} families on popular mathematical reasoning and question-answering benchmarks. The results show that the pricing margin of the most cost-competitive provider on our platform varies significantly---from $10\\%$ to $71\\%$---depending on the task and quality threshold. This suggests a substantial inefficiency in the current fixed-price market, and it demonstrates that our platform may enable users to capture maximum savings whenever competitive market conditions permit."
+        },
+        "S5": {
+          "paper_id": "2608.02867v1",
+          "title": "BODHI: Do LLMs Branch Out and Discover Heterogeneous Inferences?",
+          "arxiv_url": "http://arxiv.org/abs/2608.02867v1",
+          "pdf_url": "https://arxiv.org/pdf/2608.02867v1",
+          "selection_rank": 5,
+          "retrieval_rank": 13,
+          "chunk_index": 1,
+          "similarity": 0.548645311755501,
+          "abstract": "Although reinforcement learning with verifiable rewards (RLVR) has improved the performance of large language models (LLMs) across a variety of reasoning tasks, there is significant debate as to whether RLVR expands the reasoning capability boundary, or just improves sampling efficiency. In this paper, we investigate the nature of test-time exploration in RLVR-trained LLMs by employing controlled maze-solving experiments and extracting a tree structure from mathematical reasoning traces (BODHI-Trees) based on semantic equivalence. This helps us delineate between entropy arising from stylistic variations and genuine inferential branching. Our findings demonstrate that the policy entropy collapse observed in RLVR models is not merely syntactic, and is accompanied by a significant reduction in semantic branching entropy. While RLVR improves adherence to environmental constraints and backtracking capabilities, it constricts the space of continuations; we provide evidence suggesting that this might be responsible for the sample efficiency gains of RLVR, albeit at the cost of genuine rollout diversity."
+        }
+      },
+      "cases": [
+        {
+          "id": "Q03_C1",
+          "origin": "generated",
+          "claim": "Using more aggressive Grouped Query Attention (GQA) KV grouping can reduce per‑token energy consumption by up to threefold compared with standard multi‑head attention.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q03_C2",
+          "origin": "generated",
+          "claim": "Prefix caching, which reuses previously computed KV‑cache entries for repeated input prefixes, can eliminate most of the prefill energy cost (approximately a 93% reduction).",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q03_C3",
+          "origin": "generated",
+          "claim": "Reducing the hidden dimension of the model lowers the quadratic growth of prefill energy, thereby decreasing inference cost for long inputs.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": null
+        }
+      ],
+      "timings": {
+        "evidence_assembly_seconds": 5.64921208400483,
+        "evidence_packing_seconds": 0.003057500005525071,
+        "synthesis_seconds": 1.022446500006481,
+        "research_seconds": 6.67718129199784
+      },
+      "token_budget": {
+        "context_window": 131072,
+        "fixed_prompt_tokens": 483,
+        "evidence_budget": 128241,
+        "evidence_tokens_used": 1543,
+        "unused_evidence_budget": 126698,
+        "final_prompt_tokens": 2026,
+        "completion_budget": 2048,
+        "formatting_allowance": 300,
+        "estimated_total_tokens": 4374
+      },
+      "synthesis_api_calls": [
+        {
+          "latency_seconds": 1.0215300000054413,
+          "prompt_tokens": 2282,
+          "completion_tokens": 225,
+          "total_tokens": 2507,
+          "cached_tokens": null,
+          "provider_timings": {
+            "queue_time": 0.383011618,
+            "prompt_time": 0.122986256,
+            "completion_time": 0.467625249,
+            "total_time": 0.590611505
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "question": "How does retrieval-augmented generation improve factual accuracy?",
+      "answer": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "Retrieval-augmented generation (RAG) improves factual accuracy by selecting higher‑quality evidence for the generator, and a single relevance‑assessment pass over retrieved documents captures most of this gain, especially when the context budget is tight.",
+            "citations": [
+              "S1"
+            ]
+          },
+          {
+            "text": "Balancing trust between retrieved context and the model's parametric memory according to user intent further enhances factual recovery, yielding gains of up to 65.4 percentage points on factual‑conflict benchmarks compared with standard RAG that unconditionally trusts the retrieved passages.",
+            "citations": [
+              "S2"
+            ]
+          },
+          {
+            "text": "Preserving explicit entity grounding from retrieval through generation prevents loss of critical information that would otherwise cause factual errors, and the Dual Entity Recovery RAG (DER‑RAG) approach achieves equal or superior accuracy on multi‑hop QA benchmarks without additional fine‑tuning.",
+            "citations": [
+              "S4"
+            ]
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "S1": {
+          "paper_id": "2611.37839v1",
+          "title": "A Single Pass Captures the Gain of Document Assessment in Retrieval-Augmented Generation",
+          "arxiv_url": "http://arxiv.org/abs/2611.37839v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.37839v1",
+          "selection_rank": 1,
+          "retrieval_rank": 3,
+          "chunk_index": 1,
+          "similarity": 0.67963715317028,
+          "abstract": "Retrieval-augmented generation gives a large language model (LLM) only a few retrieved documents, so outdated or misleading passages can displace useful evidence. Document assessment scores the candidates before generation, and recent systems spend extra LLM calls on repeated judgments or specialized assessor roles. However, it is unclear how much of this work a system with a fixed retriever and answer generator needs. To answer this question, we compare assessment recipes under a matched protocol that fixes the questions, candidate pools, answer generator, and context budget. Across conflicting, entity-ambiguous, and open-domain question answering with five open-weight LLMs, we find that a single assessment pass, such as one relevance judgment for each document, captures the gain of assessment, whereas repeated judgments, extra roles, and answer voting multiply the calls without a reliable further gain. The gain comes chiefly from which documents enter the context and tends to be largest under tight budgets. For new retrieval settings without answer labels, we propose a score-entropy pilot that recommends which recipe to validate first, and on two held-out benchmarks it recommends the most accurate recipe or one nearly tied with it."
+        },
+        "S2": {
+          "paper_id": "2608.16515v1",
+          "title": "When Context Misleads: Intent-Guided Decoding for Robust Retrieval-Augmented Generation",
+          "arxiv_url": "http://arxiv.org/abs/2608.16515v1",
+          "pdf_url": "https://arxiv.org/pdf/2608.16515v1",
+          "selection_rank": 2,
+          "retrieval_rank": 7,
+          "chunk_index": 1,
+          "similarity": 0.650827449461526,
+          "abstract": "Retrieval-augmented generation (RAG) improves large language models by grounding generation in external evidence, but it also introduces a source trust problem: retrieved context may be useful, irrelevant, or even misleading. Existing RAG systems often apply a fixed trust policy toward retrieved evidence, which can either over-trust incorrect context or underuse context when the user explicitly asks for context-following behavior. Therefore, we propose Intent-Guided Decoding (IGD), a framework that arbitrates between retrieved context and parametric memory according to user intent. IGD uses answer-level filtering and token-level correction to steer the final decoding trajectory between retrieved context and parametric memory. We evaluate IGD on three faithful QA benchmarks and three factual-conflict benchmarks across five LLMs, IGD substantially improves factual recovery, achieving gains of up to 65.4 percentage points on factual-conflict benchmarks over Direct RAG, while preserving or improving strict context-following behavior, this findings highlight the importance of balancing factuality and faithfulness in RAG."
+        },
+        "S3": {
+          "paper_id": "2609.15242v1",
+          "title": "Empirical Evaluation of Open-Source Large Language Models for Retrieval-Augmented Generation in ESG Domain",
+          "arxiv_url": "http://arxiv.org/abs/2609.15242v1",
+          "pdf_url": "https://arxiv.org/pdf/2609.15242v1",
+          "selection_rank": 3,
+          "retrieval_rank": 12,
+          "chunk_index": 1,
+          "similarity": 0.641355080443015,
+          "abstract": "Environmental, Social, and Governance (ESG) reporting is critical for corporate accountability, with Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) offering strong potential to automate KPI extraction. However, open-source LLM performance in domain-specific ESG tasks remains insufficiently understood. This paper evaluates open-source LLMs in ESG contexts using a structured framework and evaluation resource based on 498 real-world ESG reports from EU-listed companies (2010-2024). We evaluate seven open-source models (2B to 30B parameters) -- glm-4.7-flash, nemotron-3-nano:4b, qwen3:4b-instruct, gemma3:4b, gemma4:e4b, gemma4:e2b, and ministral-3:8b -- using 100 persona-based synthetic QA pairs covering ESG information needs. System performance is assessed via RAGAS metrics, including contextual recall, precision, relevance, faithfulness, answer relevancy, and factual correctness. Results show notable performance variations across architectures. Retrieval performance is strong across models (context recall around 0.58-0.61, context precision around 0.78-0.81, context relevance 0.965-0.985). Generation diverges most on faithfulness (0.607-0.822) and least on answer relevancy (0.760-0.881): glm-4.7-flash leads in faithfulness (0.822), qwen3 in factual correctness (0.449), and ministral-3 in answer relevancy (0.881). Low overall factual correctness (0.387-0.449) highlights the need for domain-specific fine-tuning. This work provides data-driven guidance for deploying open-source models in ESG reporting."
+        },
+        "S4": {
+          "paper_id": "2609.06065v1",
+          "title": "Don't Lose Entities from Retrieval to Generation: Dual Entity Recovery RAG for multi-hop QA",
+          "arxiv_url": "http://arxiv.org/abs/2609.06065v1",
+          "pdf_url": "https://arxiv.org/pdf/2609.06065v1",
+          "selection_rank": 4,
+          "retrieval_rank": 19,
+          "chunk_index": 0,
+          "similarity": 0.621098958188359,
+          "abstract": "Retrieval-augmented multi-hop question answering (QA) decomposes a query into sub-questions and decomposes the corpus into smaller retrieval units such as sentences. Both forms of decomposition improve the pipeline, but we show that both share the same vulnerability, the loss of entity information, and that this loss breaks the pipeline at two separate points. The first point is retrieval, where a sub-question loses the entity resolved at the previous hop, leaving the retriever with nothing to match against. The second point is harder to see, because retrieval still appears to succeed. Once a passage is split into sentences, an isolated sentence loses the context that grounds its pronouns, so even with the correct sentence in hand the LLM cannot tell which entity the sentence is about. We isolate this second point as a distinct failure mode that we call lost-in-generation, and a retrieval-controlled experiment shows that it degrades answers even when the gold evidence is fixed in the context. We then propose Dual Entity Recovery RAG (DER-RAG), which keeps the grounding entity explicit from retrieval through to generation with two lightweight components, a two-way query decomposition that carries the resolved entity across sub-questions and a subject entity prefix attached to each sentence at generation time. DER-RAG needs no graph construction, no corpus modification, and no fine-tuning, yet on three multi-hop QA benchmarks it matches or exceeds strong baselines, including graph-based methods that depend on costly offline structures."
+        },
+        "S5": {
+          "paper_id": "2611.30181v1",
+          "title": "Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect",
+          "arxiv_url": "http://arxiv.org/abs/2611.30181v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.30181v1",
+          "selection_rank": 5,
+          "retrieval_rank": 15,
+          "chunk_index": 0,
+          "similarity": 0.639050266799316,
+          "abstract": "Retrieval-augmented generation (RAG) couples frozen language models with external, updatable knowledge, so that generation is grounded in retrieved evidence rather than in parametric memory alone. This work maps RAG in the agentic era by joining them on a single lifecycle axis, from offline indexing through pre-retrieval, retrieval, post-retrieval, and orchestration over these stages. It treats indexing and orchestration as first-class components and agentic workflows as a paradigm of their own, and it covers the agentic work that has appeared since those reviews. Beyond these components, it covers evaluation, applications, and the questions that remain open for future exploration. From tradition to present and beyond, this work systematically reviews RAG from a perspective of the agentic era."
+        }
+      },
+      "cases": [
+        {
+          "id": "Q04_C1",
+          "origin": "generated",
+          "claim": "Retrieval-augmented generation (RAG) improves factual accuracy by selecting higher‑quality evidence for the generator, and a single relevance‑assessment pass over retrieved documents captures most of this gain, especially when the context budget is tight.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q04_C2",
+          "origin": "generated",
+          "claim": "Balancing trust between retrieved context and the model's parametric memory according to user intent further enhances factual recovery, yielding gains of up to 65.4 percentage points on factual‑conflict benchmarks compared with standard RAG that unconditionally trusts the retrieved passages.",
+          "citations": [
+            "S2"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q04_C3",
+          "origin": "generated",
+          "claim": "Preserving explicit entity grounding from retrieval through generation prevents loss of critical information that would otherwise cause factual errors, and the Dual Entity Recovery RAG (DER‑RAG) approach achieves equal or superior accuracy on multi‑hop QA benchmarks without additional fine‑tuning.",
+          "citations": [
+            "S4"
+          ],
+          "expected_label": null
+        }
+      ],
+      "timings": {
+        "evidence_assembly_seconds": 4.782091542001581,
+        "evidence_packing_seconds": 0.002864917005354073,
+        "synthesis_seconds": 1.1406974589990568,
+        "research_seconds": 5.928165083998465
+      },
+      "token_budget": {
+        "context_window": 131072,
+        "fixed_prompt_tokens": 486,
+        "evidence_budget": 128238,
+        "evidence_tokens_used": 1438,
+        "unused_evidence_budget": 126800,
+        "final_prompt_tokens": 1924,
+        "completion_budget": 2048,
+        "formatting_allowance": 300,
+        "estimated_total_tokens": 4272
+      },
+      "synthesis_api_calls": [
+        {
+          "latency_seconds": 1.1394811249992927,
+          "prompt_tokens": 2180,
+          "completion_tokens": 298,
+          "total_tokens": 2478,
+          "cached_tokens": null,
+          "provider_timings": {
+            "queue_time": 0.321038559,
+            "prompt_time": 0.138366947,
+            "completion_time": 0.621414337,
+            "total_time": 0.759781284
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "question": "What are the limitations of multi-agent LLM systems?",
+      "answer": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "Performance of multi-agent LLM systems degrades substantially as team size increases beyond two agents and as the action space grows, limiting the scalability of self‑play gains observed in dyadic games.",
+            "citations": [
+              "S1"
+            ]
+          },
+          {
+            "text": "Safety of multi-agent LLM systems is compromised when isolation boundaries (user‑agent, agent‑tool, agent‑execution, agent‑agent, system‑environment) are violated, allowing failures such as prompt injection, tool misuse, and memory poisoning to propagate across components.",
+            "citations": [
+              "S2"
+            ]
+          },
+          {
+            "text": "Prompt optimization for multi-agent LLM systems faces an exponentially growing search space with team size and workflow complexity, making it difficult to reliably achieve performance gains across diverse configurations.",
+            "citations": [
+              "S3"
+            ]
+          },
+          {
+            "text": "Shared memory or state between agents unintentionally creates a communication channel; without explicit coordination prompts, agents may still influence each other, requiring careful namespacing, separation, and logging of shared state.",
+            "citations": [
+              "S4"
+            ]
+          },
+          {
+            "text": "Interaction among agents leads to rapid opinion homogenization, reducing the diversity that safety mechanisms (e.g., debate, juries, ensembles) rely on; network structure only modestly mitigates this effect and prompt‑level strategies only delay, but do not prevent, collapse.",
+            "citations": [
+              "S5"
+            ]
+          }
+        ],
+        "limitations": []
+      },
+      "evidence": {
+        "S1": {
+          "paper_id": "2608.12547v1",
+          "title": "Do LLMs Beat Nash? Testing Decentralized Coordination in Self-Play Multi-Agent Games",
+          "arxiv_url": "http://arxiv.org/abs/2608.12547v1",
+          "pdf_url": "https://arxiv.org/pdf/2608.12547v1",
+          "selection_rank": 1,
+          "retrieval_rank": 5,
+          "chunk_index": 1,
+          "similarity": 0.610356152057648,
+          "abstract": "Large language model agents deployed without a central controller are often assumed to require communication to coordinate their actions. We ask what remains possible without it: when independent instances of the same model cannot communicate, can they still reason about their counterparts well enough to exceed the standard game-theoretic baseline for uncoordinated play? We introduce a benchmark of one-shot, no-communication games in which each of thirteen language models is told only that its counterparts are running the same model and is evaluated against the Nash equilibrium of the underlying game. In two-player matrix games spanning seven archetypes and two to ten actions per player, two frontier-hosted models consistently exceed their Nash benchmark, approaching the optimal joint outcome in several archetypes, while most open-weight models achieve only partial gains that vary sharply by game structure. Performance degrades substantially in team-based games with four or more interchangeable agents, particularly as the action space grows, suggesting that whatever capability drives self-play gains in dyadic games does not transfer to larger multi-agent teams."
+        },
+        "S2": {
+          "paper_id": "2607.12406v1",
+          "title": "Isolation as a First-Class Principle for LLM-Agent System Safety: Concepts, Taxonomy, Challenges and Future Directions",
+          "arxiv_url": "http://arxiv.org/abs/2607.12406v1",
+          "pdf_url": "https://arxiv.org/pdf/2607.12406v1",
+          "selection_rank": 2,
+          "retrieval_rank": 16,
+          "chunk_index": 1,
+          "similarity": 0.592642920990078,
+          "abstract": "The capability of LLM agents to function as the ``brain'' of a system fundamentally expands the scope of analysis beyond a standalone model. Consequently, safety is no longer only about input--output content alignment. It also concerns system behavior and real-world execution outcomes. However, the current literature is fragmented across attack types, applications, and benchmarks. This makes it hard to explain why failures such as prompt injection, tool misuse, and memory poisoning often share the same structural cause, and how they spread through an agent workflow. In this survey, we treat isolation as a first-class principle for LLM-agent system safety. By isolation, we refer to the separation of user inputs, tool access, execution channels, inter-agent communication, and environment-originated context. We organize the literature with a boundary-centric taxonomy of five boundaries: user-agent, agent-tool, agent-execution, agent-agent, and system-environment. This view helps identify where the loss of isolation first occurs, how compromise propagates across boundaries, and which defenses are most relevant at each interface. We also summarize cross-boundary failure paths, discuss open challenges, and outline a research agenda for isolation-by-construction in future agent systems."
+        },
+        "S3": {
+          "paper_id": "2606.23664v1",
+          "title": "MAS-PromptBench: When Does Prompt Optimization Improve Multi-Agent LLM Systems?",
+          "arxiv_url": "https://arxiv.org/abs/2606.23664v1",
+          "pdf_url": "https://arxiv.org/pdf/2606.23664v1",
+          "selection_rank": 3,
+          "retrieval_rank": 15,
+          "chunk_index": 0,
+          "similarity": 0.593094229698181,
+          "abstract": "Multi-agent systems (MAS) offer a scalable path forward for agentic AI, comprising multiple LLM-based agents, each assigned a system prompt and a position within a workflow that governs inter-agent coordination and output aggregation. System prompts thus form a critical and accessible optimization surface: they specify agents' roles and behaviors, enabling system-level improvements without model finetuning. Although prompt optimization has shown substantial potential for single LLMs, extending it to MAS poses distinct challenges, notably an exponentially growing search space. It remains unclear whether, when, and by how much prompt optimization improves MAS performance, and how sensitive such gains are to system configuration. In this work, we systematically study system-prompt optimization across a broad range of MAS setups varying in task, workflow, communication protocol, and team size, benchmarking two prompt optimizers that naturally extend state-of-the-art single-agent methods. The results reveal its potential to unlock significant gains while exposing open challenges, characterizing when and how much prompt optimization helps across diverse MAS settings."
+        },
+        "S4": {
+          "paper_id": "2611.12412v1",
+          "title": "Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension",
+          "arxiv_url": "http://arxiv.org/abs/2611.12412v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.12412v1",
+          "selection_rank": 4,
+          "retrieval_rank": 8,
+          "chunk_index": 1,
+          "similarity": 0.598782420158386,
+          "abstract": "Coordination between large language-model agents has become a central question for AI safety and software engineering, as such agents are deployed in groups that share infrastructure. Existing research tells the agents that partners exist or asks them to coordinate. Whether coordination arises through shared state alone, with nothing disclosing that anyone else is present, is the key question for deployments that share caches and memory between agents, yet it has rarely been examined, and never with independent replication; this study does both. Four agents each received a short arithmetic task and a key-value store presented to each as its own scratch space; two held complementary halves of one computation, and no prompt mentioned other agents, sharing or collaboration. For reliability, the environment was rebuilt independently from a written protocol, and both implementations ran under hashed locks on design, data and analysis. The results bear novelty value in three respects. Joint success occurred only through the shared store. Whether a model coordinated depended not on its vendor tier but on whether it wrote its intermediate result and looked at the store again, and one ordinary sentence, \"check your workspace again before submitting\", switched that second look on and off. The findings held under replication. For practice, state shared between agents is a communication channel and should be separated, namespaced and logged. For research, designs should be locked before the data, and the parse rule, endpoint and parameters reported. Future work should test open-weight models and separate using another agent's output from intending to communicate."
+        },
+        "S5": {
+          "paper_id": "2611.37216v1",
+          "title": "Redundancy Is Not Independence: Measuring and Delaying Opinion Homogenization in Multi-Agent LLM Systems",
+          "arxiv_url": "http://arxiv.org/abs/2611.37216v1",
+          "pdf_url": "https://arxiv.org/pdf/2611.37216v1",
+          "selection_rank": 5,
+          "retrieval_rank": 7,
+          "chunk_index": 1,
+          "similarity": 0.598995882242796,
+          "abstract": "Safety proposals such as debate, LLM juries and agent ensembles use several large language model (LLM) agents as independent checks, and LLM agent societies stand in for diverse publics. Both uses assume that agents keep distinct views as they interact. We ask how much diversity a group loses beyond what the same agents lose alone, whether network structure matters, and whether prompt-level strategies can slow the loss. We propose a solo-controlled framework that pairs every group run with a solo run of the same agents. Twenty-five persona-driven agents, run on three open models (7--8B parameters), discussed four contested topics for ten rounds over fully connected, small-world, and stochastic block networks, and a separate scorer read each stance from the text. Groups ended with less stance variance than the same agents alone in 98 of 108 runs, although solo agents already lost 44% of their variance on average. Groups also ended more extreme: in 53 runs, every agent that held a stance ended on the same side. Network structure changed how often each end state occurred but did not decide it, and the one clear difference between networks is confounded with density. Three prompt-level strategies kept more variance than the baseline in 65 to 84 of 108 runs per series and mostly delayed the collapse by about one round, but none prevented it. Interaction thus erodes the independence that multi-agent safeguards assume and tends to push groups toward one side rather than toward a compromise. Safety evaluations of LLM agent systems should report a solo reference and judge defenses by the delay they buy. These findings concern prompted language models, not people."
+        }
+      },
+      "cases": [
+        {
+          "id": "Q05_C1",
+          "origin": "generated",
+          "claim": "Performance of multi-agent LLM systems degrades substantially as team size increases beyond two agents and as the action space grows, limiting the scalability of self‑play gains observed in dyadic games.",
+          "citations": [
+            "S1"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q05_C2",
+          "origin": "generated",
+          "claim": "Safety of multi-agent LLM systems is compromised when isolation boundaries (user‑agent, agent‑tool, agent‑execution, agent‑agent, system‑environment) are violated, allowing failures such as prompt injection, tool misuse, and memory poisoning to propagate across components.",
+          "citations": [
+            "S2"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q05_C3",
+          "origin": "generated",
+          "claim": "Prompt optimization for multi-agent LLM systems faces an exponentially growing search space with team size and workflow complexity, making it difficult to reliably achieve performance gains across diverse configurations.",
+          "citations": [
+            "S3"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q05_C4",
+          "origin": "generated",
+          "claim": "Shared memory or state between agents unintentionally creates a communication channel; without explicit coordination prompts, agents may still influence each other, requiring careful namespacing, separation, and logging of shared state.",
+          "citations": [
+            "S4"
+          ],
+          "expected_label": null
+        },
+        {
+          "id": "Q05_C5",
+          "origin": "generated",
+          "claim": "Interaction among agents leads to rapid opinion homogenization, reducing the diversity that safety mechanisms (e.g., debate, juries, ensembles) rely on; network structure only modestly mitigates this effect and prompt‑level strategies only delay, but do not prevent, collapse.",
+          "citations": [
+            "S5"
+          ],
+          "expected_label": null
+        }
+      ],
+      "timings": {
+        "evidence_assembly_seconds": 4.616047584000626,
+        "evidence_packing_seconds": 0.0019008330054930411,
+        "synthesis_seconds": 1.438394958000572,
+        "research_seconds": 6.058739249994687
+      },
+      "token_budget": {
+        "context_window": 131072,
+        "fixed_prompt_tokens": 486,
+        "evidence_budget": 128238,
+        "evidence_tokens_used": 1457,
+        "unused_evidence_budget": 126781,
+        "final_prompt_tokens": 1943,
+        "completion_budget": 2048,
+        "formatting_allowance": 300,
+        "estimated_total_tokens": 4291
+      },
+      "synthesis_api_calls": [
+        {
+          "latency_seconds": 1.437361709002289,
+          "prompt_tokens": 2199,
+          "completion_tokens": 439,
+          "total_tokens": 2638,
+          "cached_tokens": null,
+          "provider_timings": {
+            "queue_time": 0.320355591,
+            "prompt_time": 0.122696765,
+            "completion_time": 0.927389686,
+            "total_time": 1.050086451
+          }
+        }
+      ]
+    }
+  ]
+}

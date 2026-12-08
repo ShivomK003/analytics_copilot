@@ -1,0 +1,165 @@
+{
+  "model": {
+    "name": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "reasoning_effort": "low",
+    "temperature": 0.0,
+    "max_completion_tokens": 512,
+    "request_delay_seconds": 3
+  },
+  "performance": {
+    "inference_seconds": 1.9252347079964238,
+    "wall_time_seconds": 7.936225290999573,
+    "seconds_per_example": 0.6417449026654746,
+    "examples_per_second": 1.5582515666996652,
+    "token_usage": {
+      "prompt_tokens": 1284,
+      "completion_tokens": 306,
+      "total_tokens": 1590
+    }
+  },
+  "classification_metrics": {
+    "total_examples": 3,
+    "correct_predictions": 3,
+    "accuracy": 1.0,
+    "macro_f1": 0.3333333333333333,
+    "per_class": {
+      "entailment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3
+      },
+      "contradiction": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0
+      },
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "matrix": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "verification_metrics": {
+    "supported_claims": 3,
+    "unsupported_claims": 0,
+    "false_acceptances": 0,
+    "false_rejections": 0,
+    "false_acceptance_rate": null,
+    "false_rejection_rate": 0.0,
+    "verification_accuracy": 1.0
+  },
+  "category_metrics": {
+    "factual_accuracy": {
+      "total": 3,
+      "correct": 3,
+      "incorrect": 0,
+      "accuracy": 1.0
+    }
+  },
+  "misclassifications": [],
+  "predictions": [
+    {
+      "id": "nli_001",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed diffusion policy achieved a success rate of 59% across three simulated robotic assembly tasks."
+        }
+      ],
+      "claim": "The proposed diffusion policy achieved a 59% success rate in simulated assembly tasks.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence states that the diffusion policy achieved a 59% success rate across three simulated robotic assembly tasks, which directly supports the claim that it achieved a 59% success rate in simulated assembly tasks.",
+      "latency_seconds": 0.6977849579998292,
+      "prompt_tokens": 429,
+      "completion_tokens": 118,
+      "total_tokens": 547
+    },
+    {
+      "id": "nli_002",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "We introduce a transformer architecture that combines visual observations with tactile sensor measurements for robotic grasping."
+        }
+      ],
+      "claim": "The architecture integrates visual and tactile information for robotic grasping.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence explicitly states that the transformer architecture combines visual observations with tactile sensor measurements for robotic grasping, directly supporting the claim.",
+      "latency_seconds": 0.4439227499970002,
+      "prompt_tokens": 424,
+      "completion_tokens": 69,
+      "total_tokens": 493
+    },
+    {
+      "id": "nli_003",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Experiments on CIFAR-10 demonstrate that data augmentation improves classification accuracy from 87% to 91%."
+        }
+      ],
+      "claim": "Data augmentation improved CIFAR-10 classification accuracy by four percentage points.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": null,
+      "probabilities": null,
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false,
+      "explanation": "The evidence reports that data augmentation increased CIFAR-10 classification accuracy from 87% to 91%, which is a four percentage‑point improvement, directly supporting the claim.",
+      "latency_seconds": 0.7835269999995944,
+      "prompt_tokens": 431,
+      "completion_tokens": 119,
+      "total_tokens": 550
+    }
+  ],
+  "dataset": {
+    "name": "synthetic_nli_v1.jsonl",
+    "total_examples": 3,
+    "limit": 3
+  }
+}

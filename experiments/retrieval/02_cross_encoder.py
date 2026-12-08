@@ -6,7 +6,7 @@ papers = [
     "Agents coordinate by frequently exchanging messages.",
     "Agents coordinate without exchanging any messages.",
     "Agents coordinate using shared environmental observations.",
-    "Agents communicate through a centralized message broker."
+    "Agents communicate through a centralized message broker.",
 ]
 
 query = "How can AI agents cooperate without exchanging messages?"

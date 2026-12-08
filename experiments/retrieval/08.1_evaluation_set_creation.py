@@ -1,17 +1,16 @@
 import json
 
+
 def fetch_sample_papers():
     with open("experiments/retrieval/real_samples.json", "r", encoding="utf-8") as file:
         data = json.load(file)
 
     return data
 
+
 sample_papers = fetch_sample_papers()
 
-judgments = {
-    paper["paper_id"]: 0
-    for paper in sample_papers
-}
+judgments = {paper["paper_id"]: 0 for paper in sample_papers}
 
 # Highly relevant
 for paper_id in [
@@ -34,14 +33,7 @@ for paper_id in [
 
 assert len(judgments) == 60
 
-evaluation = {
-    "query": "reinforcement learning",
-    "judgments": judgments
-}
+evaluation = {"query": "reinforcement learning", "judgments": judgments}
 
-with open(
-    "experiments/retrieval/relevance_judgments.json",
-    "w",
-    encoding="utf-8"
-) as f:
+with open("experiments/retrieval/relevance_judgments.json", "w", encoding="utf-8") as f:
     json.dump(evaluation, f, indent=2)

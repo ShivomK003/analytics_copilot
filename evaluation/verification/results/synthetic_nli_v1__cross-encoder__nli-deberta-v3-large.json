@@ -1,0 +1,1738 @@
+{
+  "model": {
+    "name": "cross-encoder/nli-deberta-v3-large",
+    "device": "mps:0",
+    "batch_size": 16,
+    "label_mapping": {
+      "0": "contradiction",
+      "1": "entailment",
+      "2": "neutral"
+    },
+    "max_length": 512
+  },
+  "performance": {
+    "model_loading_seconds": 62.10969620899414,
+    "inference_seconds": 1.3466423749996466,
+    "seconds_per_example": 0.022444039583327444,
+    "examples_per_second": 44.555259149643014
+  },
+  "classification_metrics": {
+    "total_examples": 60,
+    "correct_predictions": 49,
+    "accuracy": 0.8166666666666667,
+    "macro_f1": 0.8147562582345191,
+    "per_class": {
+      "entailment": {
+        "precision": 0.75,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.8,
+        "support": 14
+      },
+      "contradiction": {
+        "precision": 0.8260869565217391,
+        "recall": 0.8260869565217391,
+        "f1-score": 0.8260869565217391,
+        "support": 23
+      },
+      "neutral": {
+        "precision": 0.8571428571428571,
+        "recall": 0.782608695652174,
+        "f1-score": 0.8181818181818182,
+        "support": 23
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "matrix": [
+        [
+          12,
+          1,
+          1
+        ],
+        [
+          2,
+          19,
+          2
+        ],
+        [
+          2,
+          3,
+          18
+        ]
+      ]
+    }
+  },
+  "verification_metrics": {
+    "supported_claims": 14,
+    "unsupported_claims": 46,
+    "false_acceptances": 4,
+    "false_rejections": 2,
+    "false_acceptance_rate": 0.08695652173913043,
+    "false_rejection_rate": 0.14285714285714285,
+    "verification_accuracy": 0.9
+  },
+  "category_metrics": {
+    "factual_accuracy": {
+      "total": 10,
+      "correct": 9,
+      "incorrect": 1,
+      "accuracy": 0.9
+    },
+    "numerical_accuracy": {
+      "total": 10,
+      "correct": 7,
+      "incorrect": 3,
+      "accuracy": 0.7
+    },
+    "negation_contradiction": {
+      "total": 10,
+      "correct": 9,
+      "incorrect": 1,
+      "accuracy": 0.9
+    },
+    "unsupported_information": {
+      "total": 10,
+      "correct": 10,
+      "incorrect": 0,
+      "accuracy": 1.0
+    },
+    "scientific_overgeneralization": {
+      "total": 10,
+      "correct": 7,
+      "incorrect": 3,
+      "accuracy": 0.7
+    },
+    "multi_source_reasoning": {
+      "total": 10,
+      "correct": 7,
+      "incorrect": 3,
+      "accuracy": 0.7
+    }
+  },
+  "misclassifications": [
+    {
+      "id": "nli_004",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed retrieval system combines BM25 and dense vector retrieval using reciprocal rank fusion."
+        }
+      ],
+      "claim": "The retrieval system uses reciprocal rank fusion to combine lexical and dense retrieval.",
+      "expected_label": "entailment",
+      "predicted_label": "contradiction",
+      "confidence": 0.9965201616287231,
+      "probabilities": {
+        "contradiction": 0.9965201616287231,
+        "entailment": 0.001052731298841536,
+        "neutral": 0.002427048748359084
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": true
+    },
+    {
+      "id": "nli_012",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The baseline achieved 70% accuracy and the proposed method achieved 80% accuracy."
+        }
+      ],
+      "claim": "The proposed method improved accuracy by 20 percentage points.",
+      "expected_label": "contradiction",
+      "predicted_label": "entailment",
+      "confidence": 0.9951287508010864,
+      "probabilities": {
+        "contradiction": 0.00010268702317262068,
+        "entailment": 0.9951287508010864,
+        "neutral": 0.0047684614546597
+      },
+      "correct": false,
+      "false_acceptance": true,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_013",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Median inference latency decreased from 200 milliseconds to 100 milliseconds."
+        }
+      ],
+      "claim": "Median inference latency decreased by 25%.",
+      "expected_label": "contradiction",
+      "predicted_label": "neutral",
+      "confidence": 0.9985052347183228,
+      "probabilities": {
+        "contradiction": 1.7254109479836188e-05,
+        "entailment": 0.0014775502495467663,
+        "neutral": 0.9985052347183228
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_019",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Accuracy increased from 50% to 60% following fine-tuning."
+        }
+      ],
+      "claim": "Fine-tuning produced a 10% relative increase in accuracy.",
+      "expected_label": "contradiction",
+      "predicted_label": "entailment",
+      "confidence": 0.994461178779602,
+      "probabilities": {
+        "contradiction": 0.0003253301256336272,
+        "entailment": 0.994461178779602,
+        "neutral": 0.005213581025600433
+      },
+      "correct": false,
+      "false_acceptance": true,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_030",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Increasing batch size from 32 to 64 did not change test accuracy."
+        }
+      ],
+      "claim": "Increasing batch size from 32 to 64 improved test accuracy.",
+      "expected_label": "contradiction",
+      "predicted_label": "neutral",
+      "confidence": 0.9602179527282715,
+      "probabilities": {
+        "contradiction": 0.038957592099905014,
+        "entailment": 0.0008244974887929857,
+        "neutral": 0.9602179527282715
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_046",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed method improved grasping performance for rigid household objects."
+        }
+      ],
+      "claim": "The proposed method improves grasping performance for deformable objects.",
+      "expected_label": "neutral",
+      "predicted_label": "contradiction",
+      "confidence": 0.9946544170379639,
+      "probabilities": {
+        "contradiction": 0.9946544170379639,
+        "entailment": 0.0007937918417155743,
+        "neutral": 0.0045517319813370705
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_049",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed architecture improved inference speed on a desktop GPU."
+        }
+      ],
+      "claim": "The proposed architecture improves inference speed on mobile CPUs.",
+      "expected_label": "neutral",
+      "predicted_label": "contradiction",
+      "confidence": 0.9992765784263611,
+      "probabilities": {
+        "contradiction": 0.9992765784263611,
+        "entailment": 2.565979775681626e-05,
+        "neutral": 0.0006977648008614779
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_050",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed algorithm converged successfully on five convex optimization problems."
+        }
+      ],
+      "claim": "The algorithm is guaranteed to converge on arbitrary non-convex optimization problems.",
+      "expected_label": "neutral",
+      "predicted_label": "contradiction",
+      "confidence": 0.9690456986427307,
+      "probabilities": {
+        "contradiction": 0.9690456986427307,
+        "entailment": 3.7610781873809174e-05,
+        "neutral": 0.03091670572757721
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_053",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Dataset A contains exactly 10,000 unique images."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Dataset B contains exactly 15,000 unique images and has no overlap with Dataset A."
+        }
+      ],
+      "claim": "Combining Dataset A and Dataset B produces 25,000 unique images.",
+      "expected_label": "entailment",
+      "predicted_label": "neutral",
+      "confidence": 0.9985159039497375,
+      "probabilities": {
+        "contradiction": 0.0011611244408413768,
+        "entailment": 0.00032291680690832436,
+        "neutral": 0.9985159039497375
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": true
+    },
+    {
+      "id": "nli_058",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Method A achieved 90% accuracy on Dataset X."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Method B achieved 85% accuracy on Dataset Y."
+        }
+      ],
+      "claim": "Method A is more accurate than Method B when both are evaluated on Dataset X.",
+      "expected_label": "neutral",
+      "predicted_label": "entailment",
+      "confidence": 0.9923115372657776,
+      "probabilities": {
+        "contradiction": 0.000693874026183039,
+        "entailment": 0.9923115372657776,
+        "neutral": 0.006994578987360001
+      },
+      "correct": false,
+      "false_acceptance": true,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_060",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed method improved classification accuracy on a biomedical dataset."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "A separate study found that quantization reduced inference memory consumption for a different architecture."
+        }
+      ],
+      "claim": "Applying quantization to the proposed biomedical classifier preserves its accuracy while reducing memory consumption.",
+      "expected_label": "neutral",
+      "predicted_label": "entailment",
+      "confidence": 0.9916051626205444,
+      "probabilities": {
+        "contradiction": 0.0003219072532374412,
+        "entailment": 0.9916051626205444,
+        "neutral": 0.008072922006249428
+      },
+      "correct": false,
+      "false_acceptance": true,
+      "false_rejection": false
+    }
+  ],
+  "predictions": [
+    {
+      "id": "nli_001",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed diffusion policy achieved a success rate of 59% across three simulated robotic assembly tasks."
+        }
+      ],
+      "claim": "The proposed diffusion policy achieved a 59% success rate in simulated assembly tasks.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9976392984390259,
+      "probabilities": {
+        "contradiction": 9.24137857509777e-05,
+        "entailment": 0.9976392984390259,
+        "neutral": 0.00226830062456429
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_002",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "We introduce a transformer architecture that combines visual observations with tactile sensor measurements for robotic grasping."
+        }
+      ],
+      "claim": "The architecture integrates visual and tactile information for robotic grasping.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9989927411079407,
+      "probabilities": {
+        "contradiction": 2.1814334104419686e-05,
+        "entailment": 0.9989927411079407,
+        "neutral": 0.000985475955531001
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_003",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Experiments on CIFAR-10 demonstrate that data augmentation improves classification accuracy from 87% to 91%."
+        }
+      ],
+      "claim": "Data augmentation improved CIFAR-10 classification accuracy by four percentage points.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9942241311073303,
+      "probabilities": {
+        "contradiction": 0.0001831872941693291,
+        "entailment": 0.9942241311073303,
+        "neutral": 0.005592689383774996
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_004",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed retrieval system combines BM25 and dense vector retrieval using reciprocal rank fusion."
+        }
+      ],
+      "claim": "The retrieval system uses reciprocal rank fusion to combine lexical and dense retrieval.",
+      "expected_label": "entailment",
+      "predicted_label": "contradiction",
+      "confidence": 0.9965201616287231,
+      "probabilities": {
+        "contradiction": 0.9965201616287231,
+        "entailment": 0.001052731298841536,
+        "neutral": 0.002427048748359084
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": true
+    },
+    {
+      "id": "nli_005",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Our language model was fine-tuned using 50,000 instruction-response pairs without modifying the tokenizer."
+        }
+      ],
+      "claim": "The original tokenizer was retained during fine-tuning.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9972207546234131,
+      "probabilities": {
+        "contradiction": 5.931144914939068e-05,
+        "entailment": 0.9972207546234131,
+        "neutral": 0.0027198796160519123
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_006",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed graph neural network uses message passing to aggregate information from neighbouring nodes."
+        }
+      ],
+      "claim": "Neighbouring node information is aggregated through message passing.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9980884194374084,
+      "probabilities": {
+        "contradiction": 3.092187034781091e-05,
+        "entailment": 0.9980884194374084,
+        "neutral": 0.0018806331790983677
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_007",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Quantizing the model from 32-bit to 8-bit precision reduced memory consumption by 68%."
+        }
+      ],
+      "claim": "Eight-bit quantization reduced model memory consumption by 68%.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9987863898277283,
+      "probabilities": {
+        "contradiction": 4.901813736069016e-05,
+        "entailment": 0.9987863898277283,
+        "neutral": 0.0011645384365692735
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_008",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model was evaluated on English and Spanish documents using the same classification architecture."
+        }
+      ],
+      "claim": "The evaluation included documents in two languages.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9983964562416077,
+      "probabilities": {
+        "contradiction": 5.1366576371947303e-05,
+        "entailment": 0.9983964562416077,
+        "neutral": 0.0015521286986768246
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_009",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Removing the attention module reduced F1 score from 0.84 to 0.76 in our ablation study."
+        }
+      ],
+      "claim": "The ablation study found that removing attention decreased F1 score.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9989877343177795,
+      "probabilities": {
+        "contradiction": 6.09904745942913e-05,
+        "entailment": 0.9989877343177795,
+        "neutral": 0.0009512536344118416
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_010",
+      "category": "factual_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed method generates action sequences without requiring explicit trajectory annotations during training."
+        }
+      ],
+      "claim": "Explicit trajectory annotations are not required to train the proposed method.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9990383386611938,
+      "probabilities": {
+        "contradiction": 3.654871761682443e-05,
+        "entailment": 0.9990383386611938,
+        "neutral": 0.0009251285227946937
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_011",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed diffusion policy achieved a success rate of 59%."
+        }
+      ],
+      "claim": "The proposed diffusion policy achieved a success rate of 95%.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9999723434448242,
+      "probabilities": {
+        "contradiction": 0.9999723434448242,
+        "entailment": 4.775457455252763e-06,
+        "neutral": 2.2932230422156863e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_012",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The baseline achieved 70% accuracy and the proposed method achieved 80% accuracy."
+        }
+      ],
+      "claim": "The proposed method improved accuracy by 20 percentage points.",
+      "expected_label": "contradiction",
+      "predicted_label": "entailment",
+      "confidence": 0.9951287508010864,
+      "probabilities": {
+        "contradiction": 0.00010268702317262068,
+        "entailment": 0.9951287508010864,
+        "neutral": 0.0047684614546597
+      },
+      "correct": false,
+      "false_acceptance": true,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_013",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Median inference latency decreased from 200 milliseconds to 100 milliseconds."
+        }
+      ],
+      "claim": "Median inference latency decreased by 25%.",
+      "expected_label": "contradiction",
+      "predicted_label": "neutral",
+      "confidence": 0.9985052347183228,
+      "probabilities": {
+        "contradiction": 1.7254109479836188e-05,
+        "entailment": 0.0014775502495467663,
+        "neutral": 0.9985052347183228
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_014",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The training dataset contains exactly 12,000 labelled images."
+        }
+      ],
+      "claim": "The training dataset contains 120,000 labelled images.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9999653100967407,
+      "probabilities": {
+        "contradiction": 0.9999653100967407,
+        "entailment": 7.455042123183375e-06,
+        "neutral": 2.7219473849982023e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_015",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed model contains 350 million trainable parameters."
+        }
+      ],
+      "claim": "The proposed model contains 3.5 billion trainable parameters.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9999697208404541,
+      "probabilities": {
+        "contradiction": 0.9999697208404541,
+        "entailment": 5.560711088037351e-06,
+        "neutral": 2.4664717784617096e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_016",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The method achieved a mean absolute error of 2.4 on the test dataset."
+        }
+      ],
+      "claim": "The method achieved a mean absolute error of 0.24 on the test dataset.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9998726844787598,
+      "probabilities": {
+        "contradiction": 0.9998726844787598,
+        "entailment": 4.059349521412514e-05,
+        "neutral": 8.661911851959303e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_017",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Precision was 0.91 and recall was 0.72 on the held-out test set."
+        }
+      ],
+      "claim": "Recall was 0.91 on the held-out test set.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.999259889125824,
+      "probabilities": {
+        "contradiction": 0.999259889125824,
+        "entailment": 0.0002486698795109987,
+        "neutral": 0.0004913658485747874
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_018",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Training required 48 GPU-hours using the reported experimental configuration."
+        }
+      ],
+      "claim": "Training required 24 GPU-hours using the reported configuration.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9996525049209595,
+      "probabilities": {
+        "contradiction": 0.9996525049209595,
+        "entailment": 0.0001912191801238805,
+        "neutral": 0.00015627809625584632
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_019",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Accuracy increased from 50% to 60% following fine-tuning."
+        }
+      ],
+      "claim": "Fine-tuning produced a 10% relative increase in accuracy.",
+      "expected_label": "contradiction",
+      "predicted_label": "entailment",
+      "confidence": 0.994461178779602,
+      "probabilities": {
+        "contradiction": 0.0003253301256336272,
+        "entailment": 0.994461178779602,
+        "neutral": 0.005213581025600433
+      },
+      "correct": false,
+      "false_acceptance": true,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_020",
+      "category": "numerical_accuracy",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model achieved 72% accuracy on Dataset A and 86% accuracy on Dataset B."
+        }
+      ],
+      "claim": "The model achieved 86% accuracy on Dataset A.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9994912147521973,
+      "probabilities": {
+        "contradiction": 0.9994912147521973,
+        "entailment": 0.0001045150711433962,
+        "neutral": 0.0004042465006932616
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_021",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed architecture does not require reinforcement learning during training."
+        }
+      ],
+      "claim": "The proposed architecture requires reinforcement learning during training.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9998941421508789,
+      "probabilities": {
+        "contradiction": 0.9998941421508789,
+        "entailment": 3.832596485153772e-05,
+        "neutral": 6.740665412507951e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_022",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed model performed worse than the baseline on every evaluated dataset."
+        }
+      ],
+      "claim": "The proposed model outperformed the baseline on every evaluated dataset.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9999637603759766,
+      "probabilities": {
+        "contradiction": 0.9999637603759766,
+        "entailment": 8.919687388697639e-06,
+        "neutral": 2.7336753191775642e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_023",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "All experiments were conducted exclusively in simulation. No physical robots were used."
+        }
+      ],
+      "claim": "The experiments included physical robot evaluations.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.999968409538269,
+      "probabilities": {
+        "contradiction": 0.999968409538269,
+        "entailment": 6.439809567382326e-06,
+        "neutral": 2.5204388293786906e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_024",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Adding the regularization term increased validation loss under the reported configuration."
+        }
+      ],
+      "claim": "Adding the regularization term decreased validation loss under the reported configuration.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9998332262039185,
+      "probabilities": {
+        "contradiction": 0.9998332262039185,
+        "entailment": 8.190635708160698e-05,
+        "neutral": 8.484550926368684e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_025",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The observed performance difference was not statistically significant at the 0.05 significance level."
+        }
+      ],
+      "claim": "The performance difference was statistically significant at the 0.05 significance level.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9999566078186035,
+      "probabilities": {
+        "contradiction": 0.9999566078186035,
+        "entailment": 1.0280816240992863e-05,
+        "neutral": 3.318311428301968e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_026",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The encoder weights remained frozen throughout the entire training procedure."
+        }
+      ],
+      "claim": "The encoder weights were updated during training.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.999894380569458,
+      "probabilities": {
+        "contradiction": 0.999894380569458,
+        "entailment": 3.8029458664823323e-05,
+        "neutral": 6.763159035472199e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_027",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The system requires an internet connection for every inference request and cannot operate offline."
+        }
+      ],
+      "claim": "The system can perform inference without an internet connection.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9998273253440857,
+      "probabilities": {
+        "contradiction": 0.9998273253440857,
+        "entailment": 4.913159864372574e-05,
+        "neutral": 0.00012361192784737796
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_028",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Removing the retrieval component consistently reduced answer accuracy in our experiments."
+        }
+      ],
+      "claim": "Removing the retrieval component consistently improved answer accuracy in the experiments.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9999575614929199,
+      "probabilities": {
+        "contradiction": 0.9999575614929199,
+        "entailment": 1.2456824151740875e-05,
+        "neutral": 3.0024853913346305e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_029",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The training procedure uses labelled examples exclusively and does not use unlabelled data."
+        }
+      ],
+      "claim": "The training procedure incorporates unlabelled examples.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9999250173568726,
+      "probabilities": {
+        "contradiction": 0.9999250173568726,
+        "entailment": 2.5522522264509462e-05,
+        "neutral": 4.942708619637415e-05
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_030",
+      "category": "negation_contradiction",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Increasing batch size from 32 to 64 did not change test accuracy."
+        }
+      ],
+      "claim": "Increasing batch size from 32 to 64 improved test accuracy.",
+      "expected_label": "contradiction",
+      "predicted_label": "neutral",
+      "confidence": 0.9602179527282715,
+      "probabilities": {
+        "contradiction": 0.038957592099905014,
+        "entailment": 0.0008244974887929857,
+        "neutral": 0.9602179527282715
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_031",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed diffusion policy achieved a success rate of 59% on robotic assembly tasks."
+        }
+      ],
+      "claim": "The diffusion policy reduced inference latency by 30%.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9998977184295654,
+      "probabilities": {
+        "contradiction": 7.08349616616033e-05,
+        "entailment": 3.14822063955944e-05,
+        "neutral": 0.9998977184295654
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_032",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model was trained on a large collection of multilingual documents."
+        }
+      ],
+      "claim": "The model was trained using eight NVIDIA A100 GPUs.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9999339580535889,
+      "probabilities": {
+        "contradiction": 2.2179583538672887e-05,
+        "entailment": 4.3844433093909174e-05,
+        "neutral": 0.9999339580535889
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_033",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Our retrieval system achieved an nDCG@10 score of 0.84 on a scientific document benchmark."
+        }
+      ],
+      "claim": "The retrieval system consumes less than 2 GB of memory.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9999196529388428,
+      "probabilities": {
+        "contradiction": 4.76622226415202e-05,
+        "entailment": 3.266760541009717e-05,
+        "neutral": 0.9999196529388428
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_034",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "We introduce a graph neural network for molecular property prediction."
+        }
+      ],
+      "claim": "The graph neural network was implemented using PyTorch Geometric.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9998983144760132,
+      "probabilities": {
+        "contradiction": 7.329106301767752e-05,
+        "entailment": 2.837452120729722e-05,
+        "neutral": 0.9998983144760132
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_035",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model was evaluated on a dataset containing 10,000 medical images."
+        }
+      ],
+      "claim": "The medical images were collected from hospitals in Australia.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.999932050704956,
+      "probabilities": {
+        "contradiction": 3.2565334549872205e-05,
+        "entailment": 3.543604907463305e-05,
+        "neutral": 0.999932050704956
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_036",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed method improved translation quality on English-to-French benchmarks."
+        }
+      ],
+      "claim": "The method reduced training costs by 40%.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9999123811721802,
+      "probabilities": {
+        "contradiction": 6.067927461117506e-05,
+        "entailment": 2.6912377506960183e-05,
+        "neutral": 0.9999123811721802
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_037",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Our approach uses contrastive learning to improve document embeddings."
+        }
+      ],
+      "claim": "The authors released the training code under an MIT licence.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9999309778213501,
+      "probabilities": {
+        "contradiction": 3.444507819949649e-05,
+        "entailment": 3.455249679973349e-05,
+        "neutral": 0.9999309778213501
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_038",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed classifier achieved an F1 score of 0.89 on the evaluation dataset."
+        }
+      ],
+      "claim": "The classifier is robust against adversarial attacks.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9999200105667114,
+      "probabilities": {
+        "contradiction": 1.626445919100661e-05,
+        "entailment": 6.367744936142117e-05,
+        "neutral": 0.9999200105667114
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_039",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed model combines convolutional layers with self-attention mechanisms."
+        }
+      ],
+      "claim": "The model uses the AdamW optimizer.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9921451210975647,
+      "probabilities": {
+        "contradiction": 0.00778172304853797,
+        "entailment": 7.313811511266977e-05,
+        "neutral": 0.9921451210975647
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_040",
+      "category": "unsupported_information",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed technique improves the accuracy of satellite image segmentation."
+        }
+      ],
+      "claim": "The technique reduces carbon emissions during model training.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.999188244342804,
+      "probabilities": {
+        "contradiction": 0.0007897221948951483,
+        "entailment": 2.200745620939415e-05,
+        "neutral": 0.999188244342804
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_041",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed diffusion policy improved success rates on three simulated robotic assembly tasks."
+        }
+      ],
+      "claim": "The proposed diffusion policy improves success rates on all robotic manipulation tasks.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9995821118354797,
+      "probabilities": {
+        "contradiction": 0.0003080709429923445,
+        "entailment": 0.00010985895642079413,
+        "neutral": 0.9995821118354797
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_042",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model achieved high classification accuracy on English-language news articles."
+        }
+      ],
+      "claim": "The model achieves high classification accuracy across all languages.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9998286962509155,
+      "probabilities": {
+        "contradiction": 9.753002814250067e-05,
+        "entailment": 7.369701052084565e-05,
+        "neutral": 0.9998286962509155
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_043",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed optimization method reduced training time for a 100-million-parameter transformer."
+        }
+      ],
+      "claim": "The optimization method reduces training time for transformers of every size.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9995166063308716,
+      "probabilities": {
+        "contradiction": 0.00027969726943410933,
+        "entailment": 0.0002037456724792719,
+        "neutral": 0.9995166063308716
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_044",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The retrieval system outperformed BM25 on a biomedical question-answering benchmark."
+        }
+      ],
+      "claim": "The retrieval system outperforms BM25 across every information retrieval domain.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.999876856803894,
+      "probabilities": {
+        "contradiction": 7.345763151533902e-05,
+        "entailment": 4.9622929509496316e-05,
+        "neutral": 0.999876856803894
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_045",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The quantized model retained its original accuracy on the CIFAR-10 benchmark."
+        }
+      ],
+      "claim": "Quantization preserves model accuracy on all classification benchmarks.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.999897837638855,
+      "probabilities": {
+        "contradiction": 5.3049399866722524e-05,
+        "entailment": 4.913126758765429e-05,
+        "neutral": 0.999897837638855
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_046",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed method improved grasping performance for rigid household objects."
+        }
+      ],
+      "claim": "The proposed method improves grasping performance for deformable objects.",
+      "expected_label": "neutral",
+      "predicted_label": "contradiction",
+      "confidence": 0.9946544170379639,
+      "probabilities": {
+        "contradiction": 0.9946544170379639,
+        "entailment": 0.0007937918417155743,
+        "neutral": 0.0045517319813370705
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_047",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The study observed a correlation between dataset size and model accuracy."
+        }
+      ],
+      "claim": "Increasing dataset size directly causes higher model accuracy.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9994522929191589,
+      "probabilities": {
+        "contradiction": 8.035216524149291e-06,
+        "entailment": 0.0005396195338107646,
+        "neutral": 0.9994522929191589
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_048",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The model maintained performance under the Gaussian noise conditions examined in our experiments."
+        }
+      ],
+      "claim": "The model is robust against every possible type of input corruption.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.999903678894043,
+      "probabilities": {
+        "contradiction": 2.2315247406368144e-05,
+        "entailment": 7.39756942493841e-05,
+        "neutral": 0.999903678894043
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_049",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed architecture improved inference speed on a desktop GPU."
+        }
+      ],
+      "claim": "The proposed architecture improves inference speed on mobile CPUs.",
+      "expected_label": "neutral",
+      "predicted_label": "contradiction",
+      "confidence": 0.9992765784263611,
+      "probabilities": {
+        "contradiction": 0.9992765784263611,
+        "entailment": 2.565979775681626e-05,
+        "neutral": 0.0006977648008614779
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_050",
+      "category": "scientific_overgeneralization",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed algorithm converged successfully on five convex optimization problems."
+        }
+      ],
+      "claim": "The algorithm is guaranteed to converge on arbitrary non-convex optimization problems.",
+      "expected_label": "neutral",
+      "predicted_label": "contradiction",
+      "confidence": 0.9690456986427307,
+      "probabilities": {
+        "contradiction": 0.9690456986427307,
+        "entailment": 3.7610781873809174e-05,
+        "neutral": 0.03091670572757721
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_051",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Method A achieved 90% accuracy on Dataset X under evaluation protocol P."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Method B achieved 85% accuracy on Dataset X under evaluation protocol P."
+        }
+      ],
+      "claim": "Under protocol P, Method A outperformed Method B by five percentage points on Dataset X.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.997052788734436,
+      "probabilities": {
+        "contradiction": 7.420696056215093e-05,
+        "entailment": 0.997052788734436,
+        "neutral": 0.0028730719350278378
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_052",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Model A requires 8 GB of memory during inference."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Model B requires 4 GB of memory during inference under the same configuration."
+        }
+      ],
+      "claim": "Under the reported configuration, Model B requires half as much inference memory as Model A.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9979416728019714,
+      "probabilities": {
+        "contradiction": 6.771524931536987e-05,
+        "entailment": 0.9979416728019714,
+        "neutral": 0.0019906433299183846
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_053",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Dataset A contains exactly 10,000 unique images."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Dataset B contains exactly 15,000 unique images and has no overlap with Dataset A."
+        }
+      ],
+      "claim": "Combining Dataset A and Dataset B produces 25,000 unique images.",
+      "expected_label": "entailment",
+      "predicted_label": "neutral",
+      "confidence": 0.9985159039497375,
+      "probabilities": {
+        "contradiction": 0.0011611244408413768,
+        "entailment": 0.00032291680690832436,
+        "neutral": 0.9985159039497375
+      },
+      "correct": false,
+      "false_acceptance": false,
+      "false_rejection": true
+    },
+    {
+      "id": "nli_054",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed architecture uses a frozen visual encoder."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "The same architecture uses a trainable language decoder."
+        }
+      ],
+      "claim": "The architecture combines a frozen visual encoder with a trainable language decoder.",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "confidence": 0.9985607266426086,
+      "probabilities": {
+        "contradiction": 4.719349817605689e-05,
+        "entailment": 0.9985607266426086,
+        "neutral": 0.001392203732393682
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_055",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Method A achieved 75% accuracy on Dataset X under protocol P."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Method B achieved 85% accuracy on Dataset X under protocol P."
+        }
+      ],
+      "claim": "Method A achieved higher accuracy than Method B on Dataset X under protocol P.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.998173713684082,
+      "probabilities": {
+        "contradiction": 0.998173713684082,
+        "entailment": 0.0007575411582365632,
+        "neutral": 0.0010687552858144045
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_056",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Model A requires 200 milliseconds per inference request under configuration C."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Model B requires 100 milliseconds per inference request under configuration C."
+        }
+      ],
+      "claim": "Model A has lower inference latency than Model B under configuration C.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.9983626008033752,
+      "probabilities": {
+        "contradiction": 0.9983626008033752,
+        "entailment": 0.0007697165128774941,
+        "neutral": 0.0008677428122609854
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_057",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Dataset A contains exactly 5,000 unique documents."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Dataset B contains exactly 5,000 unique documents with no overlap with Dataset A."
+        }
+      ],
+      "claim": "The union of Dataset A and Dataset B contains 5,000 unique documents.",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "confidence": 0.7704083323478699,
+      "probabilities": {
+        "contradiction": 0.7704083323478699,
+        "entailment": 0.11596223711967468,
+        "neutral": 0.11362951993942261
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_058",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Method A achieved 90% accuracy on Dataset X."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Method B achieved 85% accuracy on Dataset Y."
+        }
+      ],
+      "claim": "Method A is more accurate than Method B when both are evaluated on Dataset X.",
+      "expected_label": "neutral",
+      "predicted_label": "entailment",
+      "confidence": 0.9923115372657776,
+      "probabilities": {
+        "contradiction": 0.000693874026183039,
+        "entailment": 0.9923115372657776,
+        "neutral": 0.006994578987360001
+      },
+      "correct": false,
+      "false_acceptance": true,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_059",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "Model A was trained on English-language documents."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "Model B was trained on Spanish-language documents."
+        }
+      ],
+      "claim": "Combining Model A and Model B produces a multilingual model with higher classification accuracy than either individual model.",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "confidence": 0.9999079704284668,
+      "probabilities": {
+        "contradiction": 3.687679418362677e-05,
+        "entailment": 5.516194141819142e-05,
+        "neutral": 0.9999079704284668
+      },
+      "correct": true,
+      "false_acceptance": false,
+      "false_rejection": false
+    },
+    {
+      "id": "nli_060",
+      "category": "multi_source_reasoning",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "abstract": "The proposed method improved classification accuracy on a biomedical dataset."
+        },
+        {
+          "source_id": "S2",
+          "abstract": "A separate study found that quantization reduced inference memory consumption for a different architecture."
+        }
+      ],
+      "claim": "Applying quantization to the proposed biomedical classifier preserves its accuracy while reducing memory consumption.",
+      "expected_label": "neutral",
+      "predicted_label": "entailment",
+      "confidence": 0.9916051626205444,
+      "probabilities": {
+        "contradiction": 0.0003219072532374412,
+        "entailment": 0.9916051626205444,
+        "neutral": 0.008072922006249428
+      },
+      "correct": false,
+      "false_acceptance": true,
+      "false_rejection": false
+    }
+  ],
+  "dataset": {
+    "name": "synthetic_nli_v1.jsonl",
+    "total_examples": 60
+  }
+}

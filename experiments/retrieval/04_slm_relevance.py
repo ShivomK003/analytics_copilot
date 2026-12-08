@@ -2,14 +2,8 @@ import json
 
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-
-tokenizer = AutoTokenizer.from_pretrained(
-    "google/flan-t5-small"
-)
-model = AutoModelForSeq2SeqLM.from_pretrained(
-    "google/flan-t5-small",
-    device_map="auto"
-)
+tokenizer = AutoTokenizer.from_pretrained("google/flan-t5-small")
+model = AutoModelForSeq2SeqLM.from_pretrained("google/flan-t5-small", device_map="auto")
 
 with open("experiments/retrieval/relevance_eval.json", "r", encoding="utf-8") as file:
     data = json.load(file)
@@ -32,5 +26,7 @@ for query_data in data:
 
         outputs = model.generate(**inputs, max_new_tokens=5, do_sample=False)
         print(f"For document: {document['text']}")
-        print("SLM Relevance Output: ",tokenizer.decode(outputs[0], skip_special_tokens=True))
-
+        print(
+            "SLM Relevance Output: ",
+            tokenizer.decode(outputs[0], skip_special_tokens=True),
+        )

@@ -1,4 +1,3 @@
-
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -14,9 +13,7 @@ class AgentState(TypedDict):
 def process_question(state: AgentState) -> dict:
     question = state["question"]
 
-    return {
-        "response": f"You asked: {question}"
-    }
+    return {"response": f"You asked: {question}"}
 
 
 builder = StateGraph(AgentState)
@@ -29,10 +26,7 @@ builder.add_edge("process_question", END)
 graph = builder.compile()
 
 
-initial_state = {
-    "question": "What is retrieval-augmented generation?",
-    "response": ""
-}
+initial_state = {"question": "What is retrieval-augmented generation?", "response": ""}
 
 
 print("/n --- STATE UPDATES ---")

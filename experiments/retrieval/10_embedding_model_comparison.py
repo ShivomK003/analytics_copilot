@@ -1,4 +1,3 @@
-
 import gc
 import json
 import time
@@ -6,10 +5,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sentence_transformers import SentenceTransformer
-
 from retrieval_utils import ndcg_at_k, precision_at_k, recall_at_k
-
+from sentence_transformers import SentenceTransformer
 
 DATA_DIR = Path(__file__).resolve().parent
 
@@ -26,10 +23,7 @@ with open(DATA_DIR / "multi_query_judgments.json", encoding="utf-8") as f:
     queries = json.load(f)["queries"]
 
 paper_ids = [paper["paper_id"] for paper in papers]
-documents = [
-    f"{paper['title']}\n\n{paper['abstract']}"
-    for paper in papers
-]
+documents = [f"{paper['title']}\n\n{paper['abstract']}" for paper in papers]
 
 query_texts = [query["query"] for query in queries]
 
@@ -52,8 +46,7 @@ for label, model_name in MODELS.items():
     max_tokens = model.max_seq_length
 
     token_lengths = [
-        len(tokenizer.encode(doc, add_special_tokens=True))
-        for doc in documents
+        len(tokenizer.encode(doc, add_special_tokens=True)) for doc in documents
     ]
 
     truncated = sum(length > max_tokens for length in token_lengths)
@@ -97,22 +90,26 @@ for label, model_name in MODELS.items():
 
         judgments = query["judgments"]
 
-        metrics.append({
-            "model": label,
-            "query_id": query["id"],
-            "P@10": precision_at_k(results, judgments, k=10),
-            "R@10": recall_at_k(results, judgments, k=10),
-            "NDCG@10": ndcg_at_k(results, judgments, k=10),
-        })
+        metrics.append(
+            {
+                "model": label,
+                "query_id": query["id"],
+                "P@10": precision_at_k(results, judgments, k=10),
+                "R@10": recall_at_k(results, judgments, k=10),
+                "NDCG@10": ndcg_at_k(results, judgments, k=10),
+            }
+        )
 
-    performance.append({
-        "model": label,
-        "load_seconds": load_seconds,
-        "document_seconds": document_seconds,
-        "query_seconds": query_seconds,
-        "truncated_documents": truncated,
-        "dimensions": model.get_sentence_embedding_dimension(),
-    })
+    performance.append(
+        {
+            "model": label,
+            "load_seconds": load_seconds,
+            "document_seconds": document_seconds,
+            "query_seconds": query_seconds,
+            "truncated_documents": truncated,
+            "dimensions": model.get_sentence_embedding_dimension(),
+        }
+    )
 
     del model, document_embeddings, query_embeddings
     gc.collect()
@@ -126,10 +123,7 @@ print(metrics_df.round(3).to_string(index=False))
 
 print("\nMEAN RETRIEVAL METRICS")
 print(
-    metrics_df.groupby("model")[["P@10", "R@10", "NDCG@10"]]
-    .mean()
-    .round(3)
-    .to_string()
+    metrics_df.groupby("model")[["P@10", "R@10", "NDCG@10"]].mean().round(3).to_string()
 )
 
 print("\nMODEL PERFORMANCE")
