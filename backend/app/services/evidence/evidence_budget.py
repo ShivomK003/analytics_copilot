@@ -5,16 +5,15 @@ TokenCounter = Callable[[str], int]
 
 DEFAULT_RECOMMENDATION_LIMIT = 5
 
-def format_evidence(
-    paper: dict[str, Any],
-    source_id: str
-) -> str:
+
+def format_evidence(paper: dict[str, Any], source_id: str) -> str:
     return (
         f"[{source_id}]\n"
         f"Paper ID: {paper['paper_id']}\n"
         f"Title: {paper['title']}\n"
         f"Abstract: {paper['abstract']}"
     )
+
 
 def pack_primary_evidence(
     papers: list[dict[str, Any]],
@@ -38,12 +37,13 @@ def pack_primary_evidence(
             overflow_papers.append(paper)
             continue
 
-
         total_budget_used = token_count
-        included_papers.append({
-            **paper,
-            "source_id": source_id,
-        })
+        included_papers.append(
+            {
+                **paper,
+                "source_id": source_id,
+            }
+        )
         evidence_blocks.append(formatted_paper)
 
     unused_budget = budget - total_budget_used
@@ -53,18 +53,19 @@ def pack_primary_evidence(
         "overflow_papers": overflow_papers,
         "context": "\n\n".join(evidence_blocks),
         "tokens_used": total_budget_used,
-        "unused_budget": unused_budget
+        "unused_budget": unused_budget,
     }
 
+
 def select_recommendations(
-    papers: list[dict[str, Any]],
-    limit: int = DEFAULT_RECOMMENDATION_LIMIT
+    papers: list[dict[str, Any]], limit: int = DEFAULT_RECOMMENDATION_LIMIT
 ) -> list[dict[str, Any]]:
 
     if limit < 0:
         raise ValueError("Limit must be non-negative")
 
     return papers[:limit]
+
 
 def build_source_registry(
     included_papers: list[dict[str, Any]],
@@ -82,10 +83,7 @@ def build_source_registry(
     )
 
     return {
-        paper["source_id"]: {
-            key: paper[key]
-            for key in keys
-        }
+        paper["source_id"]: {key: paper[key] for key in keys}
         for paper in included_papers
     }
 
@@ -97,18 +95,20 @@ def build_evidence_context(
     recommendation_limit: int = DEFAULT_RECOMMENDATION_LIMIT,
 ) -> dict[str, Any]:
 
-    selected_evidence, remaining_candidates = assembly_result["selected_evidence"], assembly_result["remaining_candidates"]
+    selected_evidence, remaining_candidates = (
+        assembly_result["selected_evidence"],
+        assembly_result["remaining_candidates"],
+    )
 
-    evidence_packed_result = pack_primary_evidence(selected_evidence, total_budget, count_tokens)
+    evidence_packed_result = pack_primary_evidence(
+        selected_evidence, total_budget, count_tokens
+    )
 
     recommendation_pool = (
-        evidence_packed_result["overflow_papers"]
-        + remaining_candidates
+        evidence_packed_result["overflow_papers"] + remaining_candidates
     )
 
-    recommendations = select_recommendations(
-        recommendation_pool, recommendation_limit
-    )
+    recommendations = select_recommendations(recommendation_pool, recommendation_limit)
 
     return {
         "query": assembly_result["query"],

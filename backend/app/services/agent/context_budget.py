@@ -21,10 +21,7 @@ def calculate_evidence_budget(
         raise ValueError("Evidence cap must be non-negative")
 
     evidence_budget = (
-        context_window
-        - completion_budget
-        - fixed_prompt_tokens
-        - formatting_allowance
+        context_window - completion_budget - fixed_prompt_tokens - formatting_allowance
     )
 
     if evidence_budget < 0:

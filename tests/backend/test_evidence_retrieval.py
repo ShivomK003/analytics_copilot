@@ -1,8 +1,8 @@
-
 from unittest.mock import patch
 
 import numpy as np
 import pytest
+
 from backend.app.services.evidence.evidence_retrieval import (
     BEST_EVIDENCE_CHUNKS_SQL,
     INDEX_ID,
@@ -79,13 +79,9 @@ def test_preserves_hybrid_order(mocked_services):
         make_chunk("C"),
     ]
 
-    results = retrieve_best_evidence_chunks(
-        "test query", ["C", "A", "B"]
-    )
+    results = retrieve_best_evidence_chunks("test query", ["C", "A", "B"])
 
-    assert [row["paper_id"] for row in results] == [
-        "C", "A", "B"
-    ]
+    assert [row["paper_id"] for row in results] == ["C", "A", "B"]
 
 
 def test_preserves_retrieval_rank(mocked_services):
@@ -95,18 +91,14 @@ def test_preserves_retrieval_rank(mocked_services):
         make_chunk("C"),
     ]
 
-    results = retrieve_best_evidence_chunks(
-        "test query", ["C", "B", "A"]
-    )
+    results = retrieve_best_evidence_chunks("test query", ["C", "B", "A"])
 
     assert [row["retrieval_rank"] for row in results] == [1, 3]
 
 
 def test_preserves_chunk_metadata(mocked_services):
     _, fetch = mocked_services
-    fetch.return_value = [
-        make_chunk("A", similarity=0.92, chunk_index=2)
-    ]
+    fetch.return_value = [make_chunk("A", similarity=0.92, chunk_index=2)]
 
     results = retrieve_best_evidence_chunks("test query", ["A"])
 
@@ -120,9 +112,7 @@ def test_handles_missing_embeddings(mocked_services):
     _, fetch = mocked_services
     fetch.return_value = [make_chunk("B")]
 
-    results = retrieve_best_evidence_chunks(
-        "test query", ["A", "B"]
-    )
+    results = retrieve_best_evidence_chunks("test query", ["A", "B"])
 
     assert len(results) == 1
     assert results[0]["paper_id"] == "B"
@@ -133,6 +123,4 @@ def test_handles_empty_database_response(mocked_services):
     _, fetch = mocked_services
     fetch.return_value = []
 
-    assert retrieve_best_evidence_chunks(
-        "test query", ["A"]
-    ) == []
+    assert retrieve_best_evidence_chunks("test query", ["A"]) == []

@@ -1,6 +1,6 @@
-
 import numpy as np
 import pytest
+
 from backend.app.services.evidence.evidence_selection import (
     calculate_mmr_score,
     calculate_redundancy,
@@ -64,9 +64,9 @@ def test_mmr_score_with_empty_selection():
     candidate = make_candidate([1.0, 0.0], similarity=0.85)
 
     # 0.7 * 0.85 = 0.595
-    assert calculate_mmr_score(
-        candidate, [], relevance_weight=0.7
-    ) == pytest.approx(0.595)
+    assert calculate_mmr_score(candidate, [], relevance_weight=0.7) == pytest.approx(
+        0.595
+    )
 
 
 @pytest.mark.parametrize("weight", [-0.1, 1.5])
@@ -102,9 +102,7 @@ def test_mmr_prefers_diversity():
         make_candidate([0.0, 1.0], similarity=0.80),
     ]
 
-    results = select_mmr_evidence(
-        candidates, limit=2, relevance_weight=0.7
-    )
+    results = select_mmr_evidence(candidates, limit=2, relevance_weight=0.7)
 
     assert results[0] is candidates[0]
     assert results[1] is candidates[2]
@@ -117,9 +115,7 @@ def test_mmr_relevance_weight_changes_selection():
         make_candidate([0.0, 1.0], similarity=0.80),
     ]
 
-    results = select_mmr_evidence(
-        candidates, limit=2, relevance_weight=0.95
-    )
+    results = select_mmr_evidence(candidates, limit=2, relevance_weight=0.95)
 
     assert results[0] is candidates[0]
     assert results[1] is candidates[1]
@@ -151,8 +147,7 @@ def test_mmr_preserves_original_candidates():
     select_mmr_evidence(candidates, limit=2)
 
     assert all(
-        actual is original
-        for actual, original in zip(candidates, original_order)
+        actual is original for actual, original in zip(candidates, original_order)
     )
 
 

@@ -30,9 +30,10 @@ FROM ranked_chunks
 ORDER BY paper_id, distance ASC, chunk_index ASC
 """
 
+
 def retrieve_best_evidence_chunks(
-        query: str,
-        paper_ids: list[str],
+    query: str,
+    paper_ids: list[str],
 ) -> list[dict[str, Any]]:
 
     if not paper_ids:
@@ -41,27 +42,21 @@ def retrieve_best_evidence_chunks(
     query_embedding = embed_query(query)
 
     best_evidence_chunks = fetch_all(
-        BEST_EVIDENCE_CHUNKS_SQL,
-        (query_embedding, INDEX_ID, paper_ids)
+        BEST_EVIDENCE_CHUNKS_SQL, (query_embedding, INDEX_ID, paper_ids)
     )
 
     # Convert Embedding strings back to Numpy Array
     for row in best_evidence_chunks:
         row["embedding"] = np.fromstring(
-            row["embedding"].strip("[]"),
-            sep=",",
-            dtype=np.float32
+            row["embedding"].strip("[]"), sep=",", dtype=np.float32
         )
 
     # Restore original Hybrid RRF ordering
     paper_id_rank_record = {
-        paper_id: rank
-        for rank, paper_id in enumerate(paper_ids, start=1)
+        paper_id: rank for rank, paper_id in enumerate(paper_ids, start=1)
     }
 
-    best_evidence_chunks.sort(
-        key=lambda row: paper_id_rank_record[row["paper_id"]]
-    )
+    best_evidence_chunks.sort(key=lambda row: paper_id_rank_record[row["paper_id"]])
 
     for row in best_evidence_chunks:
         row["retrieval_rank"] = paper_id_rank_record[row["paper_id"]]

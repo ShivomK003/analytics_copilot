@@ -1,11 +1,9 @@
-
 from unittest.mock import patch
 
 import numpy as np
 import pytest
 
 from backend.app.services.evidence.evidence_assembly import assemble_evidence
-
 
 MODULE = "backend.app.services.evidence.evidence_assembly"
 
@@ -94,9 +92,7 @@ def test_empty_query(query, mocked_services):
         (-1, -1),
     ],
 )
-def test_invalid_limits(
-    candidate_limit, evidence_limit, mocked_services
-):
+def test_invalid_limits(candidate_limit, evidence_limit, mocked_services):
     hybrid, _, _ = mocked_services
 
     with pytest.raises(ValueError):
@@ -109,9 +105,7 @@ def test_invalid_limits(
     hybrid.assert_not_called()
 
 
-@pytest.mark.parametrize(
-    "weight", [-0.1, 1.1, float("nan")]
-)
+@pytest.mark.parametrize("weight", [-0.1, 1.1, float("nan")])
 def test_invalid_relevance_weight(weight, mocked_services):
     hybrid, _, _ = mocked_services
 
@@ -136,13 +130,9 @@ def test_default_pipeline_parameters(mocked_services):
 
     hybrid.assert_called_once_with("test query", 20)
 
-    retrieve.assert_called_once_with(
-        "test query", ["A", "B", "C", "D", "E"]
-    )
+    retrieve.assert_called_once_with("test query", ["A", "B", "C", "D", "E"])
 
-    select.assert_called_once_with(
-        retrieve.return_value, 5, 0.7
-    )
+    select.assert_called_once_with(retrieve.return_value, 5, 0.7)
 
 
 def test_custom_pipeline_parameters(mocked_services):
@@ -157,9 +147,7 @@ def test_custom_pipeline_parameters(mocked_services):
 
     hybrid.assert_called_once_with("test query", 30)
 
-    select.assert_called_once_with(
-        retrieve.return_value, 3, 0.5
-    )
+    select.assert_called_once_with(retrieve.return_value, 3, 0.5)
 
 
 def test_query_stripped_but_case_preserved(mocked_services):
@@ -169,9 +157,7 @@ def test_query_stripped_but_case_preserved(mocked_services):
 
     hybrid.assert_called_once_with("What is BERT?", 20)
 
-    retrieve.assert_called_once_with(
-        "What is BERT?", ["A", "B", "C", "D", "E"]
-    )
+    retrieve.assert_called_once_with("What is BERT?", ["A", "B", "C", "D", "E"])
 
     assert result["query"] == "What is BERT?"
 
@@ -256,28 +242,19 @@ def test_no_selected_evidence(mocked_services):
 def test_preserves_mmr_selection_order(mocked_services):
     result = assemble_evidence("test query")
 
-    assert [
-        row["paper_id"]
-        for row in result["selected_evidence"]
-    ] == ["C", "A"]
+    assert [row["paper_id"] for row in result["selected_evidence"]] == ["C", "A"]
 
 
 def test_assigns_selection_rank(mocked_services):
     result = assemble_evidence("test query")
 
-    assert [
-        row["selection_rank"]
-        for row in result["selected_evidence"]
-    ] == [1, 2]
+    assert [row["selection_rank"] for row in result["selected_evidence"]] == [1, 2]
 
 
 def test_preserves_retrieval_rank(mocked_services):
     result = assemble_evidence("test query")
 
-    assert [
-        row["retrieval_rank"]
-        for row in result["selected_evidence"]
-    ] == [3, 1]
+    assert [row["retrieval_rank"] for row in result["selected_evidence"]] == [3, 1]
 
 
 def test_preserves_paper_metadata(mocked_services):
@@ -304,10 +281,7 @@ def test_preserves_exact_chunk_metadata(mocked_services):
 def test_removes_embedding(mocked_services):
     result = assemble_evidence("test query")
 
-    assert all(
-        "embedding" not in row
-        for row in result["selected_evidence"]
-    )
+    assert all("embedding" not in row for row in result["selected_evidence"])
 
 
 def test_removes_old_semantic_chunk_metadata(mocked_services):
@@ -326,24 +300,19 @@ def test_removes_old_semantic_chunk_metadata(mocked_services):
 def test_remaining_candidates_preserve_rrf_order(mocked_services):
     result = assemble_evidence("test query")
 
-    assert [
-        row["paper_id"]
-        for row in result["remaining_candidates"]
-    ] == ["B", "D", "E"]
+    assert [row["paper_id"] for row in result["remaining_candidates"]] == [
+        "B",
+        "D",
+        "E",
+    ]
 
 
 def test_no_overlap_between_collections(mocked_services):
     result = assemble_evidence("test query")
 
-    selected_ids = {
-        row["paper_id"]
-        for row in result["selected_evidence"]
-    }
+    selected_ids = {row["paper_id"] for row in result["selected_evidence"]}
 
-    remaining_ids = {
-        row["paper_id"]
-        for row in result["remaining_candidates"]
-    }
+    remaining_ids = {row["paper_id"] for row in result["remaining_candidates"]}
 
     assert selected_ids.isdisjoint(remaining_ids)
 
@@ -353,28 +322,17 @@ def test_no_candidates_lost(mocked_services):
 
     result = assemble_evidence("test query")
 
-    original_ids = {
-        row["paper_id"]
-        for row in hybrid.return_value
-    }
+    original_ids = {row["paper_id"] for row in hybrid.return_value}
 
-    selected_ids = {
-        row["paper_id"]
-        for row in result["selected_evidence"]
-    }
+    selected_ids = {row["paper_id"] for row in result["selected_evidence"]}
 
-    remaining_ids = {
-        row["paper_id"]
-        for row in result["remaining_candidates"]
-    }
+    remaining_ids = {row["paper_id"] for row in result["remaining_candidates"]}
 
     assert selected_ids | remaining_ids == original_ids
 
-    assert (
-        len(result["selected_evidence"])
-        + len(result["remaining_candidates"])
-        == len(hybrid.return_value)
-    )
+    assert len(result["selected_evidence"]) + len(
+        result["remaining_candidates"]
+    ) == len(hybrid.return_value)
 
 
 def test_all_candidates_selected(mocked_services):
@@ -400,15 +358,13 @@ def test_partial_embedding_coverage(mocked_services):
 
     result = assemble_evidence("test query")
 
-    assert [
-        row["paper_id"]
-        for row in result["selected_evidence"]
-    ] == ["A", "C"]
+    assert [row["paper_id"] for row in result["selected_evidence"]] == ["A", "C"]
 
-    assert [
-        row["paper_id"]
-        for row in result["remaining_candidates"]
-    ] == ["B", "D", "E"]
+    assert [row["paper_id"] for row in result["remaining_candidates"]] == [
+        "B",
+        "D",
+        "E",
+    ]
 
 
 def test_remaining_candidates_preserve_metadata(mocked_services):

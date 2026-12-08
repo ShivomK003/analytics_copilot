@@ -1,11 +1,9 @@
-
 from unittest.mock import patch
 
 import pytest
 import tiktoken
 
 from backend.app.services.agent.tokenization import count_tokens, get_tokenizer
-
 
 ENCODING_NAME = "o200k_harmony"
 
@@ -120,9 +118,7 @@ def test_different_encoding_supported():
     text = "Diffusion policies for robotic manipulation"
     encoding_name = "cl100k_base"
 
-    expected = len(
-        tiktoken.get_encoding(encoding_name).encode_ordinary(text)
-    )
+    expected = len(tiktoken.get_encoding(encoding_name).encode_ordinary(text))
 
     assert count_tokens(text, encoding_name) == expected
 
