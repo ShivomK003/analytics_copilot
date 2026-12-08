@@ -29,7 +29,9 @@ def test_backfill_runs_all_stages_without_database(tmp_path):
             "fetch_category_backfill",
             return_value=papers,
         ) as fetch,
-        patch.object(run_backfill, "fetch_category_backfill", return_value=papers) as fetch,
+        patch.object(
+            run_backfill, "fetch_category_backfill", return_value=papers
+        ) as fetch,
         patch.object(
             run_backfill,
             "transform_arxiv_data",
@@ -59,13 +61,9 @@ def test_backfill_runs_all_stages_without_database(tmp_path):
     validate.assert_called_once()
     warehouse.assert_called_once()
 
-    raw_path = (
-        tmp_path
-        / "20261001_0000_20261010_2359"
-        / "raw"
-        / "arxiv_papers_raw.csv"
-    )
+    raw_path = tmp_path / "20261001_0000_20261010_2359" / "raw" / "arxiv_papers_raw.csv"
     assert raw_path.exists()
+
 
 def test_backfill_aborts_on_extraction_failure(tmp_path):
     def fake_fetch(category, **kwargs):
@@ -98,6 +96,7 @@ def test_backfill_aborts_on_extraction_failure(tmp_path):
 
     run_dir = tmp_path / "20261001_0000_20261010_2359"
     assert not run_dir.exists()
+
 
 def test_backfill_aborts_on_validation_failure(tmp_path):
     papers = [{"paper_id": "2609.00001"}]
@@ -141,5 +140,3 @@ def test_backfill_aborts_on_validation_failure(tmp_path):
 
     # No temporary directories should remain
     assert list(tmp_path.glob(".backfill_tmp_*")) == []
-
-

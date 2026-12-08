@@ -87,7 +87,9 @@ class ValidationFailureTests(unittest.TestCase):
                 patch("etl.run_pipeline.ensure_directories"),
                 patch("etl.run_pipeline.validate_environment"),
                 patch("etl.run_pipeline.get_conn", return_value=metadata_conn),
-                patch("etl.run_pipeline.start_etl_run", return_value="run-validation-fail"),
+                patch(
+                    "etl.run_pipeline.start_etl_run", return_value="run-validation-fail"
+                ),
                 patch("etl.run_pipeline.finish_etl_run") as finish_mock,
                 patch(
                     "etl.run_pipeline.extract_arxiv_data",
@@ -120,9 +122,10 @@ class ValidationFailureTests(unittest.TestCase):
             ):
                 from etl.run_pipeline import run_pipeline
 
-                with self.assertLogs("etl", level="INFO") as captured_logs:
+                with self.assertLogs("etl", level="INFO") as captured_logs:  # noqa: SIM117
                     with self.assertRaisesRegex(
-                        RuntimeError, "Validation failed; skipping warehouse build and database load"
+                        RuntimeError,
+                        "Validation failed; skipping warehouse build and database load",
                     ):
                         run_pipeline()
 

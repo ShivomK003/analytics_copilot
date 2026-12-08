@@ -1,9 +1,7 @@
-
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
 from backend.app.routes import papers as papers_routes
-
 
 client = TestClient(app)
 
@@ -77,9 +75,7 @@ def test_semantic_search_database_failure(monkeypatch):
     )
 
     assert response.status_code == 500
-    assert response.json()["detail"] == (
-        "Unable to perform semantic search."
-    )
+    assert response.json()["detail"] == ("Unable to perform semantic search.")
 
 
 def test_existing_lexical_search_unchanged(monkeypatch):
@@ -110,9 +106,7 @@ def test_existing_lexical_search_unchanged(monkeypatch):
     )
 
     assert response.status_code == 200
-    assert response.json()[0]["title"] == (
-        "Lexical Search Result"
-    )
+    assert response.json()[0]["title"] == ("Lexical Search Result")
     assert calls[0]["query"] == "transformers"
     assert calls[0]["sort"] == "relevance"
     assert calls[0]["limit"] == 5

@@ -5,7 +5,6 @@ from pathlib import Path
 
 from backend.app.db import get_connection
 
-
 LOGGER = logging.getLogger(__name__)
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]

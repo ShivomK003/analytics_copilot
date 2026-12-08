@@ -39,7 +39,6 @@ class _FakeConnection:
         self.close_called = True
 
 
-
 class DatabaseFailureTests(unittest.TestCase):
     def test_loader_rolls_back_when_dimension_insert_fails(self) -> None:
         fact_df = pd.DataFrame(
@@ -63,7 +62,9 @@ class DatabaseFailureTests(unittest.TestCase):
         dim_category_df = pd.DataFrame([{"category_id": 1, "category_code": "cs.AI"}])
         dim_topic_df = pd.DataFrame([{"topic_id": 1, "topic_name": "agents"}])
         paper_authors_df = pd.DataFrame([{"paper_id": "1234.5678", "author_id": 1}])
-        paper_categories_df = pd.DataFrame([{"paper_id": "1234.5678", "category_id": 1}])
+        paper_categories_df = pd.DataFrame(
+            [{"paper_id": "1234.5678", "category_id": 1}]
+        )
         paper_topics_df = pd.DataFrame([{"paper_id": "1234.5678", "topic_id": 1}])
         fake_conn = _FakeConnection()
 
@@ -89,17 +90,18 @@ class DatabaseFailureTests(unittest.TestCase):
 
         with (
             patch("etl.load.load_supabase.get_conn", return_value=fake_conn),
-            patch("etl.load.load_supabase._read_warehouse_csv", side_effect=fake_read_csv),
+            patch(
+                "etl.load.load_supabase._read_warehouse_csv", side_effect=fake_read_csv
+            ),
             patch("etl.load.load_supabase.get_existing_paper_ids", return_value=set()),
             patch(
                 "etl.load.load_supabase._execute_values_if_rows",
                 side_effect=fake_execute_values_if_rows,
             ),
+            self.assertRaisesRegex(RuntimeError, "dimension insert failed"),
         ):
-            with self.assertRaisesRegex(RuntimeError, "dimension insert failed"):
-                load_to_supabase()
+            load_to_supabase()
 
         self.assertTrue(fake_conn.rollback_called)
         self.assertFalse(fake_conn.commit_called)
         self.assertTrue(fake_conn.close_called)
-

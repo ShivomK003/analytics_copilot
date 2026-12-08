@@ -8,7 +8,6 @@ from typing import Any
 from backend.app.db import close_connection_pool
 from backend.app.services.analytics.dashboard_service import get_dashboard_home
 
-
 LOGGER = logging.getLogger(__name__)
 
 EXPECTED_RESPONSE_KEYS = {
@@ -134,13 +133,13 @@ def validate_collection_types(
 
     for section_name in list_sections:
         if not isinstance(response[section_name], list):
-            raise AssertionError(f"{section_name} must be a list.")
+            raise TypeError(f"{section_name} must be a list.")
 
     if not isinstance(response["kpis"], dict):
-        raise AssertionError("kpis must be an object.")
+        raise TypeError("kpis must be an object.")
 
     if not isinstance(response["author_statistics"], dict):
-        raise AssertionError("author_statistics must be an object.")
+        raise TypeError("author_statistics must be an object.")
 
     LOGGER.info("PASS: Dashboard sections have valid response types.")
 

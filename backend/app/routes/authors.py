@@ -114,7 +114,6 @@ def author_search(
         ) from exc
 
 
-
 @router.get("/{author_id}/papers")
 def author_papers(
     author_id: int,
@@ -161,6 +160,7 @@ def author_count(
             status_code=500,
             detail="Unable to retrieve author count.",
         ) from exc
+
 
 @router.get("/{author_id}")
 def author_detail(author_id: int):

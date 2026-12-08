@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 
 def start_etl_run(conn) -> str:
@@ -9,7 +9,7 @@ def start_etl_run(conn) -> str:
             values (%s, %s)
             returning run_id;
             """,
-            (datetime.now(timezone.utc), "RUNNING"),
+            (datetime.now(UTC), "RUNNING"),
         )
         run_id = str(cur.fetchone()[0])
     conn.commit()
@@ -40,7 +40,7 @@ def finish_etl_run(
             where run_id = %s;
             """,
             (
-                datetime.now(timezone.utc),
+                datetime.now(UTC),
                 papers_fetched,
                 new_papers_loaded,
                 duplicates_skipped,

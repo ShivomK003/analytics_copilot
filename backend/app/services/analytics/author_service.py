@@ -130,6 +130,7 @@ def search_authors(
         ),
     )
 
+
 def get_author_papers(
     author_id: int,
     topic: str | None = None,
@@ -201,6 +202,7 @@ def get_author_papers(
         ),
     )
 
+
 def count_authors(
     query: str | None = None,
     topic: str | None = None,
@@ -227,6 +229,7 @@ def count_authors(
     )
 
     return int(result["total"]) if result else 0
+
 
 def get_author_by_id(author_id: int) -> dict | None:
     """Retrieve an author's summary by ID."""

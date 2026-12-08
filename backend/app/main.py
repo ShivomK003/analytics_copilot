@@ -42,7 +42,9 @@ app = FastAPI(
 
 
 @app.exception_handler(DatabasePoolTimeout)
-async def pool_timeout_handler(request: Request, exc: DatabasePoolTimeout) -> JSONResponse:
+async def pool_timeout_handler(
+    request: Request, exc: DatabasePoolTimeout
+) -> JSONResponse:
     """Expose exhausted capacity as temporary unavailability without internals."""
     return JSONResponse(
         status_code=503,
@@ -52,7 +54,9 @@ async def pool_timeout_handler(request: Request, exc: DatabasePoolTimeout) -> JS
 
 
 @app.exception_handler(HTTPException)
-async def database_http_exception_handler(request: Request, exc: HTTPException) -> Response:
+async def database_http_exception_handler(
+    request: Request, exc: HTTPException
+) -> Response:
     """Preserve existing HTTP errors, including routes wrapping capacity timeouts.
 
     Legacy and intelligence routes chain database failures into HTTPException;

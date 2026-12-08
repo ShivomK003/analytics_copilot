@@ -2,7 +2,6 @@ from fastapi import APIRouter, HTTPException
 
 from backend.app.db import fetch_one
 
-
 router = APIRouter(
     prefix="/health",
     tags=["Health"],

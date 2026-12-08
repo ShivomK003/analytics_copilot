@@ -18,7 +18,9 @@ def _assert_no_duplicates(df: pd.DataFrame, columns: list[str], label: str) -> N
     duplicates = df.duplicated(subset=columns).sum()
     if duplicates:
         joined = ", ".join(columns)
-        raise ValueError(f"{label} contains {int(duplicates)} duplicate rows on {joined}")
+        raise ValueError(
+            f"{label} contains {int(duplicates)} duplicate rows on {joined}"
+        )
 
 
 def _assert_foreign_keys(
@@ -76,12 +78,16 @@ def build_warehouse_tables(
         for author in split_csv_values(row["authors"]):
             author_rows.append({"paper_id": row["paper_id"], "author_name": author})
         for category in split_csv_values(row["all_categories"]):
-            category_rows.append({"paper_id": row["paper_id"], "category_code": category})
+            category_rows.append(
+                {"paper_id": row["paper_id"], "category_code": category}
+            )
         for topic in split_csv_values(row["detected_topics"]):
             topic_rows.append({"paper_id": row["paper_id"], "topic_name": topic})
 
     dim_author = (
-        pd.DataFrame(sorted({row["author_name"] for row in author_rows}), columns=["author_name"])
+        pd.DataFrame(
+            sorted({row["author_name"] for row in author_rows}), columns=["author_name"]
+        )
         if author_rows
         else pd.DataFrame(columns=["author_name"])
     )
@@ -89,7 +95,10 @@ def build_warehouse_tables(
     _assert_no_duplicates(dim_author, ["author_name"], "dim_author")
 
     dim_category = (
-        pd.DataFrame(sorted({row["category_code"] for row in category_rows}), columns=["category_code"])
+        pd.DataFrame(
+            sorted({row["category_code"] for row in category_rows}),
+            columns=["category_code"],
+        )
         if category_rows
         else pd.DataFrame(columns=["category_code"])
     )
@@ -97,7 +106,9 @@ def build_warehouse_tables(
     _assert_no_duplicates(dim_category, ["category_code"], "dim_category")
 
     dim_topic = (
-        pd.DataFrame(sorted({row["topic_name"] for row in topic_rows}), columns=["topic_name"])
+        pd.DataFrame(
+            sorted({row["topic_name"] for row in topic_rows}), columns=["topic_name"]
+        )
         if topic_rows
         else pd.DataFrame(columns=["topic_name"])
     )
@@ -114,9 +125,9 @@ def build_warehouse_tables(
 
     paper_categories = pd.DataFrame(category_rows)
     if not paper_categories.empty:
-        paper_categories = paper_categories.merge(dim_category, on="category_code", how="left")[
-            ["paper_id", "category_id"]
-        ].drop_duplicates()
+        paper_categories = paper_categories.merge(
+            dim_category, on="category_code", how="left"
+        )[["paper_id", "category_id"]].drop_duplicates()
     else:
         paper_categories = pd.DataFrame(columns=["paper_id", "category_id"])
 
@@ -129,14 +140,20 @@ def build_warehouse_tables(
         paper_topics = pd.DataFrame(columns=["paper_id", "topic_id"])
 
     _assert_no_duplicates(paper_authors, ["paper_id", "author_id"], "paper_authors")
-    _assert_no_duplicates(paper_categories, ["paper_id", "category_id"], "paper_categories")
+    _assert_no_duplicates(
+        paper_categories, ["paper_id", "category_id"], "paper_categories"
+    )
     _assert_no_duplicates(paper_topics, ["paper_id", "topic_id"], "paper_topics")
 
-    _assert_foreign_keys(paper_authors, fact_papers, dim_author, "author_id", "paper_authors")
+    _assert_foreign_keys(
+        paper_authors, fact_papers, dim_author, "author_id", "paper_authors"
+    )
     _assert_foreign_keys(
         paper_categories, fact_papers, dim_category, "category_id", "paper_categories"
     )
-    _assert_foreign_keys(paper_topics, fact_papers, dim_topic, "topic_id", "paper_topics")
+    _assert_foreign_keys(
+        paper_topics, fact_papers, dim_topic, "topic_id", "paper_topics"
+    )
 
     output_dir.mkdir(parents=True, exist_ok=True)
     fact_papers.to_csv(output_dir / "fact_papers.csv", index=False)

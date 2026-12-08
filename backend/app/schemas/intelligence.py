@@ -1,6 +1,6 @@
 """Research Intelligence foundation response contracts."""
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, BaseModel, Field, field_validator, model_validator
@@ -40,7 +40,9 @@ class CoverageData(BaseModel):
         if self.dated_papers + self.undated_papers != self.total_indexed_papers:
             raise ValueError("Dated and undated counts must reconcile with the total.")
         if self.tagged_papers + self.untagged_papers != self.total_indexed_papers:
-            raise ValueError("Tagged and untagged counts must reconcile with the total.")
+            raise ValueError(
+                "Tagged and untagged counts must reconcile with the total."
+            )
         return self
 
 
@@ -274,7 +276,7 @@ class EvidenceRecord(BaseModel):
     @classmethod
     def publication_timestamp_utc(cls, value: datetime) -> datetime:
         """Serialize the same instant as UTC regardless of the database session timezone."""
-        return value.astimezone(timezone.utc)
+        return value.astimezone(UTC)
 
 
 class EvidenceData(BaseModel):

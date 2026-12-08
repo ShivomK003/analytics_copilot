@@ -2,7 +2,7 @@
 
 import re
 from collections.abc import Sequence
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import UTC, date, datetime, time, timedelta
 
 from fastapi import HTTPException, Query
 
@@ -40,11 +40,10 @@ def utc_boundaries(
     The maximum Python date cannot have a following midnight and raises ValueError.
     """
     start, end = parse_date_range(date_from, date_to)
-    lower = datetime.combine(start, time.min, timezone.utc) if start else None
+    lower = datetime.combine(start, time.min, UTC) if start else None
     try:
         upper = (
-            datetime.combine(end + timedelta(days=1), time.min, timezone.utc)
-            if end else None
+            datetime.combine(end + timedelta(days=1), time.min, UTC) if end else None
         )
     except OverflowError as exc:
         raise ValueError(
@@ -114,7 +113,7 @@ def validate_topic_ids(topic_ids: Sequence[int] | None = None) -> list[int]:
 
 
 def analytical_topic_ids(
-    topic_id: list[int] | None = Query(default=None),
+    topic_id: list[int] | None = Query(default=None),  # noqa: B008
 ) -> list[int]:
     """FastAPI dependency accepting repeated topic_id values and returning HTTP 422."""
     try:
@@ -124,11 +123,13 @@ def analytical_topic_ids(
     except DatabasePoolTimeout:
         raise
     except Exception as exc:
-        raise HTTPException(status_code=500, detail="Unable to validate topics.") from exc
+        raise HTTPException(
+            status_code=500, detail="Unable to validate topics."
+        ) from exc
 
 
 def evidence_topic_ids(
-    topic_id: list[int] | None = Query(default=None),
+    topic_id: list[int] | None = Query(default=None),  # noqa: B008
 ) -> list[int]:
     """Validate zero, one or two distinct topic IDs; duplicates are evidence input errors.
 
@@ -137,9 +138,13 @@ def evidence_topic_ids(
     """
     values = topic_id or []
     if len(values) > 2:
-        raise HTTPException(status_code=422, detail="Evidence accepts at most two topic IDs.")
+        raise HTTPException(
+            status_code=422, detail="Evidence accepts at most two topic IDs."
+        )
     if len(values) != len(set(values)):
-        raise HTTPException(status_code=422, detail="Evidence topic IDs must be distinct.")
+        raise HTTPException(
+            status_code=422, detail="Evidence topic IDs must be distinct."
+        )
     try:
         return validate_topic_ids(values)
     except ValueError as exc:
@@ -147,7 +152,9 @@ def evidence_topic_ids(
     except DatabasePoolTimeout:
         raise
     except Exception as exc:
-        raise HTTPException(status_code=500, detail="Unable to validate topics.") from exc
+        raise HTTPException(
+            status_code=500, detail="Unable to validate topics."
+        ) from exc
 
 
 def evidence_category(
@@ -167,7 +174,11 @@ def evidence_category(
     except DatabasePoolTimeout:
         raise
     except Exception as exc:
-        raise HTTPException(status_code=500, detail="Unable to validate evidence category.") from exc
+        raise HTTPException(
+            status_code=500, detail="Unable to validate evidence category."
+        ) from exc
     if len(rows) != 1:
-        raise HTTPException(status_code=422, detail="Unknown or ambiguous category code.")
+        raise HTTPException(
+            status_code=422, detail="Unknown or ambiguous category code."
+        )
     return rows[0]["category_code"]

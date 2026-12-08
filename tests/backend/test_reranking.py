@@ -1,4 +1,3 @@
-
 """Tests for cross-encoder reranking."""
 
 import pytest

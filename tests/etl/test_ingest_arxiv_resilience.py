@@ -5,11 +5,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
-from tests.etl.test_arxiv_retries import FakeClock
-
 import requests
 
 from etl.extract import ingest_arxiv
+from tests.etl.test_arxiv_retries import FakeClock
 
 
 def _build_entry() -> SimpleNamespace:
@@ -19,7 +18,11 @@ def _build_entry() -> SimpleNamespace:
         summary="Test abstract",
         authors=[SimpleNamespace(name="Author One")],
         tags=[{"term": "cs.AI"}],
-        links=[SimpleNamespace(type="application/pdf", href="https://arxiv.org/pdf/1234.5678")],
+        links=[
+            SimpleNamespace(
+                type="application/pdf", href="https://arxiv.org/pdf/1234.5678"
+            )
+        ],
         published="2026-07-15T00:00:00Z",
         updated="2026-07-15T00:00:00Z",
     )
@@ -53,18 +56,21 @@ class IngestArxivResilienceTests(unittest.TestCase):
 
         with (
             self.assertLogs("etl", level="WARNING") as captured_logs,
-            patch("etl.extract.ingest_arxiv.feedparser.parse", 
-                  return_value=SimpleNamespace(
+            patch(
+                "etl.extract.ingest_arxiv.feedparser.parse",
+                return_value=SimpleNamespace(
                     bozo=False,
                     feed={
                         "opensearch_totalresults": "0",
                         "opensearch_startindex": "0",
                     },
                     entries=[_build_entry()],
-                )
+                ),
             ),
             patch("etl.extract.ingest_arxiv.time.sleep", side_effect=clock.sleep),
-            patch("etl.extract.ingest_arxiv.time.monotonic", side_effect=clock.monotonic),
+            patch(
+                "etl.extract.ingest_arxiv.time.monotonic", side_effect=clock.monotonic
+            ),
             patch("etl.extract.ingest_arxiv.random.uniform", return_value=0),
         ):
             papers = ingest_arxiv.fetch_category("cs.AI", session=session)
@@ -87,7 +93,9 @@ class IngestArxivResilienceTests(unittest.TestCase):
         with (
             self.assertLogs("etl", level="WARNING") as captured_logs,
             patch("etl.extract.ingest_arxiv.time.sleep", side_effect=clock.sleep),
-            patch("etl.extract.ingest_arxiv.time.monotonic", side_effect=clock.monotonic),
+            patch(
+                "etl.extract.ingest_arxiv.time.monotonic", side_effect=clock.monotonic
+            ),
             patch("etl.extract.ingest_arxiv.random.uniform", return_value=0),
         ):
             papers = ingest_arxiv.fetch_category("cs.LG", session=session)
@@ -102,7 +110,9 @@ class IngestArxivResilienceTests(unittest.TestCase):
         self.assertIn("retry=1/3", log_text)
         self.assertIn("retry=2/3", log_text)
         self.assertIn("retry=3/3", log_text)
-        self.assertIn("retries exhausted category=cs.LG offset=0 status=None attempts=4", log_text)
+        self.assertIn(
+            "retries exhausted category=cs.LG offset=0 status=None attempts=4", log_text
+        )
 
     def test_extract_arxiv_data_aborts_when_category_fails(self) -> None:
         def fake_fetch_category_backfill(category: str, **kwargs):
@@ -139,9 +149,7 @@ class IngestArxivResilienceTests(unittest.TestCase):
                     "Daily extraction incomplete: 1/2 categories failed",
                 ),
             ):
-                ingest_arxiv.extract_arxiv_data(
-                    categories=["cs.AI", "cs.CL"]
-                )
+                ingest_arxiv.extract_arxiv_data(categories=["cs.AI", "cs.CL"])
 
             # Both categories should still have been attempted
             self.assertEqual(fetch.call_count, 2)
@@ -174,9 +182,7 @@ class IngestArxivResilienceTests(unittest.TestCase):
                 ) as fetch,
                 patch("etl.extract.ingest_arxiv.REQUEST_DELAY_SECONDS", 0),
             ):
-                metrics = ingest_arxiv.extract_arxiv_data(
-                    categories=["cs.AI", "cs.LG"]
-                )
+                metrics = ingest_arxiv.extract_arxiv_data(categories=["cs.AI", "cs.LG"])
 
             self.assertEqual(fetch.call_count, 2)
             self.assertEqual(metrics["papers_fetched"], 1)

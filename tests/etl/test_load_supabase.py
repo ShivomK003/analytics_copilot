@@ -7,32 +7,25 @@ from etl.load import load_supabase
 
 
 class LoadSupabaseTests(unittest.TestCase):
-
     def test_existing_papers_receive_missing_relationships(self):
         paper_id = "2609.00001"
 
         warehouse_data = {
-            "fact_papers.csv": pd.DataFrame([
-                {"paper_id": paper_id}
-            ]),
-            "dim_author.csv": pd.DataFrame([
-                {"author_id": 1, "author_name": "Test Author"}
-            ]),
-            "dim_category.csv": pd.DataFrame([
-                {"category_id": 1, "category_code": "cs.AI"}
-            ]),
-            "dim_topic.csv": pd.DataFrame([
-                {"topic_id": 1, "topic_name": "Machine Learning"}
-            ]),
-            "paper_authors.csv": pd.DataFrame([
-                {"paper_id": paper_id, "author_id": 1}
-            ]),
-            "paper_categories.csv": pd.DataFrame([
-                {"paper_id": paper_id, "category_id": 1}
-            ]),
-            "paper_topics.csv": pd.DataFrame([
-                {"paper_id": paper_id, "topic_id": 1}
-            ]),
+            "fact_papers.csv": pd.DataFrame([{"paper_id": paper_id}]),
+            "dim_author.csv": pd.DataFrame(
+                [{"author_id": 1, "author_name": "Test Author"}]
+            ),
+            "dim_category.csv": pd.DataFrame(
+                [{"category_id": 1, "category_code": "cs.AI"}]
+            ),
+            "dim_topic.csv": pd.DataFrame(
+                [{"topic_id": 1, "topic_name": "Machine Learning"}]
+            ),
+            "paper_authors.csv": pd.DataFrame([{"paper_id": paper_id, "author_id": 1}]),
+            "paper_categories.csv": pd.DataFrame(
+                [{"paper_id": paper_id, "category_id": 1}]
+            ),
+            "paper_topics.csv": pd.DataFrame([{"paper_id": paper_id, "topic_id": 1}]),
         }
 
         conn = MagicMock()
@@ -90,10 +83,7 @@ class LoadSupabaseTests(unittest.TestCase):
             "paper_topics",
         }
 
-        actual_tables = {
-            call.args[2]
-            for call in insert_bridges.call_args_list
-        }
+        actual_tables = {call.args[2] for call in insert_bridges.call_args_list}
 
         self.assertEqual(actual_tables, expected_tables)
 

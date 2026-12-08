@@ -8,7 +8,6 @@ from backend.app.services.analytics.dashboard_service import (
     get_latest_papers,
 )
 
-
 router = APIRouter(
     prefix="/dashboard",
     tags=["Dashboard"],

@@ -1,7 +1,7 @@
-
 """Tests for hybrid paper retrieval and RRF fusion."""
 
 import pytest
+
 from backend.app.services.retrieval import hybrid_search
 
 
@@ -50,9 +50,7 @@ def test_rrf_fuses_and_deduplicates(monkeypatch):
         limit=4,
     )
 
-    assert [p["paper_id"] for p in results] == [
-        "B", "C", "A", "D"
-    ]
+    assert [p["paper_id"] for p in results] == ["B", "C", "A", "D"]
 
     assert len({p["paper_id"] for p in results}) == 4
 
@@ -81,12 +79,8 @@ def test_candidate_budget(monkeypatch):
         calls.append(("semantic", kwargs["limit"]))
         return []
 
-    monkeypatch.setattr(
-        hybrid_search, "search_papers", fake_lexical
-    )
-    monkeypatch.setattr(
-        hybrid_search, "search_semantic_papers", fake_semantic
-    )
+    monkeypatch.setattr(hybrid_search, "search_papers", fake_lexical)
+    monkeypatch.setattr(hybrid_search, "search_semantic_papers", fake_semantic)
 
     hybrid_search.search_hybrid_papers("test", limit=10)
 

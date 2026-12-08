@@ -75,7 +75,9 @@ class PipelineFailureMetadataTests(unittest.TestCase):
         self.assertEqual(params[6], "database exploded")
         self.assertEqual(params[7], "run-db-fail")
 
-    def test_pipeline_records_failed_metadata_and_logs_traceback_on_database_failure(self) -> None:
+    def test_pipeline_records_failed_metadata_and_logs_traceback_on_database_failure(
+        self,
+    ) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             log_file = Path(temp_dir) / "etl.log"
             metadata_conn = _FakeMetadataConn()

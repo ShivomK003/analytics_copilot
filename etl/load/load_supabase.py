@@ -37,7 +37,9 @@ def get_existing_paper_ids(conn) -> set[str]:
         return {row[0] for row in cur.fetchall()}
 
 
-def _execute_values_if_rows(conn, query: str, rows: Iterable[tuple], page_size: int = 500) -> int:
+def _execute_values_if_rows(
+    conn, query: str, rows: Iterable[tuple], page_size: int = 500
+) -> int:
     materialized_rows = list(rows)
     if not materialized_rows:
         return 0
@@ -49,7 +51,10 @@ def _execute_values_if_rows(conn, query: str, rows: Iterable[tuple], page_size: 
 
 def _insert_fact_papers(conn, fact_df: pd.DataFrame, new_paper_ids: set[str]) -> int:
     new_fact_df = fact_df[fact_df["paper_id"].isin(new_paper_ids)].copy()
-    rows = [tuple(row[column] for column in FACT_COLUMNS) for _, row in new_fact_df.iterrows()]
+    rows = [
+        tuple(row[column] for column in FACT_COLUMNS)
+        for _, row in new_fact_df.iterrows()
+    ]
     query = """
         insert into fact_papers (
             paper_id, title, abstract, primary_category, published_date, updated_date,
@@ -102,7 +107,9 @@ def _upsert_dimensions_with_ids(
     _execute_values_if_rows(conn, query, rows)
 
 
-def _fetch_dimension_mapping(conn, table_name: str, id_column: str, natural_key_column: str) -> dict[str, int]:
+def _fetch_dimension_mapping(
+    conn, table_name: str, id_column: str, natural_key_column: str
+) -> dict[str, int]:
     with conn.cursor() as cur:
         cur.execute(f"select {natural_key_column}, {id_column} from {table_name};")
         return {row[0]: row[1] for row in cur.fetchall()}
@@ -120,7 +127,9 @@ def _insert_bridge_rows(
     for _, row in bridge_df.iterrows():
         natural_key = row[natural_key_column]
         if natural_key not in dimension_mapping:
-            raise KeyError(f"Missing database mapping for {bridge_table} value {natural_key}")
+            raise KeyError(
+                f"Missing database mapping for {bridge_table} value {natural_key}"
+            )
         rows.append((row["paper_id"], dimension_mapping[natural_key]))
 
     query = f"""
@@ -160,7 +169,7 @@ def load_to_supabase(logger: logging.Logger | None = None) -> dict[str, int]:
         warehouse_paper_ids = set(fact_df["paper_id"].tolist())
         new_paper_ids = warehouse_paper_ids - existing_paper_ids
 
-        papers_available = int(len(fact_df))
+        papers_available = len(fact_df)
         duplicates_skipped = int(papers_available - len(new_paper_ids))
 
         _insert_fact_papers(conn, fact_df, new_paper_ids)
@@ -193,7 +202,9 @@ def load_to_supabase(logger: logging.Logger | None = None) -> dict[str, int]:
         category_mapping = _fetch_dimension_mapping(
             conn, "dim_category", "category_id", "category_code"
         )
-        topic_mapping = _fetch_dimension_mapping(conn, "dim_topic", "topic_id", "topic_name")
+        topic_mapping = _fetch_dimension_mapping(
+            conn, "dim_topic", "topic_id", "topic_name"
+        )
 
         filtered_authors = paper_authors_df.copy()
         filtered_categories = paper_categories_df.copy()
@@ -228,9 +239,9 @@ def load_to_supabase(logger: logging.Logger | None = None) -> dict[str, int]:
 
         metrics = {
             "papers_available": papers_available,
-            "new_papers_loaded": int(len(new_paper_ids)),
+            "new_papers_loaded": len(new_paper_ids),
             "duplicates_skipped": duplicates_skipped,
-            "existing_papers": int(len(existing_paper_ids)),
+            "existing_papers": len(existing_paper_ids),
         }
         active_logger.info(
             "Incremental load complete: %s new papers, %s duplicates skipped",

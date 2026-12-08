@@ -1,47 +1,47 @@
 """Read-only research analytics; calendar completeness never verifies ingestion."""
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from typing import Literal
 
 from backend.app.db import fetch_all, fetch_one
 from backend.app.schemas.intelligence import (
-    CoverageData,
-    CoverageResponse,
-    IntelligenceMetadata,
-    TopicOption,
-    TopicsResponse,
-    ComparisonWindow,
-    ReportingInterval,
-    MomentumPoint,
-    MomentumTopic,
-    MomentumData,
-    MomentumResponse,
-    MomentumMatrixTopic,
-    MomentumMatrixData,
-    MomentumMatrixResponse,
     AssociationTopic,
-    RelationshipEdge,
-    RelationshipsData,
-    RelationshipsResponse,
-    HeatmapCategory,
-    HeatmapCell,
-    TopicCategoryHeatmapData,
-    TopicCategoryHeatmapResponse,
+    ComparisonWindow,
     CompositionData,
     CompositionResponse,
     CompositionTopic,
     CompositionTopicCount,
     CompositionWeek,
+    CoverageData,
+    CoverageResponse,
     EvidenceData,
     EvidenceRecord,
     EvidenceResponse,
     EvidenceSort,
+    HeatmapCategory,
+    HeatmapCell,
+    IntelligenceMetadata,
+    MomentumData,
+    MomentumMatrixData,
+    MomentumMatrixResponse,
+    MomentumMatrixTopic,
+    MomentumPoint,
+    MomentumResponse,
+    MomentumTopic,
+    RelationshipEdge,
+    RelationshipsData,
+    RelationshipsResponse,
+    ReportingInterval,
+    TopicCategoryHeatmapData,
+    TopicCategoryHeatmapResponse,
+    TopicOption,
+    TopicsResponse,
 )
-from backend.app.services.retrieval.paper_service import build_paper_filters
 from backend.app.services.analytics.research_filters import (
     publication_date_predicate,
     utc_boundaries,
 )
+from backend.app.services.retrieval.paper_service import build_paper_filters
 
 COVERAGE_WARNING = "Historical ingestion completeness has not been verified."
 TOPIC_WARNING = (
@@ -68,7 +68,9 @@ def _latest_successful_etl() -> tuple[datetime | None, list[str]]:
         types.get("status") not in {"text", "character varying", "character"}
         or types.get("end_time") != "timestamp with time zone"
     ):
-        return None, ["ETL freshness metadata is unavailable or has an unsupported schema."]
+        return None, [
+            "ETL freshness metadata is unavailable or has an unsupported schema."
+        ]
     row = fetch_one(
         """
         select max(end_time) as latest_successful_etl_at
@@ -80,7 +82,7 @@ def _latest_successful_etl() -> tuple[datetime | None, list[str]]:
     timestamp = row["latest_successful_etl_at"] if row else None
     if timestamp is None:
         return None, ["No completed successful ETL execution is recorded."]
-    return timestamp.astimezone(timezone.utc), []
+    return timestamp.astimezone(UTC), []
 
 
 def _metadata(
@@ -226,9 +228,13 @@ def _reporting_context(
         raise AnalyticalWindowError(str(exc)) from exc
     warnings = []
     if row["observed_date_from"] is None:
-        warnings.append("No dated indexed publications are available; reporting history cannot be inferred.")
+        warnings.append(
+            "No dated indexed publications are available; reporting history cannot be inferred."
+        )
     elif start > row["observed_date_to"] or end < row["observed_date_from"]:
-        warnings.append("The reporting interval is outside observed publication bounds; zero counts do not establish absence of research.")
+        warnings.append(
+            "The reporting interval is outside observed publication bounds; zero counts do not establish absence of research."
+        )
     return row, ReportingInterval(date_from=start, date_to=end), warnings
 
 
@@ -251,19 +257,25 @@ def _comparison_windows(
         raise AnalyticalWindowError("window_weeks must be between 2 and 12.")
     lower, upper = utc_boundaries(interval.date_from, interval.date_to)
     if lower is None or upper is None:
-        raise AnalyticalWindowError("Comparison windows require resolved reporting dates.")
-    clock = now if now is not None else datetime.now(timezone.utc)
+        raise AnalyticalWindowError(
+            "Comparison windows require resolved reporting dates."
+        )
+    clock = now if now is not None else datetime.now(UTC)
     if clock.tzinfo is None:
         raise AnalyticalWindowError("Comparison time must be timezone-aware.")
-    eligible_end = min(upper, clock.astimezone(timezone.utc))
+    eligible_end = min(upper, clock.astimezone(UTC))
     end, _ = utc_boundaries(_monday(eligible_end.date()), None)
     duration = timedelta(weeks=window_weeks)
     try:
         middle, start = end - duration, end - 2 * duration
     except OverflowError as exc:
-        raise AnalyticalWindowError("Comparison windows exceed supported calendar boundaries.") from exc
+        raise AnalyticalWindowError(
+            "Comparison windows exceed supported calendar boundaries."
+        ) from exc
     if start < lower:
-        raise AnalyticalWindowError("The reporting interval must contain both complete comparison windows; choose an earlier date_from or fewer window_weeks.")
+        raise AnalyticalWindowError(
+            "The reporting interval must contain both complete comparison windows; choose an earlier date_from or fewer window_weeks."
+        )
     return (
         ComparisonWindow(start=start, end_exclusive=middle),
         ComparisonWindow(start=middle, end_exclusive=end),
@@ -271,7 +283,8 @@ def _comparison_windows(
 
 
 def _weekly_calendar_bounds(
-    interval: ReportingInterval, label: str = "Momentum",
+    interval: ReportingInterval,
+    label: str = "Momentum",
 ) -> tuple[date | None, date | None]:
     """Apply the shared 104 intersecting-week limit before generating a UTC calendar.
 
@@ -288,7 +301,9 @@ def _weekly_calendar_bounds(
     try:
         last + timedelta(days=7)
     except OverflowError as exc:
-        raise AnalyticalWindowError("Weekly calendar boundaries exceed supported dates.") from exc
+        raise AnalyticalWindowError(
+            "Weekly calendar boundaries exceed supported dates."
+        ) from exc
     return first, last
 
 
@@ -298,11 +313,14 @@ def _weekly_bucket(week_start: date, lower: datetime, upper: datetime) -> dict:
     week_lower, _ = utc_boundaries(week_start, None)
     week_upper, _ = utc_boundaries(week_end, None)
     effective_lower, effective_upper = max(lower, week_lower), min(upper, week_upper)
-    return dict(
-        week_start=week_start, week_end_exclusive=week_end,
-        effective_start=effective_lower, effective_end_exclusive=effective_upper,
-        is_partial_week=effective_lower != week_lower or effective_upper != week_upper,
-    )
+    return {
+        "week_start": week_start,
+        "week_end_exclusive": week_end,
+        "effective_start": effective_lower,
+        "effective_end_exclusive": effective_upper,
+        "is_partial_week": effective_lower != week_lower
+        or effective_upper != week_upper,
+    }
 
 
 def get_momentum(
@@ -332,14 +350,19 @@ def get_momentum(
             select topic_id, topic_name from dim_topic
             where (%s::numeric[] is null or topic_id = any(%s::numeric[]))
             order by topic_name, topic_id;
-            """, (selection, selection),
+            """,
+            (selection, selection),
         )
         series = {
-            t["topic_id"]: MomentumTopic(**t, baseline_week_start=None, baseline_count=None, points=[])
+            t["topic_id"]: MomentumTopic(
+                **t, baseline_week_start=None, baseline_count=None, points=[]
+            )
             for t in rows
         }
     else:
-        predicate, params = publication_date_predicate(interval.date_from, interval.date_to)
+        predicate, params = publication_date_predicate(
+            interval.date_from, interval.date_to
+        )
         lower, upper = utc_boundaries(interval.date_from, interval.date_to)
         rows = fetch_all(
             f"""
@@ -367,31 +390,52 @@ def get_momentum(
             from selected_topics t cross join calendar c
             left join weekly_counts w on w.topic_id = t.topic_id and w.week_start = c.week_start
             order by t.topic_name, t.topic_id, c.week_start;
-            """, (selection, selection, first, last, *params),
+            """,
+            (selection, selection, first, last, *params),
         )
         for item in rows:
-            topic = series.setdefault(item["topic_id"], MomentumTopic(
-                topic_id=item["topic_id"], topic_name=item["topic_name"],
-                baseline_week_start=None, baseline_count=None, points=[],
-            ))
+            topic = series.setdefault(
+                item["topic_id"],
+                MomentumTopic(
+                    topic_id=item["topic_id"],
+                    topic_name=item["topic_name"],
+                    baseline_week_start=None,
+                    baseline_count=None,
+                    points=[],
+                ),
+            )
             bucket = _weekly_bucket(item["week_start"], lower, upper)
             if bucket["is_partial_week"] and not include_partial_weeks:
                 continue
-            topic.points.append(MomentumPoint(
-                **bucket, paper_count=item["paper_count"], index_value=None,
-            ))
-        if include_partial_weeks and any(p.is_partial_week for t in series.values() for p in t.points):
-            warnings.append("Partial boundary weeks contain clipped counts and are not comparable to full-week volumes.")
+            topic.points.append(
+                MomentumPoint(
+                    **bucket,
+                    paper_count=item["paper_count"],
+                    index_value=None,
+                )
+            )
+        if include_partial_weeks and any(
+            p.is_partial_week for t in series.values() for p in t.points
+        ):
+            warnings.append(
+                "Partial boundary weeks contain clipped counts and are not comparable to full-week volumes."
+            )
         if mode == "index":
             for topic in series.values():
-                baseline = next((p for p in topic.points if not p.is_partial_week), None)
+                baseline = next(
+                    (p for p in topic.points if not p.is_partial_week), None
+                )
                 if baseline is None:
-                    warnings.append(f"{topic.topic_name}: no full baseline week; index values are unavailable.")
+                    warnings.append(
+                        f"{topic.topic_name}: no full baseline week; index values are unavailable."
+                    )
                     continue
                 topic.baseline_week_start = baseline.week_start
                 topic.baseline_count = baseline.paper_count
                 if baseline.paper_count == 0:
-                    warnings.append(f"{topic.topic_name}: the first full baseline week has zero indexed papers; index values are unavailable.")
+                    warnings.append(
+                        f"{topic.topic_name}: the first full baseline week has zero indexed papers; index values are unavailable."
+                    )
                     continue
                 for point in topic.points:
                     point.index_value = 100.0 * point.paper_count / baseline.paper_count
@@ -419,7 +463,9 @@ def get_momentum_matrix(
     previous = recent = None
     if interval.date_from is not None and interval.date_to is not None:
         previous, recent = _comparison_windows(interval, window_weeks)
-    predicate, date_params = publication_date_predicate(interval.date_from, interval.date_to)
+    predicate, date_params = publication_date_predicate(
+        interval.date_from, interval.date_to
+    )
     selection = topic_ids or None
     rows = fetch_all(
         f"""
@@ -445,9 +491,15 @@ def get_momentum_matrix(
         group by t.topic_id, t.topic_name
         order by t.topic_name, t.topic_id;
         """,
-        (selection, selection,
-         previous.start if previous else None, previous.end_exclusive if previous else None,
-         recent.start if recent else None, recent.end_exclusive if recent else None, *date_params),
+        (
+            selection,
+            selection,
+            previous.start if previous else None,
+            previous.end_exclusive if previous else None,
+            recent.start if recent else None,
+            recent.end_exclusive if recent else None,
+            *date_params,
+        ),
     )
     topics = []
     for item in rows:
@@ -461,18 +513,27 @@ def get_momentum_matrix(
             state = "declining"
         else:
             state = "stable"
-        topics.append(MomentumMatrixTopic(
-            **item, absolute_change=change,
-            growth_percent=100.0 * change / old if old else None,
-            growth_state=state, low_baseline=old < LOW_BASELINE_THRESHOLD,
-        ))
+        topics.append(
+            MomentumMatrixTopic(
+                **item,
+                absolute_change=change,
+                growth_percent=100.0 * change / old if old else None,
+                growth_state=state,
+                low_baseline=old < LOW_BASELINE_THRESHOLD,
+            )
+        )
     if any(t.low_baseline for t in topics):
-        warnings.append("Some previous-window counts are below 10; growth percentages are sensitive to small baselines. This threshold is a product heuristic, not a significance test.")
+        warnings.append(
+            "Some previous-window counts are below 10; growth percentages are sensitive to small baselines. This threshold is a product heuristic, not a significance test."
+        )
     return MomentumMatrixResponse(
         meta=_metadata(row, date_from, date_to, warnings),
         data=MomentumMatrixData(
-            window_weeks=window_weeks, interval=interval,
-            previous_window=previous, recent_window=recent, topics=topics,
+            window_weeks=window_weeks,
+            interval=interval,
+            previous_window=previous,
+            recent_window=recent,
+            topics=topics,
         ),
     )
 
@@ -491,7 +552,8 @@ def _association_ctes(
     """
     predicate, params = publication_date_predicate(date_from, date_to)
     selection = topic_ids or None
-    return f"""
+    return (
+        f"""
         with indexed_papers as (
             select paper_id, published_date, primary_category from fact_papers
         ), bounds as (
@@ -522,10 +584,14 @@ def _association_ctes(
             left join topic_papers tp on tp.topic_id = t.topic_id
             group by t.topic_id, t.topic_name
         )
-    """, (*params, selection, selection)
+    """,
+        (*params, selection, selection),
+    )
 
 
-def _association_ratio(numerator: int, denominator: int, scale: int = 1) -> float | None:
+def _association_ratio(
+    numerator: int, denominator: int, scale: int = 1
+) -> float | None:
     """Round fractions/percentages to six decimal places; zero denominators yield null.
 
     JSON numeric serialization does not pad trailing zeros. Ratios describe
@@ -547,7 +613,8 @@ def get_relationships(
     """
     ctes, params = _association_ctes(date_from, date_to, topic_ids)
     row = fetch_one(
-        ctes + """
+        ctes
+        + """
         , pair_counts as (
             -- Canonical ordering excludes self/reverse links. Each shared stored
             -- ID counts once per pair, even when a paper belongs to several topics.
@@ -564,7 +631,8 @@ def get_relationships(
             coalesce((select jsonb_agg(to_jsonb(e) order by e.topic_a_id, e.topic_b_id)
                       from pair_counts e), '[]'::jsonb) as edges
         from bounds;
-        """, (*params, min_shared_papers),
+        """,
+        (*params, min_shared_papers),
     )
     if row is None:
         raise RuntimeError("Relationship aggregation returned no row.")
@@ -573,19 +641,33 @@ def get_relationships(
     edges = []
     for edge in row["edges"]:
         union = (
-            totals[edge["topic_a_id"]] + totals[edge["topic_b_id"]]
+            totals[edge["topic_a_id"]]
+            + totals[edge["topic_b_id"]]
             - edge["shared_paper_count"]
         )
-        edges.append(RelationshipEdge(
-            **edge, jaccard_similarity=_association_ratio(edge["shared_paper_count"], union),
-        ))
+        edges.append(
+            RelationshipEdge(
+                **edge,
+                jaccard_similarity=_association_ratio(
+                    edge["shared_paper_count"], union
+                ),
+            )
+        )
     return RelationshipsResponse(
-        meta=_metadata(row, date_from, date_to, [
-            "Topic co-occurrence represents association within indexed papers, not temporal convergence.",
-        ]),
+        meta=_metadata(
+            row,
+            date_from,
+            date_to,
+            [
+                "Topic co-occurrence represents association within indexed papers, not temporal convergence.",
+            ],
+        ),
         data=RelationshipsData(
-            date_from=date_from, date_to=date_to,
-            min_shared_papers=min_shared_papers, nodes=nodes, edges=edges,
+            date_from=date_from,
+            date_to=date_to,
+            min_shared_papers=min_shared_papers,
+            nodes=nodes,
+            edges=edges,
         ),
     )
 
@@ -619,7 +701,8 @@ def get_topic_category_heatmap(
     else:
         raise ValueError("category_scope must be all or primary.")
     row = fetch_one(
-        ctes + f"""
+        ctes
+        + f"""
         , category_papers as ({memberships}), category_counts as (
             -- This denominator deliberately does not join topic_papers: it must
             -- include untagged papers and papers with only unselected topics.
@@ -643,7 +726,8 @@ def get_topic_category_heatmap(
             coalesce((select jsonb_agg(to_jsonb(x) order by x.topic_id, x.category_id)
                       from cell_counts x), '[]'::jsonb) as cells
         from bounds;
-        """, params,
+        """,
+        params,
     )
     if row is None:
         raise RuntimeError("Heatmap aggregation returned no row.")
@@ -659,21 +743,39 @@ def get_topic_category_heatmap(
     for topic in topics:
         for category in categories:
             count = observed.get((topic.topic_id, category.category_id), 0)
-            cells.append(HeatmapCell(
-                topic_id=topic.topic_id, category_id=category.category_id, paper_count=count,
-                category_prevalence_pct=_association_ratio(count, category.paper_count, 100),
-                topic_distribution_pct=_association_ratio(count, topic.paper_count, 100),
-            ))
-    warnings = ["Papers may belong to multiple topics and categories; summed cells are not a distinct-paper total."]
+            cells.append(
+                HeatmapCell(
+                    topic_id=topic.topic_id,
+                    category_id=category.category_id,
+                    paper_count=count,
+                    category_prevalence_pct=_association_ratio(
+                        count, category.paper_count, 100
+                    ),
+                    topic_distribution_pct=_association_ratio(
+                        count, topic.paper_count, 100
+                    ),
+                )
+            )
+    warnings = [
+        "Papers may belong to multiple topics and categories; summed cells are not a distinct-paper total."
+    ]
     if category_scope == "all":
-        warnings.append("Topic distribution percentages may sum above 100% across associated categories.")
+        warnings.append(
+            "Topic distribution percentages may sum above 100% across associated categories."
+        )
     else:
-        warnings.append("Primary-category distributions sum to 100% only when every topic paper has a valid primary-category mapping.")
+        warnings.append(
+            "Primary-category distributions sum to 100% only when every topic paper has a valid primary-category mapping."
+        )
     return TopicCategoryHeatmapResponse(
         meta=_metadata(row, date_from, date_to, warnings),
         data=TopicCategoryHeatmapData(
-            date_from=date_from, date_to=date_to, category_scope=category_scope,
-            topics=topics, categories=categories, cells=cells,
+            date_from=date_from,
+            date_to=date_to,
+            category_scope=category_scope,
+            topics=topics,
+            categories=categories,
+            cells=cells,
         ),
     )
 
@@ -698,11 +800,14 @@ def get_composition(
         rows = fetch_all(
             """select topic_id, topic_name from dim_topic
                where (%s::numeric[] is null or topic_id = any(%s::numeric[]))
-               order by topic_name, topic_id;""", (selection, selection),
+               order by topic_name, topic_id;""",
+            (selection, selection),
         )
         topics = [CompositionTopic(**topic) for topic in rows]
     else:
-        predicate, params = publication_date_predicate(interval.date_from, interval.date_to)
+        predicate, params = publication_date_predicate(
+            interval.date_from, interval.date_to
+        )
         row = fetch_one(
             f"""
             with selected_topics as (
@@ -752,7 +857,8 @@ def get_composition(
                           from selected_topics t), '[]'::jsonb) as topics,
                 coalesce((select jsonb_agg(to_jsonb(w) order by w.week_start)
                           from week_rows w), '[]'::jsonb) as weeks;
-            """, (selection, selection, first, last, *params),
+            """,
+            (selection, selection, first, last, *params),
         )
         if row is None:
             raise RuntimeError("Composition aggregation returned no row.")
@@ -760,18 +866,33 @@ def get_composition(
         lower, upper = utc_boundaries(interval.date_from, interval.date_to)
         for week in row["weeks"]:
             # jsonb calendar dates arrive as ISO strings, unlike cursor date columns.
-            bucket = _weekly_bucket(date.fromisoformat(week["week_start"]), lower, upper)
+            bucket = _weekly_bucket(
+                date.fromisoformat(week["week_start"]), lower, upper
+            )
             if bucket["is_partial_week"] and not include_partial_weeks:
                 continue
-            weeks.append(CompositionWeek(
-                **bucket, total_papers=week["total_papers"],
-                topics=[CompositionTopicCount(
-                    **topic, prevalence_pct=_association_ratio(topic["topic_papers"], week["total_papers"], 100),
-                ) for topic in week["topics"]],
-            ))
+            weeks.append(
+                CompositionWeek(
+                    **bucket,
+                    total_papers=week["total_papers"],
+                    topics=[
+                        CompositionTopicCount(
+                            **topic,
+                            prevalence_pct=_association_ratio(
+                                topic["topic_papers"], week["total_papers"], 100
+                            ),
+                        )
+                        for topic in week["topics"]
+                    ],
+                )
+            )
         if any(week.is_partial_week for week in weeks):
-            warnings.append("Partial boundary weeks contain clipped cohorts; prevalence uses only papers inside their effective boundaries.")
-    warnings.append("Topic prevalence overlaps and may sum above 100%; denominators include untagged publications.")
+            warnings.append(
+                "Partial boundary weeks contain clipped cohorts; prevalence uses only papers inside their effective boundaries."
+            )
+    warnings.append(
+        "Topic prevalence overlaps and may sum above 100%; denominators include untagged publications."
+    )
     return CompositionResponse(
         meta=_metadata(bounds, date_from, date_to, warnings),
         data=CompositionData(interval=interval, topics=topics, weeks=weeks),
@@ -836,7 +957,7 @@ def get_evidence(
         ), cohort_papers as materialized (
             -- Preserve the original analytical population before keyword refinement.
             select p.paper_id, p.published_date, p.title, p.abstract from fact_papers p
-            where {' and '.join(conditions)}
+            where {" and ".join(conditions)}
         ), matching_papers as (
             select p.paper_id, p.published_date, p.title from cohort_papers p
             {keyword_where}
@@ -855,7 +976,8 @@ def get_evidence(
             coalesce((select jsonb_agg(to_jsonb(r) order by {order_clause})
                       from records r), '[]'::jsonb) as records
         from bounds;
-        """, (*params, *keyword_params, limit, offset),
+        """,
+        (*params, *keyword_params, limit, offset),
     )
     if row is None:
         raise RuntimeError("Evidence aggregation returned no row.")
@@ -863,7 +985,11 @@ def get_evidence(
     return EvidenceResponse(
         meta=_metadata(row, date_from, date_to),
         data=EvidenceData(
-            total=row["total"], supporting_total=row["supporting_total"], limit=limit, offset=offset,
-            has_more=offset + len(records) < row["total"], records=records,
+            total=row["total"],
+            supporting_total=row["supporting_total"],
+            limit=limit,
+            offset=offset,
+            has_more=offset + len(records) < row["total"],
+            records=records,
         ),
     )

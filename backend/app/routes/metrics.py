@@ -2,7 +2,6 @@ from fastapi import APIRouter, HTTPException
 
 from backend.app.services.analytics.metrics_service import get_dashboard_metrics
 
-
 router = APIRouter(
     prefix="/metrics",
     tags=["Metrics"],

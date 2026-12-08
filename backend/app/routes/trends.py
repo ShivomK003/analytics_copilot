@@ -9,7 +9,6 @@ from backend.app.services.analytics.trends_service import (
     get_weekly_paper_counts,
 )
 
-
 router = APIRouter(
     prefix="/trends",
     tags=["Trends"],

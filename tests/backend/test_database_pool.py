@@ -8,9 +8,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+from backend.app.errors import DatabasePoolTimeout
 from tests.backend.test_intelligence_api import main, request, routes
 from tests.backend.test_research_filters import filters
-from backend.app.errors import DatabasePoolTimeout
 
 
 def isolated_database_module():
@@ -103,16 +103,29 @@ class DatabasePoolTests(unittest.TestCase):
             with self.db.get_pooled_connection():
                 if not release.wait(2):
                     raise AssertionError("Test did not release connections")
-                return routes.CoverageResponse(meta={}, data={
-                    "total_indexed_papers": 0, "dated_papers": 0,
-                    "undated_papers": 0, "tagged_papers": 0,
-                    "untagged_papers": 0, "total_topics": 8,
-                    "observed_date_from": None, "observed_date_to": None,
-                    "latest_successful_etl_at": None,
-                })
+                return routes.CoverageResponse(
+                    meta={},
+                    data={
+                        "total_indexed_papers": 0,
+                        "dated_papers": 0,
+                        "undated_papers": 0,
+                        "tagged_papers": 0,
+                        "untagged_papers": 0,
+                        "total_topics": 8,
+                        "observed_date_from": None,
+                        "observed_date_to": None,
+                        "latest_successful_etl_at": None,
+                    },
+                )
 
-        with patch.object(routes, "get_coverage", side_effect=coverage_service), ThreadPoolExecutor(max_workers=16) as executor:
-            futures = [executor.submit(request, main.app, "/intelligence/coverage") for _ in range(16)]
+        with (
+            patch.object(routes, "get_coverage", side_effect=coverage_service),
+            ThreadPoolExecutor(max_workers=16) as executor,
+        ):
+            futures = [
+                executor.submit(request, main.app, "/intelligence/coverage")
+                for _ in range(16)
+            ]
             try:
                 self.assertTrue(gate.all_attempting.wait(1))
                 self.assertTrue(self.pool.at_capacity.wait(1))
@@ -149,7 +162,7 @@ class DatabasePoolTests(unittest.TestCase):
         """Waiting expires and later acquisition still succeeds."""
         self.db.POOL_ACQUIRE_TIMEOUT_SECONDS = 0.01
         with self.db.get_pooled_connection():
-            with self.assertRaises(DatabasePoolTimeout):
+            with self.assertRaises(DatabasePoolTimeout):  # noqa: SIM117
                 with self.db.get_pooled_connection():
                     self.fail("Timed-out acquisition yielded a connection")
             self.assertEqual(self.pool.acquisitions, 1)
@@ -159,10 +172,12 @@ class DatabasePoolTests(unittest.TestCase):
 
     def test_checkout_failure_releases_permit(self):
         """Connection-open failures do not consume capacity permanently."""
-        with patch.object(self.pool, "getconn", side_effect=RuntimeError("open failed")):
-            with self.assertRaisesRegex(RuntimeError, "open failed"):
-                with self.db.get_pooled_connection():
-                    pass
+        with (  # noqa: SIM117
+            patch.object(self.pool, "getconn", side_effect=RuntimeError("open failed")),
+            self.assertRaisesRegex(RuntimeError, "open failed"),
+        ):
+            with self.db.get_pooled_connection():
+                pass
         with self.db.get_pooled_connection():
             pass
         self.assertFalse(self.pool.active)
@@ -172,7 +187,9 @@ class DatabasePoolTests(unittest.TestCase):
         for helper in (self.db.fetch_one, self.db.fetch_all):
             with self.subTest(helper=helper.__name__):
                 conn = MagicMock()
-                conn.cursor.return_value.__enter__.return_value.execute.side_effect = RuntimeError("query failed")
+                conn.cursor.return_value.__enter__.return_value.execute.side_effect = (
+                    RuntimeError("query failed")
+                )
                 with patch.object(self.pool, "getconn", return_value=conn):
                     self.pool.active.add(conn)
                     with self.assertRaisesRegex(RuntimeError, "query failed"):
@@ -184,7 +201,7 @@ class DatabasePoolTests(unittest.TestCase):
 
     def test_rollback_failure_still_returns_connection_and_permit(self):
         """Rollback exceptions cannot bypass the checkout's finally block."""
-        with self.assertRaisesRegex(RuntimeError, "rollback failed"):
+        with self.assertRaisesRegex(RuntimeError, "rollback failed"):  # noqa: SIM117
             with self.db.get_pooled_connection() as conn:
                 conn.rollback.side_effect = RuntimeError("rollback failed")
                 raise RuntimeError("query failed")
@@ -201,7 +218,7 @@ class DatabasePoolTests(unittest.TestCase):
                 raise RuntimeError("return rollback failed")
             original(conn, close=True)
 
-        with patch.object(self.pool, "putconn", side_effect=return_connection):
+        with patch.object(self.pool, "putconn", side_effect=return_connection):  # noqa: SIM117
             with self.assertRaisesRegex(RuntimeError, "return rollback failed"):
                 with self.db.get_pooled_connection() as conn:
                     pass
@@ -224,10 +241,19 @@ class PoolHttpTests(unittest.TestCase):
     def test_legacy_route_wrapped_timeout_is_503(self):
         """Existing Explorer handlers use the same capacity error policy."""
         from backend.app.routes import metrics
-        with patch.object(metrics, "get_dashboard_metrics", side_effect=DatabasePoolTimeout("private details")):
-            self.assertEqual(request(main.app, "/metrics"), (
-                503, {"detail": "Database is temporarily busy. Please retry."},
-            ))
+
+        with patch.object(
+            metrics,
+            "get_dashboard_metrics",
+            side_effect=DatabasePoolTimeout("private details"),
+        ):
+            self.assertEqual(
+                request(main.app, "/metrics"),
+                (
+                    503,
+                    {"detail": "Database is temporarily busy. Please retry."},
+                ),
+            )
 
     def test_timeout_response_advertises_retry_after(self):
         """Temporary unavailability retains JSON content type and a retry hint."""
@@ -239,22 +265,45 @@ class PoolHttpTests(unittest.TestCase):
     def test_route_timeouts_are_structured_503(self):
         """Every intelligence route preserves pool unavailability as HTTP 503."""
         names = {
-            "coverage": "get_coverage", "topics": "get_topic_options",
-            "momentum": "get_momentum", "momentum-matrix": "get_momentum_matrix",
+            "coverage": "get_coverage",
+            "topics": "get_topic_options",
+            "momentum": "get_momentum",
+            "momentum-matrix": "get_momentum_matrix",
             "relationships": "get_relationships",
             "topic-category-heatmap": "get_topic_category_heatmap",
-            "composition": "get_composition", "evidence": "get_evidence",
+            "composition": "get_composition",
+            "evidence": "get_evidence",
         }
         for path, function in names.items():
-            with self.subTest(path=path), patch.object(routes, function, side_effect=DatabasePoolTimeout("private details")):
-                self.assertEqual(request(main.app, "/intelligence/" + path), (
-                    503, {"detail": "Database is temporarily busy. Please retry."},
-                ))
+            with (
+                self.subTest(path=path),
+                patch.object(
+                    routes, function, side_effect=DatabasePoolTimeout("private details")
+                ),
+            ):
+                self.assertEqual(
+                    request(main.app, "/intelligence/" + path),
+                    (
+                        503,
+                        {"detail": "Database is temporarily busy. Please retry."},
+                    ),
+                )
 
     def test_dependency_timeouts_are_structured_503(self):
         """Topic and category validators preserve capacity timeout classification."""
-        for path, query in (("momentum", "topic_id=1"), ("evidence", "topic_id=1"), ("evidence", "category=cs.AI")):
-            with self.subTest(path=path, query=query), patch.object(filters, "fetch_all", side_effect=DatabasePoolTimeout("private details")):
+        for path, query in (
+            ("momentum", "topic_id=1"),
+            ("evidence", "topic_id=1"),
+            ("evidence", "category=cs.AI"),
+        ):
+            with (
+                self.subTest(path=path, query=query),
+                patch.object(
+                    filters,
+                    "fetch_all",
+                    side_effect=DatabasePoolTimeout("private details"),
+                ),
+            ):
                 status, body = request(main.app, "/intelligence/" + path, query)
                 self.assertEqual(status, 503)
                 self.assertNotIn("private", str(body))
@@ -262,14 +311,28 @@ class PoolHttpTests(unittest.TestCase):
     def test_topic_database_failures_have_identical_generic_json(self):
         """Unexpected topic validation failures never expose database details."""
         for path in ("momentum", "evidence"):
-            with self.subTest(path=path), patch.object(filters, "fetch_all", side_effect=RuntimeError("private database details")):
-                self.assertEqual(request(main.app, "/intelligence/" + path, "topic_id=1"), (
-                    500, {"detail": "Unable to validate topics."},
-                ))
+            with (
+                self.subTest(path=path),
+                patch.object(
+                    filters,
+                    "fetch_all",
+                    side_effect=RuntimeError("private database details"),
+                ),
+            ):
+                self.assertEqual(
+                    request(main.app, "/intelligence/" + path, "topic_id=1"),
+                    (
+                        500,
+                        {"detail": "Unable to validate topics."},
+                    ),
+                )
 
     def test_unknown_topics_remain_422(self):
         """Client validation is distinct from availability failures."""
         for path in ("momentum", "evidence"):
-            with self.subTest(path=path), patch.object(filters, "fetch_all", return_value=[]):
+            with (
+                self.subTest(path=path),
+                patch.object(filters, "fetch_all", return_value=[]),
+            ):
                 status, _ = request(main.app, "/intelligence/" + path, "topic_id=123")
                 self.assertEqual(status, 422)

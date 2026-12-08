@@ -4,7 +4,7 @@ import random
 import time
 from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlencode
 
@@ -55,8 +55,12 @@ class _RequestPacer:
 
     def wait(self, retry_delay: float = 0) -> float:
         """Wait for the larger of retry cooldown and remaining minimum spacing."""
-        remaining = 0.0 if self.last_attempt_at is None else max(
-            0.0, REQUEST_DELAY_SECONDS - (time.monotonic() - self.last_attempt_at)
+        remaining = (
+            0.0
+            if self.last_attempt_at is None
+            else max(
+                0.0, REQUEST_DELAY_SECONDS - (time.monotonic() - self.last_attempt_at)
+            )
         )
         delay = max(retry_delay, remaining, self.server_retry_at - time.monotonic())
         if delay > 0:
@@ -64,7 +68,9 @@ class _RequestPacer:
         return delay
 
 
-_REQUEST_PACER: ContextVar[_RequestPacer | None] = ContextVar("arxiv_request_pacer", default=None)
+_REQUEST_PACER: ContextVar[_RequestPacer | None] = ContextVar(
+    "arxiv_request_pacer", default=None
+)
 
 
 @contextmanager
@@ -95,14 +101,16 @@ def _retry_after_seconds(value: str | None) -> float | None:
             deadline = parsedate_to_datetime(value)
             if deadline.tzinfo is None:
                 # Obsolete asctime HTTP dates omit GMT but still denote UTC.
-                deadline = deadline.replace(tzinfo=timezone.utc)
-            seconds = max(0.0, (deadline - datetime.now(timezone.utc)).total_seconds())
+                deadline = deadline.replace(tzinfo=UTC)
+            seconds = max(0.0, (deadline - datetime.now(UTC)).total_seconds())
         except (TypeError, ValueError, OverflowError):
             return None
     return seconds if math.isfinite(seconds) and seconds >= 0 else None
 
 
-def _retry_delay(attempt: int, status: int | None, server_delay: float | None) -> float | None:
+def _retry_delay(
+    attempt: int, status: int | None, server_delay: float | None
+) -> float | None:
     """Calculate capped exponential backoff with positive jitter and a server lower bound.
 
     None means the server requires more than the 120-second sleep budget: fail the
@@ -111,9 +119,14 @@ def _retry_delay(attempt: int, status: int | None, server_delay: float | None) -
     """
     if server_delay is not None and server_delay > MAX_RETRY_DELAY_SECONDS:
         return None
-    base = RATE_LIMIT_RETRY_DELAY_SECONDS if status == 429 else INITIAL_RETRY_DELAY_SECONDS
-    exponential = min(MAX_RETRY_DELAY_SECONDS, base * (2 ** attempt))
-    jittered = min(MAX_RETRY_DELAY_SECONDS, exponential * (1 + random.uniform(0, RETRY_JITTER_FRACTION)))
+    base = (
+        RATE_LIMIT_RETRY_DELAY_SECONDS if status == 429 else INITIAL_RETRY_DELAY_SECONDS
+    )
+    exponential = min(MAX_RETRY_DELAY_SECONDS, base * (2**attempt))
+    jittered = min(
+        MAX_RETRY_DELAY_SECONDS,
+        exponential * (1 + random.uniform(0, RETRY_JITTER_FRACTION)),
+    )
     return max(jittered, server_delay or 0.0)
 
 
@@ -127,9 +140,7 @@ def build_query(
     search_query = f"cat:{category}"
 
     if date_from and date_to:
-        search_query += (
-            f" AND submittedDate:[{date_from} TO {date_to}]"
-        )
+        search_query += f" AND submittedDate:[{date_from} TO {date_to}]"
 
     params = {
         "search_query": search_query,
@@ -192,25 +203,37 @@ def fetch_category(
         if pacer.cooldown_exceeded:
             active_logger.error(
                 "arXiv request blocked category=%s offset=%s; run Retry-After exceeds sleep budget, no early retry",
-                category, start,
+                category,
+                start,
             )
             return []
         actual_delay = pacer.wait(retry_delay)
         if attempt:
             active_logger.warning(
                 "arXiv retry category=%s offset=%s status=%s failure=%s retry=%s/%s delay=%.3fs",
-                category, start, status_code, failure_kind, attempt, MAX_RETRIES, actual_delay,
+                category,
+                start,
+                status_code,
+                failure_kind,
+                attempt,
+                MAX_RETRIES,
+                actual_delay,
             )
         status_code = None
         retry_after = None
         try:
             pacer.last_attempt_at = time.monotonic()
             response = client.get(
-                url, timeout=timeout, headers={"User-Agent": ARXIV_USER_AGENT},
+                url,
+                timeout=timeout,
+                headers={"User-Agent": ARXIV_USER_AGENT},
             )
             response.raise_for_status()
             break
-        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+        except (
+            requests.exceptions.Timeout,
+            requests.exceptions.ConnectionError,
+        ) as exc:
             failure_kind = type(exc).__name__
         except requests.exceptions.HTTPError as exc:
             status_code = exc.response.status_code if exc.response is not None else None
@@ -218,14 +241,23 @@ def fetch_category(
             if status_code not in TRANSIENT_HTTP_STATUSES:
                 active_logger.error(
                     "arXiv request failed category=%s offset=%s status=%s attempt=%s/%s; non-retryable HTTP error",
-                    category, start, status_code, attempt + 1, MAX_RETRIES + 1,
+                    category,
+                    start,
+                    status_code,
+                    attempt + 1,
+                    MAX_RETRIES + 1,
                 )
                 return []
             retry_after = exc.response.headers.get("Retry-After")
         except requests.RequestException as exc:
             active_logger.error(
                 "arXiv request failed category=%s offset=%s status=%s attempt=%s/%s failure=%s",
-                category, start, status_code, attempt + 1, MAX_RETRIES + 1, type(exc).__name__,
+                category,
+                start,
+                status_code,
+                attempt + 1,
+                MAX_RETRIES + 1,
+                type(exc).__name__,
             )
             return []
         server_delay = _retry_after_seconds(retry_after)
@@ -233,14 +265,23 @@ def fetch_category(
         if attempt == MAX_RETRIES:
             active_logger.error(
                 "arXiv retries exhausted category=%s offset=%s status=%s attempts=%s failure=%s",
-                category, start, status_code, MAX_RETRIES + 1, failure_kind,
+                category,
+                start,
+                status_code,
+                MAX_RETRIES + 1,
+                failure_kind,
             )
             return []
         retry_delay = _retry_delay(attempt, status_code, server_delay)
         if retry_delay is None:
             active_logger.error(
                 "arXiv request failed category=%s offset=%s status=%s attempt=%s/%s; Retry-After exceeds %.1fs budget, no early retry",
-                category, start, status_code, attempt + 1, MAX_RETRIES + 1, MAX_RETRY_DELAY_SECONDS,
+                category,
+                start,
+                status_code,
+                attempt + 1,
+                MAX_RETRIES + 1,
+                MAX_RETRY_DELAY_SECONDS,
             )
             return []
 
@@ -267,13 +308,9 @@ def fetch_category(
 
     # Capture pagination metadata
     try:
-        total_results = int(
-            feed.feed.get("opensearch_totalresults", -1)
-        )
+        total_results = int(feed.feed.get("opensearch_totalresults", -1))
 
-        start_index = int(
-            feed.feed.get("opensearch_startindex", -1)
-        )
+        start_index = int(feed.feed.get("opensearch_startindex", -1))
 
     except (ValueError, TypeError):
         active_logger.error(
@@ -302,23 +339,12 @@ def fetch_category(
     papers: list[dict] = []
 
     for entry in feed.entries:
-
         arxiv_url = getattr(entry, "id", "")
-        paper_id = (
-            arxiv_url.split("/abs/")[-1]
-            if arxiv_url
-            else ""
-        )
+        paper_id = arxiv_url.split("/abs/")[-1] if arxiv_url else ""
 
-        authors = [
-            author.name
-            for author in getattr(entry, "authors", [])
-        ]
+        authors = [author.name for author in getattr(entry, "authors", [])]
 
-        categories = [
-            tag["term"]
-            for tag in getattr(entry, "tags", [])
-        ]
+        categories = [tag["term"] for tag in getattr(entry, "tags", [])]
 
         pdf_url = next(
             (
@@ -326,9 +352,7 @@ def fetch_category(
                 for link in getattr(entry, "links", [])
                 if getattr(link, "type", "") == "application/pdf"
             ),
-            arxiv_url.replace("/abs/", "/pdf/")
-            if arxiv_url
-            else "",
+            arxiv_url.replace("/abs/", "/pdf/") if arxiv_url else "",
         )
 
         primary_category = getattr(
@@ -340,12 +364,8 @@ def fetch_category(
         papers.append(
             {
                 "paper_id": paper_id,
-                "title": clean_text(
-                    getattr(entry, "title", "")
-                ),
-                "abstract": clean_text(
-                    getattr(entry, "summary", "")
-                ),
+                "title": clean_text(getattr(entry, "title", "")),
+                "abstract": clean_text(getattr(entry, "summary", "")),
                 "authors": ", ".join(authors),
                 "primary_category": primary_category,
                 "all_categories": ", ".join(categories),
@@ -371,8 +391,7 @@ def fetch_category(
     fetch_category.last_request_succeeded = True
 
     active_logger.info(
-        "Fetched %s papers for %s "
-        "(offset=%s, total_available=%s)",
+        "Fetched %s papers for %s (offset=%s, total_available=%s)",
         len(papers),
         category,
         start,
@@ -380,6 +399,7 @@ def fetch_category(
     )
 
     return papers
+
 
 @arxiv_request_run()
 def fetch_category_backfill(
@@ -408,10 +428,7 @@ def fetch_category_backfill(
     start = 0
     expected_total: int | None = None
 
-    with (
-        nullcontext(session) if session is not None else requests.Session()
-    ) as client:
-
+    with nullcontext(session) if session is not None else requests.Session() as client:
         for page_number in range(max_pages):
             active_logger.info(
                 "Backfilling %s: page=%s, offset=%s",
@@ -432,17 +449,14 @@ def fetch_category_backfill(
 
             # 1. Fail immediately if the API request failed
             if not fetch_category.last_request_succeeded:
-                raise RuntimeError(
-                    f"Backfill failed for {category} at offset {start}"
-                )
+                raise RuntimeError(f"Backfill failed for {category} at offset {start}")
 
             # 2. Read the total number of matching papers
             reported_total = fetch_category.last_total_results
 
             if reported_total < 0:
                 raise RuntimeError(
-                    f"Missing pagination metadata for {category} "
-                    f"at offset {start}"
+                    f"Missing pagination metadata for {category} at offset {start}"
                 )
 
             if expected_total is None:
@@ -490,12 +504,12 @@ def fetch_category_backfill(
             # 7. Move to the next page
             start += page_size
 
-
     raise RuntimeError(
         f"Backfill for {category} reached max_pages={max_pages}. "
         f"Retrieved {len(papers)}/{expected_total} papers. "
         "Narrow the date range or increase max_pages."
     )
+
 
 @arxiv_request_run()
 def extract_arxiv_data(
@@ -504,16 +518,12 @@ def extract_arxiv_data(
 ) -> dict[str, int]:
     active_logger = logger or logging.getLogger("etl")
 
-    selected_categories = (
-        ARXIV_CATEGORIES if categories is None else categories
-    )
+    selected_categories = ARXIV_CATEGORIES if categories is None else categories
 
     # Rolling three-day window in UTC
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
-    date_from = (
-        now - timedelta(days=3)
-    ).strftime("%Y%m%d0000")
+    date_from = (now - timedelta(days=3)).strftime("%Y%m%d0000")
 
     date_to = now.strftime("%Y%m%d%H%M")
 
@@ -529,7 +539,6 @@ def extract_arxiv_data(
     categories_failed = 0
 
     for category in selected_categories:
-
         try:
             papers = fetch_category_backfill(
                 category=category,
@@ -558,10 +567,7 @@ def extract_arxiv_data(
         )
 
     # Deduplicate papers appearing in multiple categories
-    unique_papers = {
-        paper["paper_id"]: paper
-        for paper in all_papers
-    }
+    unique_papers = {paper["paper_id"]: paper for paper in all_papers}
 
     raw_df = pd.DataFrame(
         unique_papers.values(),
@@ -584,6 +590,7 @@ def extract_arxiv_data(
     )
 
     return metrics
+
 
 def main() -> None:
     extract_arxiv_data()

@@ -38,14 +38,16 @@ def validate_arxiv_data(
 
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report: dict[str, int | str] = {
-        "papers_fetched": int(len(df)),
+        "papers_fetched": len(df),
         "missing_paper_id": int(df["paper_id"].apply(is_empty).sum()),
         "missing_titles": int(df["title"].apply(is_empty).sum()),
         "missing_abstracts": int(df["abstract"].apply(is_empty).sum()),
         "missing_authors": int(df["authors"].apply(is_empty).sum()),
         "invalid_published_date": int(published_dates.isna().sum()),
         "duplicate_paper_id": int(df["paper_id"].duplicated().sum()),
-        "papers_without_detected_topics": int(df["detected_topics"].apply(is_empty).sum()),
+        "papers_without_detected_topics": int(
+            df["detected_topics"].apply(is_empty).sum()
+        ),
     }
 
     has_failure = any(int(report[key]) > 0 for key in CRITICAL_KEYS)

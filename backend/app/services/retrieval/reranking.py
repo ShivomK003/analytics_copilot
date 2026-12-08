@@ -1,4 +1,3 @@
-
 """Cross-encoder reranking for hybrid research retrieval."""
 
 from functools import lru_cache
@@ -51,10 +50,7 @@ def search_reranked_papers(
     pairs = [
         (
             query,
-            (
-                f"{paper.get('title') or ''}\n\n"
-                f"{paper.get('abstract') or ''}"
-            ),
+            (f"{paper.get('title') or ''}\n\n{paper.get('abstract') or ''}"),
         )
         for paper in candidates
     ]

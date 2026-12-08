@@ -1,22 +1,41 @@
 """Database-independent tests of analytical date and selection conventions."""
 
 import unittest
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from unittest.mock import patch
 
 from backend.app.services.analytics import research_filters as filters
 
 
-
 class DateFilterTests(unittest.TestCase):
     def test_valid_and_unbounded_dates(self):
-        for start, end in [("2026-01-01", "2026-01-02"), (None, "2026-01-02"), ("2026-01-01", None), (None, None)]:
+        for start, end in [
+            ("2026-01-01", "2026-01-02"),
+            (None, "2026-01-02"),
+            ("2026-01-01", None),
+            (None, None),
+        ]:
             with self.subTest(start=start, end=end):
                 actual = filters.parse_date_range(start, end)
-                self.assertEqual(actual, (date.fromisoformat(start) if start else None, date.fromisoformat(end) if end else None))
+                self.assertEqual(
+                    actual,
+                    (
+                        date.fromisoformat(start) if start else None,
+                        date.fromisoformat(end) if end else None,
+                    ),
+                )
 
     def test_malformed_and_invalid_dates(self):
-        for value in ["2026-1-01", "20260101", "2026-02-30", "2026-01-01T00:00:00Z", " 2026-01-01", "", "2026/01/01", "0000-01-01"]:
+        for value in [
+            "2026-1-01",
+            "20260101",
+            "2026-02-30",
+            "2026-01-01T00:00:00Z",
+            " 2026-01-01",
+            "",
+            "2026/01/01",
+            "0000-01-01",
+        ]:
             with self.subTest(value=value), self.assertRaises(ValueError):
                 filters.parse_date_range(value)
 
@@ -26,17 +45,21 @@ class DateFilterTests(unittest.TestCase):
 
     def test_full_day_utc_boundaries(self):
         lower, upper = filters.utc_boundaries(date(2026, 12, 31), date(2026, 12, 31))
-        self.assertEqual(lower, datetime(2026, 12, 31, tzinfo=timezone.utc))
-        self.assertEqual(upper, datetime(2027, 1, 1, tzinfo=timezone.utc))
-        self.assertLess(datetime(2026, 12, 31, 23, 59, 59, 999999, tzinfo=timezone.utc), upper)
+        self.assertEqual(lower, datetime(2026, 12, 31, tzinfo=UTC))
+        self.assertEqual(upper, datetime(2027, 1, 1, tzinfo=UTC))
+        self.assertLess(datetime(2026, 12, 31, 23, 59, 59, 999999, tzinfo=UTC), upper)
 
     def test_predicates_are_parameterized(self):
-        sql, params = filters.publication_date_predicate(date(2026, 1, 1), date(2026, 1, 2))
+        sql, params = filters.publication_date_predicate(
+            date(2026, 1, 1), date(2026, 1, 2)
+        )
         self.assertIn("p.published_date >= %s", sql)
         self.assertIn("p.published_date < %s", sql)
         self.assertNotIn("2026", sql)
-        self.assertEqual(params[1], datetime(2026, 1, 3, tzinfo=timezone.utc))
-        self.assertEqual(filters.publication_date_predicate(), ("p.published_date is not null", []))
+        self.assertEqual(params[1], datetime(2026, 1, 3, tzinfo=UTC))
+        self.assertEqual(
+            filters.publication_date_predicate(), ("p.published_date is not null", [])
+        )
 
     def test_maximum_end_date_has_controlled_error(self):
         with self.assertRaises(ValueError):
@@ -45,7 +68,9 @@ class DateFilterTests(unittest.TestCase):
 
 class TopicFilterTests(unittest.TestCase):
     def test_multiple_duplicate_and_deterministic_ids(self):
-        with patch.object(filters, "fetch_all", return_value=[{"topic_id": 1}, {"topic_id": 2}]) as fetch:
+        with patch.object(
+            filters, "fetch_all", return_value=[{"topic_id": 1}, {"topic_id": 2}]
+        ) as fetch:
             self.assertEqual(filters.validate_topic_ids([2, 1, 2]), [1, 2])
             self.assertEqual(fetch.call_args.args[1], ([1, 2],))
             self.assertIn("any(%s", fetch.call_args.args[0])
@@ -62,11 +87,15 @@ class TopicFilterTests(unittest.TestCase):
                 filters.normalize_topic_ids([value])
 
     def test_unknown_ids(self):
-        with patch.object(filters, "fetch_all", return_value=[{"topic_id": 1}]):
+        with patch.object(filters, "fetch_all", return_value=[{"topic_id": 1}]):  # noqa: SIM117
             with self.assertRaisesRegex(ValueError, "2, 3"):
                 filters.validate_topic_ids([3, 1, 2])
 
     def test_database_failures_are_not_validation_errors(self):
-        with patch.object(filters, "fetch_all", side_effect=RuntimeError("database unavailable")):
-            with self.assertRaises(RuntimeError):
-                filters.validate_topic_ids([1])
+        with (
+            patch.object(
+                filters, "fetch_all", side_effect=RuntimeError("database unavailable")
+            ),
+            self.assertRaises(RuntimeError),
+        ):
+            filters.validate_topic_ids([1])

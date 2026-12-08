@@ -5,7 +5,6 @@ from etl.extract import ingest_arxiv
 
 
 class ArxivBackfillTests(unittest.TestCase):
-
     def test_backfill_paginates_until_short_page(self):
         offsets = []
 

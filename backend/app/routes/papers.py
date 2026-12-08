@@ -79,7 +79,6 @@ def paper_search(
         ) from exc
 
 
-
 @router.get("/semantic-search")
 def semantic_paper_search(
     query: str = Query(
@@ -147,7 +146,6 @@ def hybrid_paper_search(
             status_code=500,
             detail="Unable to perform hybrid search.",
         ) from exc
-
 
 
 @router.get("/reranked-search")

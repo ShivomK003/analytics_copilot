@@ -6,32 +6,32 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from backend.app.schemas.intelligence import (
-    CoverageResponse,
-    TopicsResponse,
-    MomentumResponse,
-    MomentumMatrixResponse,
-    RelationshipsResponse,
-    TopicCategoryHeatmapResponse,
     CompositionResponse,
+    CoverageResponse,
     EvidenceResponse,
     EvidenceSort,
+    MomentumMatrixResponse,
+    MomentumResponse,
+    RelationshipsResponse,
+    TopicCategoryHeatmapResponse,
+    TopicsResponse,
 )
 from backend.app.services.analytics.intelligence_service import (
     AnalyticalWindowError,
+    get_composition,
     get_coverage,
-    get_topic_options,
+    get_evidence,
     get_momentum,
     get_momentum_matrix,
     get_relationships,
     get_topic_category_heatmap,
-    get_composition,
-    get_evidence,
+    get_topic_options,
 )
 from backend.app.services.analytics.research_filters import (
     analytical_date_range,
     analytical_topic_ids,
-    evidence_topic_ids,
     evidence_category,
+    evidence_topic_ids,
 )
 
 router = APIRouter(prefix="/intelligence", tags=["Research Intelligence"])
@@ -156,7 +156,9 @@ def evidence(
 ) -> EvidenceResponse:
     """Return a bounded evidence page; topics are conjunctive and categories use exact scope."""
     try:
-        return get_evidence(*dates, topic_ids, category, category_scope, limit, offset, q=q, sort=sort)
+        return get_evidence(
+            *dates, topic_ids, category, category_scope, limit, offset, q=q, sort=sort
+        )
     except Exception as exc:
         raise HTTPException(
             status_code=500, detail="Unable to retrieve research evidence."

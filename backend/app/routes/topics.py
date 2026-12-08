@@ -8,7 +8,6 @@ from backend.app.services.analytics.topics_service import (
     get_topic_weekly_trends,
 )
 
-
 router = APIRouter(
     prefix="/topics",
     tags=["Topics"],

@@ -64,16 +64,10 @@ def build_paper_filters(
         params.append(date_from)
 
     if date_to:
-        conditions.append(
-            "p.published_date < (%s::date + interval '1 day')"
-        )
+        conditions.append("p.published_date < (%s::date + interval '1 day')")
         params.append(date_to)
 
-    where_clause = (
-        "where " + " and ".join(conditions)
-        if conditions
-        else ""
-    )
+    where_clause = "where " + " and ".join(conditions) if conditions else ""
 
     return where_clause, params
 

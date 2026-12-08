@@ -1,4 +1,3 @@
-
 import pytest
 
 from backend.app.services.retrieval import semantic_search as service
@@ -37,10 +36,7 @@ class FakeConnection:
 
 
 def papers(count):
-    return [
-        {"paper_id": f"paper-{i}", "similarity": 0.9}
-        for i in range(count)
-    ]
+    return [{"paper_id": f"paper-{i}", "similarity": 0.9} for i in range(count)]
 
 
 def setup_database(monkeypatch, batches):
@@ -67,16 +63,15 @@ def test_hnsw_returns_requested_results(monkeypatch):
     def unexpected_exact(*args):
         pytest.fail("Exact fallback should not run")
 
-    monkeypatch.setattr(
-        service, "_search_exact", unexpected_exact
-    )
+    monkeypatch.setattr(service, "_search_exact", unexpected_exact)
 
     results = service.search_semantic_papers("LLM research", 10)
 
     assert len(results) == 10
 
     search_calls = [
-        params for sql, params in cursor.calls
+        params
+        for sql, params in cursor.calls
         if "WITH candidates AS MATERIALIZED" in sql
     ]
 
@@ -116,9 +111,7 @@ def test_hnsw_falls_back_when_pool_exhausted(monkeypatch):
         fallback_calls.append((vector, limit))
         return papers(limit)
 
-    monkeypatch.setattr(
-        service, "_search_exact", fake_exact
-    )
+    monkeypatch.setattr(service, "_search_exact", fake_exact)
 
     results = service.search_semantic_papers("LLM research", 10)
 

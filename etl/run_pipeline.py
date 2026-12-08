@@ -72,7 +72,9 @@ def run_pipeline(dry_run: bool = False) -> dict[str, object]:
             validation_report["papers_without_detected_topics"],
         )
         if validation_report["status"] != "PASS":
-            raise RuntimeError("Validation failed; skipping warehouse build and database load")
+            raise RuntimeError(
+                "Validation failed; skipping warehouse build and database load"
+            )
 
         warehouse_metrics = build_warehouse_tables(logger=logger)
         logger.info("Warehouse row counts: %s", warehouse_metrics)
@@ -117,7 +119,9 @@ def run_pipeline(dry_run: bool = False) -> dict[str, object]:
             "SUCCESS",
             duration_seconds,
         )
-        logger.info("ETL pipeline completed successfully in %s seconds", duration_seconds)
+        logger.info(
+            "ETL pipeline completed successfully in %s seconds", duration_seconds
+        )
 
         return {
             "run_id": run_id,

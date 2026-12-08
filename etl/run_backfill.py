@@ -47,9 +47,7 @@ def run_backfill(
     if start_date > end_date:
         raise ValueError("date_from must be earlier than date_to")
 
-    run_dir = BACKFILL_DIR / (
-        f"{start_date:%Y%m%d_%H%M}_{end_date:%Y%m%d_%H%M}"
-    )
+    run_dir = BACKFILL_DIR / (f"{start_date:%Y%m%d_%H%M}_{end_date:%Y%m%d_%H%M}")
 
     if run_dir.exists():
         raise FileExistsError(
@@ -85,7 +83,6 @@ def run_backfill(
 
         # 1. Extract all categories before writing files
         for category in ARXIV_CATEGORIES:
-
             papers = fetch_category_backfill(
                 category=category,
                 date_from=date_from,
@@ -104,15 +101,10 @@ def run_backfill(
             all_papers.extend(papers)
 
         if not all_papers:
-            raise RuntimeError(
-                "Backfill returned zero papers across all categories."
-            )
+            raise RuntimeError("Backfill returned zero papers across all categories.")
 
         # 2. Deduplicate papers appearing in multiple categories
-        unique_papers = {
-            paper["paper_id"]: paper
-            for paper in all_papers
-        }
+        unique_papers = {paper["paper_id"]: paper for paper in all_papers}
 
         logger.info(
             "Fetched %s records; %s unique papers",
@@ -153,8 +145,7 @@ def run_backfill(
 
         if validation_report["status"] != "PASS":
             raise RuntimeError(
-                "Backfill validation failed. "
-                "No warehouse files generated."
+                "Backfill validation failed. No warehouse files generated."
             )
 
         # 6. Build warehouse tables
@@ -167,9 +158,7 @@ def run_backfill(
         # 7. Publish completed backfill
         # Never overwrite an existing completed run
         if run_dir.exists():
-            raise FileExistsError(
-                f"Backfill directory already exists: {run_dir}"
-            )
+            raise FileExistsError(f"Backfill directory already exists: {run_dir}")
 
         temp_dir.rename(run_dir)
 
@@ -194,10 +183,9 @@ def run_backfill(
         if temp_dir.exists():
             shutil.rmtree(temp_dir)
 
+
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Backfill historical arXiv papers."
-    )
+    parser = argparse.ArgumentParser(description="Backfill historical arXiv papers.")
 
     parser.add_argument("--from-date", required=True)
     parser.add_argument("--to-date", required=True)

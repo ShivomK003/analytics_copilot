@@ -87,7 +87,7 @@ def transform_arxiv_data(
 
     df = pd.read_csv(input_path)
 
-    raw_papers = int(len(df))
+    raw_papers = len(df)
 
     df["paper_id"] = df["paper_id"].apply(normalize_paper_id)
     df["title"] = df["title"].apply(clean_text)
@@ -98,16 +98,18 @@ def transform_arxiv_data(
     df["pdf_url"] = df["pdf_url"].apply(clean_text)
     df["arxiv_url"] = df["arxiv_url"].apply(clean_text)
 
-    df["published_date"] = pd.to_datetime(df["published_date"], errors="coerce", utc=True)
+    df["published_date"] = pd.to_datetime(
+        df["published_date"], errors="coerce", utc=True
+    )
     df["updated_date"] = pd.to_datetime(df["updated_date"], errors="coerce", utc=True)
 
     df["year"] = df["published_date"].dt.year.astype("Int64")
     df["month"] = df["published_date"].dt.month.astype("Int64")
     df["week"] = df["published_date"].dt.isocalendar().week.astype("Int64")
 
-    combined_text = (df["title"].fillna("") + " " + df["abstract"].fillna("")).str.replace(
-        re.compile(r"\s+"), " ", regex=True
-    )
+    combined_text = (
+        df["title"].fillna("") + " " + df["abstract"].fillna("")
+    ).str.replace(re.compile(r"\s+"), " ", regex=True)
     df["detected_topics"] = combined_text.apply(detect_topics)
 
     before_dedup = len(df)
@@ -123,7 +125,7 @@ def transform_arxiv_data(
 
     metrics = {
         "raw_papers": raw_papers,
-        "clean_papers": int(len(df)),
+        "clean_papers": len(df),
         "duplicates_removed": duplicates_removed,
     }
     active_logger.info("Saved clean arXiv data to %s", output_path)

@@ -32,6 +32,7 @@ with (
 """,
         ],
         cwd=Path(__file__).resolve().parents[2],
+        check=False,
         capture_output=True,
         text=True,
         timeout=30,
@@ -69,7 +70,10 @@ def test_concurrent_standalone_checkouts_share_one_lazy_pool(pool_factory):
 
 
 def test_failed_initialization_can_be_retried(pool_factory):
-    pool_factory.side_effect = [RuntimeError("startup failed"), pool_factory.return_value]
+    pool_factory.side_effect = [
+        RuntimeError("startup failed"),
+        pool_factory.return_value,
+    ]
     with pytest.raises(RuntimeError, match="startup failed"):
         db.fetch_one("select 1")
 

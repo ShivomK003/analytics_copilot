@@ -35,7 +35,9 @@ def _database_config() -> dict[str, Any]:
     ]
     if missing_variables:
         missing = ", ".join(missing_variables)
-        raise RuntimeError(f"Missing required database environment variables: {missing}")
+        raise RuntimeError(
+            f"Missing required database environment variables: {missing}"
+        )
 
     return {
         "host": os.environ["SUPABASE_HOST"],

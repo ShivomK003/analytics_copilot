@@ -1,4 +1,3 @@
-
 """Semantic paper retrieval using MiniLM and pgvector."""
 
 from functools import lru_cache
@@ -7,7 +6,6 @@ from typing import Any
 from sentence_transformers import SentenceTransformer
 
 from backend.app.db import fetch_all, get_pooled_connection
-
 from database.embedding_config import INDEX_ID, MODEL_NAME, NORMALIZE_EMBEDDINGS
 
 MIN_CANDIDATE_CHUNKS = 100
@@ -134,6 +132,7 @@ ORDER BY b.distance ASC, p.paper_id ASC
 LIMIT %s
 """
 
+
 def _search_exact(
     query_vector: str,
     limit: int,
@@ -142,6 +141,7 @@ def _search_exact(
         EXACT_SEARCH_SQL,
         (query_vector, INDEX_ID, limit),
     )
+
 
 def _search_hnsw(
     query_vector: str,
@@ -160,9 +160,7 @@ def _search_hnsw(
             # Transaction-local setting:
             # does not leak into later pooled requests.
             cursor.execute(
-                "SELECT set_config("
-                "'hnsw.ef_search', %s, true"
-                ")",
+                "SELECT set_config('hnsw.ef_search', %s, true)",
                 (str(candidate_count),),
             )
 
@@ -202,14 +200,10 @@ def search_semantic_papers(
     query = query.strip()
 
     if not query:
-        raise ValueError(
-            "Semantic search query cannot be empty."
-        )
+        raise ValueError("Semantic search query cannot be empty.")
 
     if not 1 <= limit <= 100:
-        raise ValueError(
-            "limit must be between 1 and 100."
-        )
+        raise ValueError("limit must be between 1 and 100.")
 
     query_vector = embed_query(query)
 

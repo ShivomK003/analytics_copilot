@@ -10,7 +10,6 @@ from backend.app.services.analytics.category_service import (
     get_primary_category_distribution,
 )
 
-
 router = APIRouter(
     prefix="/categories",
     tags=["Categories"],

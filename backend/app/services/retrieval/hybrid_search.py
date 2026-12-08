@@ -1,4 +1,3 @@
-
 """Hybrid lexical and semantic paper retrieval using RRF."""
 
 from typing import Any
@@ -6,14 +5,11 @@ from typing import Any
 from backend.app.services.retrieval.paper_service import search_papers
 from backend.app.services.retrieval.semantic_search import search_semantic_papers
 
-
 RRF_K = 60
 CANDIDATE_LIMIT = 50
 
-def search_hybrid_papers(
-        query: str, 
-        limit: int = 10
-) -> list[dict[str, Any]]:
+
+def search_hybrid_papers(query: str, limit: int = 10) -> list[dict[str, Any]]:
     """Fuse lexical and semantic rankings at paper level."""
 
     query = query.strip()
@@ -27,10 +23,7 @@ def search_hybrid_papers(
     candidate_limit = max(CANDIDATE_LIMIT, limit)
 
     lexical_results = search_papers(
-        query=query,
-        sort="relevance",
-        limit=candidate_limit,
-        offset=0
+        query=query, sort="relevance", limit=candidate_limit, offset=0
     )
 
     semantic_results = search_semantic_papers(
@@ -42,7 +35,7 @@ def search_hybrid_papers(
 
     for source, results in (
         ("lexical", lexical_results),
-        ("semantic", semantic_results)
+        ("semantic", semantic_results),
     ):
         for rank, paper in enumerate(results, start=1):
             paper_id = paper["paper_id"]
@@ -73,4 +66,3 @@ def search_hybrid_papers(
     )
 
     return ranked[:limit]
-     
